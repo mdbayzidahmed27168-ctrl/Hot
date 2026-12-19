@@ -17,14 +17,30 @@ header{height:58px;display:flex;align-items:center;justify-content:space-between
 .mini-chip img,.mini-chip .dot{width:24px;height:24px;border-radius:50%;object-fit:cover;flex-shrink:0}
 .mini-chip .dot{display:grid;place-items:center;background:linear-gradient(135deg,var(--pink),var(--gold));color:#090b12;font-weight:800;font-size:11px}
 .mini-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-main{max-width:780px;margin:auto;padding:12px 10px 90px;min-height:calc(100vh - 134px)}
+main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 134px)}
 .page{display:none}.page.active{display:block}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat-btn{border:1px solid var(--line);background:var(--panel);color:#cbd5e1;border-radius:999px;padding:7px 13px;font-size:12px;white-space:nowrap;cursor:pointer}
+.cat-btn.active{background:#fff;color:#090b12;border-color:#fff;font-weight:700}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 2px 10px;font-size:12px;color:var(--muted)}
 .btn-mini{border:1px solid var(--line);background:var(--panel);color:#fff;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer}
-.feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.tile{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;cursor:pointer}
-.thumb{width:100%;aspect-ratio:9/13;object-fit:cover;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at top,#1f2738,#05070c);color:var(--muted);font-size:12px}
-.tile-name{padding:8px 9px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tile{position:relative;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;padding:0;text-align:left;color:inherit}
+.thumb-wrap{position:relative;width:100%;aspect-ratio:1/1;background:linear-gradient(160deg,#1d2638 0%,#090c14 70%);overflow:hidden}
+.thumb-video{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .25s ease}
+.thumb-video.ready{opacity:1}
+.thumb-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:8px;background:radial-gradient(circle at 50% 35%,rgba(255,53,104,.22),rgba(9,12,20,.95) 70%);pointer-events:none}
+.thumb-fallback.hidden{display:none}
+.fallback-ext{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--gold);opacity:.9}
+.meta-top{position:absolute;top:6px;right:6px;display:flex;gap:4px;z-index:2}
+.badge{background:rgba(5,7,12,.78);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.14);color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px}
+.badge.type{color:var(--gold)}
+.play-center{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:2}
+.play-circle{width:34px;height:34px;border-radius:50%;background:rgba(9,11,18,.72);border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;font-size:13px;padding-left:2px}
+.tile-foot{padding:6px 7px;display:flex;flex-direction:column;gap:2px}
+.tile-name{font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile-sub{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nav{position:fixed;bottom:0;left:0;right:0;height:72px;padding-bottom:env(safe-area-inset-bottom);display:flex;align-items:center;justify-content:space-around;background:#090b12;border-top:1px solid var(--line);z-index:5}
 .nav button{border:0;background:none;color:#aab3c2;min-width:60px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;cursor:pointer}
 .nav button.active{color:#fff}.ico{font-size:23px;line-height:1}
@@ -57,14 +73,13 @@ main{max-width:780px;margin:auto;padding:12px 10px 90px;min-height:calc(100vh - 
 .btn-primary{border:0;background:linear-gradient(135deg,var(--pink),#ff6584);color:#fff;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;cursor:pointer}
 .btn-ghost{border:1px solid var(--line);background:#101520;color:#fff;border-radius:10px;padding:10px 12px;font-size:13px;cursor:pointer}
 .btn-danger{border:1px solid #6b2737;background:#261017;color:#ff9bb0;border-radius:10px;padding:10px 12px;font-size:13px;cursor:pointer}
-.profiles-list{display:grid;gap:8px;margin-top:10px}
-.p-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#101520}
+.profiles-list,.my-videos{display:grid;gap:8px;margin-top:10px}
+.p-item,.v-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#101520}
 .p-item.active{border-color:var(--gold)}
-.p-info{min-width:0}
+.p-info{min-width:0;flex:1}
 .p-title{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.p-sub{font-size:12px;color:var(--muted)}
+.p-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .toast{font-size:12px;color:#8ef0b8;min-height:18px;margin-top:6px}
-@media(min-width:620px){.feed{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -80,6 +95,7 @@ main{max-width:780px;margin:auto;padding:12px 10px 90px;min-height:calc(100vh - 
 </header>
 <main>
   <section id="home" class="page active">
+    <div id="categoryBar" class="cats"></div>
     <div class="toolbar">
       <span id="statusText">প্রস্তুত হচ্ছে…</span>
       <button class="btn-mini" onclick="loadVideos(true)">রিফ্রেশ</button>
@@ -120,7 +136,7 @@ main{max-width:780px;margin:auto;padding:12px 10px 90px;min-height:calc(100vh - 
           <textarea id="pBio" class="textarea" maxlength="180" placeholder="নিজের সম্পর্কে সংক্ষেপে লিখুন..."></textarea>
         </div>
         <div class="field">
-          <label for="pAvatarFile">প্রোফাইল ছবি (যেকোনো ইউজার আপলোড করতে পারবে)</label>
+          <label for="pAvatarFile">প্রোফাইল ছবি</label>
           <input id="pAvatarFile" class="input" type="file" accept="image/*" onchange="handleAvatarUpload(event)">
         </div>
         <div class="row-actions">
@@ -131,6 +147,29 @@ main{max-width:780px;margin:auto;padding:12px 10px 90px;min-height:calc(100vh - 
         </div>
         <div id="profileToast" class="toast"></div>
       </form>
+    </div>
+
+    <div class="card">
+      <div style="font-size:14px;font-weight:700">আমার ভিডিও প্রোফাইল (Video Profile)</div>
+      <div class="notice" style="text-align:left;margin-top:4px">সরাসরি MP4/WebM লিংক দিন অথবা সেশন চলাকালীন ডিভাইস থেকে ভিডিও পিক করুন।</div>
+      <form class="form-grid" onsubmit="addProfileVideo(event)">
+        <div class="field">
+          <label for="vTitle">ভিডিও শিরোনাম</label>
+          <input id="vTitle" class="input" type="text" maxlength="60" placeholder="যেমন: আমার প্রথম ক্লিপ">
+        </div>
+        <div class="field">
+          <label for="vUrl">ভিডিও URL (https://...mp4)</label>
+          <input id="vUrl" class="input" type="url" placeholder="https://example.com/video.mp4">
+        </div>
+        <div class="field">
+          <label for="vFile">অথবা ডিভাইস থেকে ভিডিও (এই সেশনে প্লে হবে)</label>
+          <input id="vFile" class="input" type="file" accept="video/*">
+        </div>
+        <div class="row-actions">
+          <button type="submit" class="btn-primary">প্রোফাইলে ভিডিও যোগ করুন</button>
+        </div>
+      </form>
+      <div id="myVideosList" class="my-videos"></div>
     </div>
 
     <div class="card">
@@ -159,13 +198,14 @@ main{max-width:780px;margin:auto;padding:12px 10px 90px;min-height:calc(100vh - 
 const GITHUB_OWNER = "mdbayzidahmed27168-ctrl";
 const GITHUB_REPO = "Hot";
 const VAST_TAG_URL = "";
-const CACHE_KEY = `clipspace_${GITHUB_OWNER}_${GITHUB_REPO}_v1`;
+const CACHE_KEY = `clipspace_${GITHUB_OWNER}_${GITHUB_REPO}_v2`;
 const CACHE_TTL = 15 * 60 * 1000;
 const PROFILES_KEY = "clipspace_profiles_v1";
 const ACTIVE_PROFILE_KEY = "clipspace_active_profile_v1";
 
-let videos = [], skipTimer = null, activeVideo = null;
-let profiles = [], activeProfileId = "", draftAvatar = "";
+let videos = [], activeCategory = "All", skipTimer = null, activeVideo = null;
+let profiles = [], activeProfileId = "", draftAvatar = "", thumbObserver = null;
+const sessionBlobUrls = {};
 const $ = id => document.getElementById(id);
 
 function tab(id, btn) {
@@ -176,8 +216,46 @@ function tab(id, btn) {
 }
 
 function openProfileTab() {
-  const btn = document.querySelector('.nav button[data-tab="profile"]');
-  tab('profile', btn);
+  tab('profile', document.querySelector('.nav button[data-tab="profile"]'));
+}
+
+function formatBytes(bytes) {
+  if (!Number.isFinite(bytes) || bytes <= 0) return "";
+  const mb = bytes / (1024 * 1024);
+  if (mb >= 1024) return (mb / 1024).toFixed(2) + " GB";
+  if (mb >= 1) return mb.toFixed(2) + " MB";
+  return (bytes / 1024).toFixed(0) + " KB";
+}
+
+function detectCategory(path) {
+  const p = path.toLowerCase();
+  if (p.includes("shorts") || p.includes("reel")) return "Shorts";
+  if (p.includes("movie") || p.includes("film")) return "Movies";
+  if (p.includes("telegram") || p.includes("tg")) return "Telegram";
+  if (p.includes("download")) return "Downloads";
+  const parts = path.split("/");
+  return parts.length > 1 ? parts[0] : "Videos";
+}
+
+function detectExt(path) {
+  const m = path.match(/\.([a-z0-9]+)$/i);
+  return m ? m[1].toUpperCase() : "VIDEO";
+}
+
+function renderCategories() {
+  const set = new Set(["All"]);
+  videos.forEach(v => set.add(v.category));
+  const cats = Array.from(set);
+  if (!cats.includes(activeCategory)) activeCategory = "All";
+  $('categoryBar').innerHTML = cats.map(c =>
+    `<button class="cat-btn ${c === activeCategory ? 'active' : ''}" onclick="setCategory('${safe(c)}')">${safe(c)}</button>`
+  ).join('');
+}
+
+function setCategory(c) {
+  activeCategory = c;
+  renderCategories();
+  renderFeed();
 }
 
 function makeId() {
@@ -194,15 +272,9 @@ function loadProfiles() {
     const saved = JSON.parse(localStorage.getItem(PROFILES_KEY) || '[]');
     profiles = Array.isArray(saved) ? saved : [];
   } catch { profiles = []; }
+  profiles = profiles.map(p => ({ ...p, videos: Array.isArray(p.videos) ? p.videos : [] }));
   if (!profiles.length) {
-    const initial = {
-      id: makeId(),
-      name: 'Guest User',
-      handle: 'guest',
-      bio: 'নিজের প্রোফাইল তৈরি করুন।',
-      avatar: ''
-    };
-    profiles = [initial];
+    profiles = [{ id: makeId(), name: 'Guest User', handle: 'guest', bio: 'নিজের প্রোফাইল তৈরি করুন।', avatar: '', videos: [] }];
     saveProfilesStore();
   }
   const savedActive = localStorage.getItem(ACTIVE_PROFILE_KEY) || '';
@@ -233,11 +305,8 @@ function fillForm(p) {
 function setAvatarContent(el, profile, fallbackAvatar) {
   const avatar = fallbackAvatar !== undefined ? fallbackAvatar : (profile?.avatar || '');
   const letter = (profile?.name || 'U').trim().charAt(0).toUpperCase() || 'U';
-  if (avatar) {
-    el.innerHTML = `<img src="${safe(avatar)}" alt="${safe(profile?.name || 'Avatar')}">`;
-  } else {
-    el.textContent = letter;
-  }
+  if (avatar) el.innerHTML = `<img src="${safe(avatar)}" alt="${safe(profile?.name || 'Avatar')}">`;
+  else el.textContent = letter;
 }
 
 function renderProfileUI() {
@@ -245,25 +314,82 @@ function renderProfileUI() {
   if (!p) return;
   $('headerName').textContent = p.name || 'Profile';
   setAvatarContent($('headerAvatarWrap'), p);
-
   $('profileDisplayName').textContent = p.name || 'Guest User';
   $('profileDisplayHandle').textContent = '@' + (p.handle || 'guest');
   $('profileDisplayBio').textContent = p.bio || 'কোনো বায়ো যুক্ত করা হয়নি।';
   setAvatarContent($('profileAvatarBox'), p, draftAvatar);
-
-  $('friendsStatus').textContent = `বর্তমান প্রোফাইল: ${p.name} (@${p.handle})। বন্ধু খোঁজা ও রিকুয়েস্ট পাঠানোর জন্য নিরাপদ লগইন এবং সার্ভার সংযোগ প্রয়োজন।`;
-  $('inboxStatus').textContent = `বর্তমান প্রোফাইল: ${p.name} (@${p.handle})। ব্যক্তিগত মেসেজ চালু করতে সার্ভার-ভিত্তিক অ্যাকাউন্ট ব্যবস্থা প্রয়োজন।`;
-
+  $('friendsStatus').textContent = `বর্তমান প্রোফাইল: ${p.name} (@${p.handle})।`;
+  $('inboxStatus').textContent = `বর্তমান প্রোফাইল: ${p.name} (@${p.handle})।`;
   $('deleteProfileBtn').style.display = profiles.length > 1 ? 'inline-block' : 'none';
   $('profilesList').innerHTML = profiles.map(item => `
     <div class="p-item ${item.id === activeProfileId ? 'active' : ''}">
       <div class="p-info">
         <div class="p-title">${safe(item.name)} ${item.id === activeProfileId ? '(সক্রিয়)' : ''}</div>
-        <div class="p-sub">@${safe(item.handle)}</div>
+        <div class="p-sub">@${safe(item.handle)} · ${item.videos.length} ভিডিও</div>
       </div>
       <button class="btn-mini" onclick="switchProfile('${item.id}')">${item.id === activeProfileId ? 'চলমান' : 'ব্যবহার করুন'}</button>
     </div>
   `).join('');
+  const vList = p.videos || [];
+  $('myVideosList').innerHTML = vList.length ? vList.map(v => `
+    <div class="v-item">
+      <div class="p-info">
+        <div class="p-title">${safe(v.title)}</div>
+        <div class="p-sub">${v.isLocal ? 'ডিভাইস ফাইল (সেশন)' : safe(v.url)}</div>
+      </div>
+      <div class="row-actions" style="margin:0">
+        <button class="btn-mini" onclick="playProfileVideo('${v.id}')">▶ প্লে</button>
+        <button class="btn-danger" style="padding:6px 9px;font-size:12px" onclick="removeProfileVideo('${v.id}')">মুছুন</button>
+      </div>
+    </div>
+  `).join('') : '<div class="notice">এই প্রোফাইলে এখনো কোনো ভিডিও যোগ করা হয়নি।</div>';
+}
+
+function addProfileVideo(e) {
+  e.preventDefault();
+  const p = getActiveProfile();
+  if (!p) return;
+  const file = $('vFile').files && $('vFile').files[0];
+  const rawUrl = $('vUrl').value.trim();
+  const title = $('vTitle').value.trim() || (file ? file.name : 'প্রোফাইল ভিডিও');
+  const vidId = makeId();
+  let item = null;
+  if (file) {
+    sessionBlobUrls[vidId] = URL.createObjectURL(file);
+    item = { id: vidId, title, url: '', isLocal: true };
+  } else if (/^https?:\/\//i.test(rawUrl)) {
+    item = { id: vidId, title, url: rawUrl, isLocal: false };
+  } else {
+    $('profileToast').textContent = 'সঠিক https:// ভিডিও লিংক দিন অথবা ডিভাইস থেকে ভিডিও বেছে নিন।';
+    return;
+  }
+  p.videos = [item, ...(p.videos || [])];
+  saveProfilesStore();
+  $('vTitle').value = ''; $('vUrl').value = ''; $('vFile').value = '';
+  renderProfileUI();
+  $('profileToast').textContent = 'ভিডিও প্রোফাইলে যোগ হয়েছে।';
+}
+
+function playProfileVideo(vidId) {
+  const p = getActiveProfile();
+  const vItem = p?.videos?.find(x => x.id === vidId);
+  if (!vItem) return;
+  const src = vItem.isLocal ? sessionBlobUrls[vidId] : vItem.url;
+  if (!src) { $('profileToast').textContent = 'আগের সেশনের লোকাল ভিডিও; আবার ফাইল বেছে নিন।'; return; }
+  activeVideo = { name: vItem.title, download_url: src };
+  $('playerTitle').textContent = activeVideo.name;
+  $('player').classList.add('open');
+  $('adArea').style.display = 'none';
+  const v = $('mainVideo');
+  v.src = src; v.style.display = 'block'; v.play().catch(() => {});
+}
+
+function removeProfileVideo(vidId) {
+  const p = getActiveProfile();
+  if (!p) return;
+  p.videos = (p.videos || []).filter(x => x.id !== vidId);
+  if (sessionBlobUrls[vidId]) { URL.revokeObjectURL(sessionBlobUrls[vidId]); delete sessionBlobUrls[vidId]; }
+  saveProfilesStore(); renderProfileUI();
 }
 
 function handleAvatarUpload(e) {
@@ -273,15 +399,11 @@ function handleAvatarUpload(e) {
   reader.onload = () => {
     const img = new Image();
     img.onload = () => {
-      const size = 240;
-      const canvas = document.createElement('canvas');
-      canvas.width = size;
-      canvas.height = size;
+      const size = 240, canvas = document.createElement('canvas');
+      canvas.width = size; canvas.height = size;
       const ctx = canvas.getContext('2d');
       const minSide = Math.min(img.width, img.height);
-      const sx = (img.width - minSide) / 2;
-      const sy = (img.height - minSide) / 2;
-      ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+      ctx.drawImage(img, (img.width - minSide)/2, (img.height - minSide)/2, minSide, minSide, 0, 0, size, size);
       draftAvatar = canvas.toDataURL('image/jpeg', 0.82);
       setAvatarContent($('profileAvatarBox'), { name: $('pName').value || 'U' }, draftAvatar);
       $('profileToast').textContent = 'ছবি প্রস্তুত হয়েছে। সেভ করুন বাটনে চাপুন।';
@@ -291,67 +413,24 @@ function handleAvatarUpload(e) {
   reader.readAsDataURL(file);
 }
 
-function clearAvatar() {
-  draftAvatar = '';
-  $('pAvatarFile').value = '';
-  setAvatarContent($('profileAvatarBox'), { name: $('pName').value || 'U' }, '');
-  $('profileToast').textContent = 'ছবি সরানো হয়েছে। সেভ করলে কার্যকর হবে।';
-}
-
+function clearAvatar() { draftAvatar = ''; $('pAvatarFile').value = ''; setAvatarContent($('profileAvatarBox'), { name: $('pName').value || 'U' }, ''); }
 function saveProfile(e) {
   e.preventDefault();
-  const name = $('pName').value.trim();
-  if (!name) return;
+  const name = $('pName').value.trim(); if (!name) return;
   const handle = normalizeHandle($('pHandle').value || name);
   const bio = $('pBio').value.trim();
   const idx = profiles.findIndex(p => p.id === activeProfileId);
-  const updated = {
-    id: idx >= 0 ? profiles[idx].id : makeId(),
-    name,
-    handle,
-    bio,
-    avatar: draftAvatar || ''
-  };
-  if (idx >= 0) profiles[idx] = updated;
-  else profiles.unshift(updated);
+  const existingVideos = idx >= 0 ? (profiles[idx].videos || []) : [];
+  const updated = { id: idx >= 0 ? profiles[idx].id : makeId(), name, handle, bio, avatar: draftAvatar || '', videos: existingVideos };
+  if (idx >= 0) profiles[idx] = updated; else profiles.unshift(updated);
   activeProfileId = updated.id;
   localStorage.setItem(ACTIVE_PROFILE_KEY, activeProfileId);
-  saveProfilesStore();
-  renderProfileUI();
+  saveProfilesStore(); renderProfileUI();
   $('profileToast').textContent = 'প্রোফাইল সেভ হয়েছে।';
 }
-
-function startNewProfile() {
-  activeProfileId = makeId();
-  draftAvatar = '';
-  $('pName').value = '';
-  $('pHandle').value = '';
-  $('pBio').value = '';
-  $('pAvatarFile').value = '';
-  setAvatarContent($('profileAvatarBox'), { name: 'N' }, '');
-  $('pName').focus();
-  $('profileToast').textContent = 'নতুন প্রোফাইলের তথ্য লিখে সেভ করুন।';
-}
-
-function switchProfile(id) {
-  if (!profiles.some(p => p.id === id)) return;
-  activeProfileId = id;
-  localStorage.setItem(ACTIVE_PROFILE_KEY, activeProfileId);
-  fillForm(getActiveProfile());
-  renderProfileUI();
-  $('profileToast').textContent = 'প্রোফাইল পরিবর্তন হয়েছে।';
-}
-
-function deleteActiveProfile() {
-  if (profiles.length <= 1) return;
-  profiles = profiles.filter(p => p.id !== activeProfileId);
-  activeProfileId = profiles[0].id;
-  localStorage.setItem(ACTIVE_PROFILE_KEY, activeProfileId);
-  saveProfilesStore();
-  fillForm(getActiveProfile());
-  renderProfileUI();
-  $('profileToast').textContent = 'প্রোফাইল মুছে ফেলা হয়েছে।';
-}
+function startNewProfile() { activeProfileId = makeId(); draftAvatar = ''; $('pName').value = ''; $('pHandle').value = ''; $('pBio').value = ''; $('pAvatarFile').value = ''; setAvatarContent($('profileAvatarBox'), { name: 'N' }, ''); $('pName').focus(); }
+function switchProfile(id) { if (!profiles.some(p => p.id === id)) return; activeProfileId = id; localStorage.setItem(ACTIVE_PROFILE_KEY, id); fillForm(getActiveProfile()); renderProfileUI(); }
+function deleteActiveProfile() { if (profiles.length <= 1) return; profiles = profiles.filter(p => p.id !== activeProfileId); activeProfileId = profiles[0].id; localStorage.setItem(ACTIVE_PROFILE_KEY, activeProfileId); saveProfilesStore(); fillForm(getActiveProfile()); renderProfileUI(); }
 
 function buildRawUrl(branch, path) {
   const encodedPath = path.split('/').map(encodeURIComponent).join('/');
@@ -376,8 +455,8 @@ async function loadVideos(force = false) {
     const cached = readCache();
     if (cached && cached.length) {
       videos = cached;
-      $('statusText').textContent = `${videos.length}টি ভিডিও (ক্যাশ থেকে)`;
-      renderFeed();
+      $('statusText').textContent = `${videos.length}টি ভিডিও (ক্যাশ)`;
+      renderCategories(); renderFeed();
       return;
     }
   }
@@ -392,18 +471,47 @@ async function loadVideos(force = false) {
     const treeRes = await fetch(`${base}/git/trees/${encodeURIComponent(branch)}?recursive=1`, { headers: { Accept: 'application/vnd.github+json' } });
     if (!treeRes.ok) throw new Error(`ভিডিও তালিকা আনা যায়নি (GitHub ${treeRes.status})`);
     const tree = await treeRes.json();
-    if (tree.truncated) throw new Error('রিপোজিটরিতে অনেক ফাইল আছে; GitHub-এর তালিকা অসম্পূর্ণ এসেছে।');
+    if (tree.truncated) throw new Error('রিপোজিটরিতে অনেক ফাইল আছে; তালিকা অসম্পূর্ণ।');
     videos = (tree.tree || [])
       .filter(f => f.type === 'blob' && /\.(mp4|webm|mov|m4v|ogv)$/i.test(f.path))
-      .map(f => ({ name: f.path.split('/').pop(), path: f.path, download_url: buildRawUrl(branch, f.path) }))
+      .map(f => ({
+        name: f.path.split('/').pop(),
+        path: f.path,
+        sizeText: formatBytes(f.size),
+        ext: detectExt(f.path),
+        category: detectCategory(f.path),
+        download_url: buildRawUrl(branch, f.path)
+      }))
       .sort((a, b) => a.path.localeCompare(b.path));
     writeCache(videos);
     $('statusText').textContent = `${videos.length}টি ভিডিও`;
-    renderFeed();
+    renderCategories(); renderFeed();
   } catch (e) {
     $('statusText').textContent = 'ব্যর্থ';
     feed.innerHTML = `<div class="notice" style="grid-column:1/-1;padding:24px">${safe(e.message || 'ভিডিও লোড করা যায়নি।')}</div>`;
   }
+}
+
+function setupThumbObserver() {
+  if (thumbObserver) thumbObserver.disconnect();
+  thumbObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const vid = entry.target;
+      thumbObserver.unobserve(vid);
+      const src = vid.dataset.src;
+      if (!src || vid.src) return;
+      vid.src = src + '#t=0.5';
+      vid.load();
+    });
+  }, { rootMargin: '140px' });
+  document.querySelectorAll('.thumb-video').forEach(v => thumbObserver.observe(v));
+}
+
+function markThumbReady(vid) {
+  vid.classList.add('ready');
+  const fb = vid.parentElement?.querySelector('.thumb-fallback');
+  if (fb) fb.classList.add('hidden');
 }
 
 function renderFeed() {
@@ -411,17 +519,33 @@ function renderFeed() {
   const q = ($('searchInput').value || '').trim().toLowerCase();
   const list = videos
     .map((item, idx) => ({ item, idx }))
-    .filter(({ item }) => !q || item.path.toLowerCase().includes(q));
+    .filter(({ item }) => {
+      const catOk = activeCategory === "All" || item.category === activeCategory;
+      const qOk = !q || item.path.toLowerCase().includes(q) || item.category.toLowerCase().includes(q);
+      return catOk && qOk;
+    });
   if (!list.length) {
-    feed.innerHTML = `<div class="notice" style="grid-column:1/-1;padding:24px">${videos.length ? 'কোনো ম্যাচিং ভিডিও পাওয়া যায়নি।' : `${safe(GITHUB_REPO)} রিপোজিটরিতে কোনো সমর্থিত ভিডিও পাওয়া যায়নি।`}</div>`;
+    feed.innerHTML = `<div class="notice" style="grid-column:1/-1;padding:24px">কোনো ভিডিও পাওয়া যায়নি।</div>`;
     return;
   }
   feed.innerHTML = list.map(({ item, idx }) => `
-    <button class="tile" style="padding:0;text-align:left;color:inherit;border:1px solid var(--line)" onclick="playVideo(${idx})">
-      <div class="thumb">▶ Play</div>
-      <div class="tile-name">${safe(item.path)}</div>
+    <button class="tile" onclick="playVideo(${idx})">
+      <div class="thumb-wrap">
+        <div class="meta-top">
+          <span class="badge type">${safe(item.ext)}</span>
+          ${item.sizeText ? `<span class="badge">${safe(item.sizeText)}</span>` : ''}
+        </div>
+        <div class="play-center"><div class="play-circle">▶</div></div>
+        <div class="thumb-fallback"><div class="fallback-ext">${safe(item.category)}</div></div>
+        <video class="thumb-video" muted playsinline preload="metadata" data-src="${safe(item.download_url)}" onloadeddata="markThumbReady(this)"></video>
+      </div>
+      <div class="tile-foot">
+        <div class="tile-name">${safe(item.name)}</div>
+        <div class="tile-sub">${safe(item.category)}</div>
+      </div>
     </button>
   `).join('');
+  setupThumbObserver();
 }
 
 function safe(s) {
@@ -431,38 +555,23 @@ function safe(s) {
 function playVideo(i) {
   activeVideo = videos[i];
   if (!activeVideo) return;
-  $('playerTitle').textContent = activeVideo.name;
+  $('playerTitle').textContent = `${activeVideo.name}${activeVideo.sizeText ? ' · ' + activeVideo.sizeText : ''}`;
   $('player').classList.add('open');
-  $('mainVideo').style.display = 'none';
-  $('mainVideo').pause();
-  $('adArea').style.display = 'block';
-  $('skipAd').style.display = 'none';
-  $('adContainer').innerHTML = '';
-  $('adMessage').textContent = '';
-  if (VAST_TAG_URL) {
-    $('adMessage').textContent = 'VAST বিজ্ঞাপন সংযোগের জন্য উপযুক্ত ad SDK যুক্ত করতে হবে।';
-  } else {
-    startContent();
-  }
+  $('mainVideo').style.display = 'none'; $('mainVideo').pause();
+  $('adArea').style.display = 'block'; $('skipAd').style.display = 'none';
+  $('adContainer').innerHTML = ''; $('adMessage').textContent = '';
+  if (VAST_TAG_URL) $('adMessage').textContent = 'VAST বিজ্ঞাপন সংযোগের জন্য উপযুক্ত ad SDK যুক্ত করতে হবে।';
+  else startContent();
 }
 
 function startContent() {
-  clearTimeout(skipTimer);
-  $('adArea').style.display = 'none';
-  const v = $('mainVideo');
-  v.src = activeVideo.download_url;
-  v.style.display = 'block';
-  v.play().catch(() => {});
+  clearTimeout(skipTimer); $('adArea').style.display = 'none';
+  const v = $('mainVideo'); v.src = activeVideo.download_url; v.style.display = 'block'; v.play().catch(() => {});
 }
-
 function skipAd() { startContent(); }
-
 function closePlayer() {
   clearTimeout(skipTimer);
-  const v = $('mainVideo');
-  v.pause();
-  v.removeAttribute('src');
-  v.load();
+  const v = $('mainVideo'); v.pause(); v.removeAttribute('src'); v.load();
   $('player').classList.remove('open');
 }
 
