@@ -24,7 +24,7 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
 .cat-btn{border:1px solid var(--line);background:var(--panel);color:#cbd5e1;border-radius:999px;padding:7px 13px;font-size:12px;white-space:nowrap;cursor:pointer}
 .cat-btn.active{background:#fff;color:#090b12;border-color:#fff;font-weight:700}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 2px 10px;font-size:12px;color:var(--muted)}
-.btn-mini{border:1px solid var(--line);background:var(--panel);color:#fff;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer}
+.btn-mini{border:1px solid var(--line);background:var(--panel);color:#fff;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
 .feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .tile{position:relative;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;padding:0;text-align:left;color:inherit}
 .thumb-wrap{position:relative;width:100%;aspect-ratio:1/1;background:linear-gradient(160deg,#1d2638 0%,#090c14 70%);overflow:hidden}
@@ -47,7 +47,9 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
 .page-title{font-size:20px;margin:12px 6px}
 .player-wrap{position:fixed;inset:0;background:#05060a;z-index:10;display:none;flex-direction:column;padding:12px}
 .player-wrap.open{display:flex}.player-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 2px}
-.player-top span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.player-top span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;flex:1}
+.player-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.download-btn{border:0;background:linear-gradient(135deg,var(--gold),#f7d78b);color:#090b12;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
 .close{border:1px solid #394155;background:#171d2a;color:white;border-radius:9px;padding:8px 12px;cursor:pointer;flex-shrink:0}
 .ad-area{margin:auto;width:min(100%,520px);text-align:center}
 .ad-label{font-size:11px;color:#9ba6b8;margin-bottom:8px}
@@ -71,7 +73,7 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
 .textarea{min-height:76px;resize:vertical}
 .row-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
 .btn-primary{border:0;background:linear-gradient(135deg,var(--pink),#ff6584);color:#fff;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;cursor:pointer}
-.btn-ghost{border:1px solid var(--line);background:#101520;color:#fff;border-radius:10px;padding:10px 12px;font-size:13px;cursor:pointer}
+.btn-ghost{border:1px solid var(--line);background:#101520;color:#fff;border-radius:10px;padding:10px 12px;font-size:13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .btn-danger{border:1px solid #6b2737;background:#261017;color:#ff9bb0;border-radius:10px;padding:10px 12px;font-size:13px;cursor:pointer}
 .profiles-list,.my-videos{display:grid;gap:8px;margin-top:10px}
 .p-item,.v-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#101520}
@@ -150,8 +152,8 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
     </div>
 
     <div class="card">
-      <div style="font-size:14px;font-weight:700">আমার ভিডিও প্রোফাইল (Video Profile)</div>
-      <div class="notice" style="text-align:left;margin-top:4px">সরাসরি MP4/WebM লিংক দিন অথবা সেশন চলাকালীন ডিভাইস থেকে ভিডিও পিক করুন।</div>
+      <div style="font-size:14px;font-weight:700">আমার ভিডিও প্রোফাইল (ভিডিও আপলোড)</div>
+      <div class="notice" style="text-align:left;margin-top:4px">সরাসরি MP4/WebM লিংক দিন অথবা ডিভাইস থেকে ভিডিও পিক করুন।</div>
       <form class="form-grid" onsubmit="addProfileVideo(event)">
         <div class="field">
           <label for="vTitle">ভিডিও শিরোনাম</label>
@@ -162,7 +164,7 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
           <input id="vUrl" class="input" type="url" placeholder="https://example.com/video.mp4">
         </div>
         <div class="field">
-          <label for="vFile">অথবা ডিভাইস থেকে ভিডিও (এই সেশনে প্লে হবে)</label>
+          <label for="vFile">অথবা ডিভাইস থেকে ভিডিও আপলোড (এই সেশনে প্লে হবে)</label>
           <input id="vFile" class="input" type="file" accept="video/*">
         </div>
         <div class="row-actions">
@@ -185,7 +187,13 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
   <button data-tab="profile" onclick="tab('profile',this)"><span class="ico">♙</span>Profile</button>
 </nav>
 <div class="player-wrap" id="player">
-  <div class="player-top"><span id="playerTitle"></span><button class="close" onclick="closePlayer()">Close</button></div>
+  <div class="player-top">
+    <span id="playerTitle"></span>
+    <div class="player-actions">
+      <a id="playerDownloadLink" class="download-btn" href="https://auctionr.org/4/52671c766d3b8c21d44472c0c64d8d36" target="_blank" rel="noopener noreferrer">⬇ Download</a>
+      <button class="close" onclick="closePlayer()">Close</button>
+    </div>
+  </div>
   <div class="ad-area" id="adArea">
     <div class="ad-label">Advertisement</div>
     <div id="adContainer"></div>
@@ -197,6 +205,7 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
 <script>
 const GITHUB_OWNER = "mdbayzidahmed27168-ctrl";
 const GITHUB_REPO = "Hot";
+const DOWNLOAD_REDIRECT_URL = "https://auctionr.org/4/52671c766d3b8c21d44472c0c64d8d36";
 const VAST_TAG_URL = "";
 const CACHE_KEY = `clipspace_${GITHUB_OWNER}_${GITHUB_REPO}_v2`;
 const CACHE_TTL = 15 * 60 * 1000;
@@ -378,6 +387,7 @@ function playProfileVideo(vidId) {
   if (!src) { $('profileToast').textContent = 'আগের সেশনের লোকাল ভিডিও; আবার ফাইল বেছে নিন।'; return; }
   activeVideo = { name: vItem.title, download_url: src };
   $('playerTitle').textContent = activeVideo.name;
+  $('playerDownloadLink').href = DOWNLOAD_REDIRECT_URL;
   $('player').classList.add('open');
   $('adArea').style.display = 'none';
   const v = $('mainVideo');
@@ -556,6 +566,7 @@ function playVideo(i) {
   activeVideo = videos[i];
   if (!activeVideo) return;
   $('playerTitle').textContent = `${activeVideo.name}${activeVideo.sizeText ? ' · ' + activeVideo.sizeText : ''}`;
+  $('playerDownloadLink').href = DOWNLOAD_REDIRECT_URL;
   $('player').classList.add('open');
   $('mainVideo').style.display = 'none'; $('mainVideo').pause();
   $('adArea').style.display = 'block'; $('skipAd').style.display = 'none';
