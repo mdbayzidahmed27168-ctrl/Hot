@@ -8,112 +8,465 @@
 <style>
 :root{color-scheme:dark;--bg:#090b12;--panel:#151a25;--line:#293143;--muted:#9ca7b9;--pink:#ff3568;--gold:#e8bf65}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header{height:58px;display:flex;align-items:center;padding:0 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#090b12;z-index:4}
+header{height:58px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#090b12;z-index:4}
 .logo{font-size:21px;font-weight:850}.logo span{color:var(--pink)}
+.header-right{display:flex;align-items:center;gap:8px}
+.search{width:min(190px,40vw);background:#121722;border:1px solid var(--line);color:#fff;border-radius:9px;padding:7px 10px;font-size:13px;outline:none}
+.search:focus{border-color:var(--pink)}
+.mini-chip{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);color:#fff;border-radius:999px;padding:3px 9px 3px 4px;font-size:12px;cursor:pointer;max-width:130px}
+.mini-chip img,.mini-chip .dot{width:24px;height:24px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.mini-chip .dot{display:grid;place-items:center;background:linear-gradient(135deg,var(--pink),var(--gold));color:#090b12;font-weight:800;font-size:11px}
+.mini-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 main{max-width:780px;margin:auto;padding:12px 10px 90px;min-height:calc(100vh - 134px)}
 .page{display:none}.page.active{display:block}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 2px 10px;font-size:12px;color:var(--muted)}
+.btn-mini{border:1px solid var(--line);background:var(--panel);color:#fff;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer}
 .feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.tile{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}
-.thumb{width:100%;aspect-ratio:9/13;object-fit:cover;display:block;background:#05070c}
+.tile{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;cursor:pointer}
+.thumb{width:100%;aspect-ratio:9/13;object-fit:cover;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at top,#1f2738,#05070c);color:var(--muted);font-size:12px}
 .tile-name{padding:8px 9px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nav{position:fixed;bottom:0;left:0;right:0;height:72px;padding-bottom:env(safe-area-inset-bottom);display:flex;align-items:center;justify-content:space-around;background:#090b12;border-top:1px solid var(--line);z-index:5}
-.nav button{border:0;background:none;color:#aab3c2;min-width:60px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px}
+.nav button{border:0;background:none;color:#aab3c2;min-width:60px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;cursor:pointer}
 .nav button.active{color:#fff}.ico{font-size:23px;line-height:1}
-.page-title{font-size:20px;margin:12px 6px}.empty{min-height:40vh}
+.page-title{font-size:20px;margin:12px 6px}
 .player-wrap{position:fixed;inset:0;background:#05060a;z-index:10;display:none;flex-direction:column;padding:12px}
-.player-wrap.open{display:flex}.player-top{display:flex;justify-content:space-between;align-items:center;padding:8px 2px}
-.close{border:1px solid #394155;background:#171d2a;color:white;border-radius:9px;padding:8px 12px}
+.player-wrap.open{display:flex}.player-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 2px}
+.player-top span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.close{border:1px solid #394155;background:#171d2a;color:white;border-radius:9px;padding:8px 12px;cursor:pointer;flex-shrink:0}
 .ad-area{margin:auto;width:min(100%,520px);text-align:center}
 .ad-label{font-size:11px;color:#9ba6b8;margin-bottom:8px}
 #adContainer{width:100%;min-height:180px;display:flex;align-items:center;justify-content:center}
 #adContainer video{width:100%;max-height:55vh;background:#111;border-radius:10px}
-#skipAd{display:none;margin:14px auto 0;background:#f2f3f6;color:#111;border:0;border-radius:8px;padding:11px 18px;font-weight:750}
-#mainVideo{display:none;width:100%;max-height:72vh;margin:auto;background:#000}
+#skipAd{display:none;margin:14px auto 0;background:#f2f3f6;color:#111;border:0;border-radius:8px;padding:11px 18px;font-weight:750;cursor:pointer}
+#mainVideo{display:none;width:100%;max-height:72vh;margin:auto;background:#000;border-radius:10px}
 .notice{font-size:12px;color:var(--muted);text-align:center;line-height:1.5}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.profile-head{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.avatar-box{width:76px;height:76px;border-radius:50%;border:2px solid var(--gold);background:#0d111a;display:grid;place-items:center;overflow:hidden;flex-shrink:0;font-size:26px;font-weight:800;color:var(--gold)}
+.avatar-box img{width:100%;height:100%;object-fit:cover}
+.profile-meta{min-width:0;flex:1}
+.profile-name{font-size:18px;font-weight:800}
+.profile-handle{font-size:13px;color:var(--muted);margin-top:2px}
+.profile-bio{font-size:13px;color:#d6dde8;margin-top:8px;white-space:pre-wrap;line-height:1.45}
+.form-grid{display:grid;gap:10px;margin-top:14px}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+.input,.textarea{width:100%;background:#0e121b;border:1px solid var(--line);color:#fff;border-radius:10px;padding:10px 12px;font-size:14px;outline:none;font-family:inherit}
+.input:focus,.textarea:focus{border-color:var(--pink)}
+.textarea{min-height:76px;resize:vertical}
+.row-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.btn-primary{border:0;background:linear-gradient(135deg,var(--pink),#ff6584);color:#fff;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;cursor:pointer}
+.btn-ghost{border:1px solid var(--line);background:#101520;color:#fff;border-radius:10px;padding:10px 12px;font-size:13px;cursor:pointer}
+.btn-danger{border:1px solid #6b2737;background:#261017;color:#ff9bb0;border-radius:10px;padding:10px 12px;font-size:13px;cursor:pointer}
+.profiles-list{display:grid;gap:8px;margin-top:10px}
+.p-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#101520}
+.p-item.active{border-color:var(--gold)}
+.p-info{min-width:0}
+.p-title{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-sub{font-size:12px;color:var(--muted)}
+.toast{font-size:12px;color:#8ef0b8;min-height:18px;margin-top:6px}
 @media(min-width:620px){.feed{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-<header><div class="logo">Clip<span>Space</span></div></header>
+<header>
+  <div class="logo">Clip<span>Space</span></div>
+  <div class="header-right">
+    <input id="searchInput" class="search" type="search" placeholder="ভিডিও খুঁজুন..." oninput="renderFeed()">
+    <button class="mini-chip" onclick="openProfileTab()" title="প্রোফাইল">
+      <span id="headerAvatarWrap" class="dot">U</span>
+      <span id="headerName">Profile</span>
+    </button>
+  </div>
+</header>
 <main>
-<section id="home" class="page active"><div id="feed" class="feed"></div></section>
-<section id="friends" class="page"><h2 class="page-title">Friends</h2><div class="card notice">বন্ধু খোঁজা ও রিকুয়েস্ট পাঠানোর জন্য নিরাপদ লগইন এবং সার্ভার সংযোগ প্রয়োজন।</div></section>
-<section id="inbox" class="page"><h2 class="page-title">Inbox</h2><div class="card notice">ব্যক্তিগত মেসেজ চালু করতে সার্ভার-ভিত্তিক অ্যাকাউন্ট ব্যবস্থা প্রয়োজন।</div></section>
-<section id="profile" class="page"><h2 class="page-title">Profile</h2><div class="card notice">অ্যাকাউন্ট ও Premium সদস্যতা চালু করতে যাচাইকৃত সার্ভার এবং পেমেন্ট যাচাই প্রয়োজন।</div></section>
+  <section id="home" class="page active">
+    <div class="toolbar">
+      <span id="statusText">প্রস্তুত হচ্ছে…</span>
+      <button class="btn-mini" onclick="loadVideos(true)">রিফ্রেশ</button>
+    </div>
+    <div id="feed" class="feed"></div>
+  </section>
+  <section id="friends" class="page">
+    <h2 class="page-title">Friends</h2>
+    <div class="card notice" id="friendsStatus">বন্ধু খোঁজা ও রিকুয়েস্ট পাঠানোর জন্য নিরাপদ লগইন এবং সার্ভার সংযোগ প্রয়োজন।</div>
+  </section>
+  <section id="inbox" class="page">
+    <h2 class="page-title">Inbox</h2>
+    <div class="card notice" id="inboxStatus">ব্যক্তিগত মেসেজ চালু করতে সার্ভার-ভিত্তিক অ্যাকাউন্ট ব্যবস্থা প্রয়োজন।</div>
+  </section>
+  <section id="profile" class="page">
+    <h2 class="page-title">Profile</h2>
+    <div class="card">
+      <div class="profile-head">
+        <div id="profileAvatarBox" class="avatar-box">U</div>
+        <div class="profile-meta">
+          <div id="profileDisplayName" class="profile-name">Guest User</div>
+          <div id="profileDisplayHandle" class="profile-handle">@guest</div>
+          <div id="profileDisplayBio" class="profile-bio">এখানে আপনার প্রোফাইল তৈরি করুন।</div>
+        </div>
+      </div>
+
+      <form class="form-grid" onsubmit="saveProfile(event)">
+        <div class="field">
+          <label for="pName">নাম (আবশ্যক)</label>
+          <input id="pName" class="input" type="text" maxlength="40" placeholder="যেমন: Bayzid" required>
+        </div>
+        <div class="field">
+          <label for="pHandle">ইউজারনেম</label>
+          <input id="pHandle" class="input" type="text" maxlength="30" placeholder="যেমন: bayzid_bd">
+        </div>
+        <div class="field">
+          <label for="pBio">বায়ো</label>
+          <textarea id="pBio" class="textarea" maxlength="180" placeholder="নিজের সম্পর্কে সংক্ষেপে লিখুন..."></textarea>
+        </div>
+        <div class="field">
+          <label for="pAvatarFile">প্রোফাইল ছবি (যেকোনো ইউজার আপলোড করতে পারবে)</label>
+          <input id="pAvatarFile" class="input" type="file" accept="image/*" onchange="handleAvatarUpload(event)">
+        </div>
+        <div class="row-actions">
+          <button type="submit" class="btn-primary">প্রোফাইল সেভ করুন</button>
+          <button type="button" class="btn-ghost" onclick="startNewProfile()">নতুন প্রোফাইল</button>
+          <button type="button" class="btn-ghost" onclick="clearAvatar()">ছবি সরান</button>
+          <button type="button" class="btn-danger" id="deleteProfileBtn" onclick="deleteActiveProfile()">মুছুন</button>
+        </div>
+        <div id="profileToast" class="toast"></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div style="font-size:14px;font-weight:700">এই ডিভাইসে তৈরি প্রোফাইলসমূহ</div>
+      <div id="profilesList" class="profiles-list"></div>
+    </div>
+  </section>
 </main>
 <nav class="nav">
-<button class="active" data-tab="home" onclick="tab('home',this)"><span class="ico">⌂</span>Home</button>
-<button data-tab="friends" onclick="tab('friends',this)"><span class="ico">♧</span>Friends</button>
-<button data-tab="inbox" onclick="tab('inbox',this)"><span class="ico">▱</span>Inbox</button>
-<button data-tab="profile" onclick="tab('profile',this)"><span class="ico">♙</span>Profile</button>
+  <button class="active" data-tab="home" onclick="tab('home',this)"><span class="ico">⌂</span>Home</button>
+  <button data-tab="friends" onclick="tab('friends',this)"><span class="ico">♧</span>Friends</button>
+  <button data-tab="inbox" onclick="tab('inbox',this)"><span class="ico">▱</span>Inbox</button>
+  <button data-tab="profile" onclick="tab('profile',this)"><span class="ico">♙</span>Profile</button>
 </nav>
 <div class="player-wrap" id="player">
- <div class="player-top"><span id="playerTitle"></span><button class="close" onclick="closePlayer()">Close</button></div>
- <div class="ad-area" id="adArea">
-  <div class="ad-label">Advertisement</div>
-  <div id="adContainer"></div>
-  <button id="skipAd" onclick="skipAd()">Skip Ad</button>
-  <div class="notice" id="adMessage"></div>
- </div>
- <video id="mainVideo" controls playsinline></video>
+  <div class="player-top"><span id="playerTitle"></span><button class="close" onclick="closePlayer()">Close</button></div>
+  <div class="ad-area" id="adArea">
+    <div class="ad-label">Advertisement</div>
+    <div id="adContainer"></div>
+    <button id="skipAd" onclick="skipAd()">Skip Ad</button>
+    <div class="notice" id="adMessage"></div>
+  </div>
+  <video id="mainVideo" controls playsinline preload="metadata"></video>
 </div>
 <script>
-/* SET THESE ONCE IN THE SOURCE CODE.
-   GitHub repository must be public. Upload supported video files to VIDEO_FOLDER.
-   Do not put private tokens or passwords in this file. */
 const GITHUB_OWNER = "mdbayzidahmed27168-ctrl";
 const GITHUB_REPO = "Hot";
-
-/* Ad integration:
-   Add only an approved ad-network VAST tag URL here.
-   Generic smartlinks / redirect links are intentionally not run as video ads.
-   A VAST-compatible ad server or SDK is required for real skippable pre-roll ads. */
 const VAST_TAG_URL = "";
+const CACHE_KEY = `clipspace_${GITHUB_OWNER}_${GITHUB_REPO}_v1`;
+const CACHE_TTL = 15 * 60 * 1000;
+const PROFILES_KEY = "clipspace_profiles_v1";
+const ACTIVE_PROFILE_KEY = "clipspace_active_profile_v1";
 
-let videos=[],skipTimer=null,activeVideo=null;
-const $=id=>document.getElementById(id);
-function tab(id,btn){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}
-async function loadVideos(){
- const feed=$('feed');
- feed.innerHTML='<div class="notice" style="grid-column:1/-1;padding:24px">ভিডিও লোড হচ্ছে…</div>';
- try{
-  const base=`https://api.github.com/repos/${encodeURIComponent(GITHUB_OWNER)}/${encodeURIComponent(GITHUB_REPO)}`;
-  const repoRes=await fetch(base,{headers:{Accept:'application/vnd.github+json'}});
-  if(!repoRes.ok) throw new Error(repoRes.status===404?'রিপোজিটরি পাওয়া যায়নি বা Public নয়।':`GitHub error: ${repoRes.status}`);
-  const repo=await repoRes.json();
-  const branch=repo.default_branch;
-  const treeRes=await fetch(`${base}/git/trees/${encodeURIComponent(branch)}?recursive=1`,{headers:{Accept:'application/vnd.github+json'}});
-  if(!treeRes.ok) throw new Error(`ভিডিও তালিকা আনা যায়নি (GitHub ${treeRes.status})`);
-  const tree=await treeRes.json();
-  if(tree.truncated) throw new Error('রিপোজিটরিতে অনেক ফাইল আছে; GitHub-এর তালিকা অসম্পূর্ণ এসেছে।');
-  videos=(tree.tree||[])
-   .filter(f=>f.type==='blob'&&/\.(mp4|webm|mov|m4v|ogv)$/i.test(f.path))
-   .map(f=>({name:f.path.split('/').pop(),path:f.path,download_url:`https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${encodeURIComponent(branch)}/${f.path.split('/').map(encodeURIComponent).join('/')}`}))
-   .sort((a,b)=>a.path.localeCompare(b.path));
-  if(!videos.length){
-   feed.innerHTML='<div class="notice" style="grid-column:1/-1;padding:24px">Hot রিপোজিটরিতে কোনো সমর্থিত ভিডিও পাওয়া যায়নি। MP4 বা WebM ভিডিও আপলোড করো।</div>';
-   return;
+let videos = [], skipTimer = null, activeVideo = null;
+let profiles = [], activeProfileId = "", draftAvatar = "";
+const $ = id => document.getElementById(id);
+
+function tab(id, btn) {
+  document.querySelectorAll('.page').forEach(x => x.classList.remove('active'));
+  $(id).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(x => x.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function openProfileTab() {
+  const btn = document.querySelector('.nav button[data-tab="profile"]');
+  tab('profile', btn);
+}
+
+function makeId() {
+  return 'p_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+}
+
+function normalizeHandle(v) {
+  const clean = String(v || '').trim().replace(/^@+/, '').toLowerCase().replace(/[^a-z0-9._-]/g, '');
+  return clean || 'user';
+}
+
+function loadProfiles() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(PROFILES_KEY) || '[]');
+    profiles = Array.isArray(saved) ? saved : [];
+  } catch { profiles = []; }
+  if (!profiles.length) {
+    const initial = {
+      id: makeId(),
+      name: 'Guest User',
+      handle: 'guest',
+      bio: 'নিজের প্রোফাইল তৈরি করুন।',
+      avatar: ''
+    };
+    profiles = [initial];
+    saveProfilesStore();
   }
-  feed.innerHTML=videos.map((f,i)=>`<button class="tile" style="padding:0;text-align:left;color:inherit;border:1px solid var(--line)" onclick="playVideo(${i})"><video class="thumb" muted playsinline preload="metadata" src="${f.download_url}"></video><div class="tile-name">${safe(f.path)}</div></button>`).join('');
- }catch(e){
-  feed.innerHTML=`<div class="notice" style="grid-column:1/-1;padding:24px">${safe(e.message||'ভিডিও লোড করা যায়নি।')}</div>`;
- }
+  const savedActive = localStorage.getItem(ACTIVE_PROFILE_KEY) || '';
+  activeProfileId = profiles.some(p => p.id === savedActive) ? savedActive : profiles[0].id;
+  localStorage.setItem(ACTIVE_PROFILE_KEY, activeProfileId);
+  const current = getActiveProfile();
+  draftAvatar = current ? current.avatar : '';
+  fillForm(current);
+  renderProfileUI();
 }
-function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function playVideo(i){
- activeVideo=videos[i];$('playerTitle').textContent=activeVideo.name;$('player').classList.add('open');
- $('mainVideo').style.display='none';$('mainVideo').pause();$('adArea').style.display='block';$('skipAd').style.display='none';
- $('adContainer').innerHTML='';$('adMessage').textContent='';
- if(VAST_TAG_URL){$('adMessage').textContent='VAST বিজ্ঞাপন সংযোগের জন্য উপযুক্ত ad SDK যুক্ত করতে হবে।';}
- else {startContent();}
+
+function saveProfilesStore() {
+  try { localStorage.setItem(PROFILES_KEY, JSON.stringify(profiles)); } catch {}
 }
-function startContent(){
- clearTimeout(skipTimer);$('adArea').style.display='none';
- const v=$('mainVideo');v.src=activeVideo.download_url;v.style.display='block';v.play().catch(()=>{});
+
+function getActiveProfile() {
+  return profiles.find(p => p.id === activeProfileId) || profiles[0] || null;
 }
-function skipAd(){startContent()}
-function closePlayer(){clearTimeout(skipTimer);$('mainVideo').pause();$('mainVideo').removeAttribute('src');$('mainVideo').load();$('player').classList.remove('open')}
+
+function fillForm(p) {
+  if (!p) return;
+  $('pName').value = p.name || '';
+  $('pHandle').value = p.handle || '';
+  $('pBio').value = p.bio || '';
+  draftAvatar = p.avatar || '';
+}
+
+function setAvatarContent(el, profile, fallbackAvatar) {
+  const avatar = fallbackAvatar !== undefined ? fallbackAvatar : (profile?.avatar || '');
+  const letter = (profile?.name || 'U').trim().charAt(0).toUpperCase() || 'U';
+  if (avatar) {
+    el.innerHTML = `<img src="${safe(avatar)}" alt="${safe(profile?.name || 'Avatar')}">`;
+  } else {
+    el.textContent = letter;
+  }
+}
+
+function renderProfileUI() {
+  const p = getActiveProfile();
+  if (!p) return;
+  $('headerName').textContent = p.name || 'Profile';
+  setAvatarContent($('headerAvatarWrap'), p);
+
+  $('profileDisplayName').textContent = p.name || 'Guest User';
+  $('profileDisplayHandle').textContent = '@' + (p.handle || 'guest');
+  $('profileDisplayBio').textContent = p.bio || 'কোনো বায়ো যুক্ত করা হয়নি।';
+  setAvatarContent($('profileAvatarBox'), p, draftAvatar);
+
+  $('friendsStatus').textContent = `বর্তমান প্রোফাইল: ${p.name} (@${p.handle})। বন্ধু খোঁজা ও রিকুয়েস্ট পাঠানোর জন্য নিরাপদ লগইন এবং সার্ভার সংযোগ প্রয়োজন।`;
+  $('inboxStatus').textContent = `বর্তমান প্রোফাইল: ${p.name} (@${p.handle})। ব্যক্তিগত মেসেজ চালু করতে সার্ভার-ভিত্তিক অ্যাকাউন্ট ব্যবস্থা প্রয়োজন।`;
+
+  $('deleteProfileBtn').style.display = profiles.length > 1 ? 'inline-block' : 'none';
+  $('profilesList').innerHTML = profiles.map(item => `
+    <div class="p-item ${item.id === activeProfileId ? 'active' : ''}">
+      <div class="p-info">
+        <div class="p-title">${safe(item.name)} ${item.id === activeProfileId ? '(সক্রিয়)' : ''}</div>
+        <div class="p-sub">@${safe(item.handle)}</div>
+      </div>
+      <button class="btn-mini" onclick="switchProfile('${item.id}')">${item.id === activeProfileId ? 'চলমান' : 'ব্যবহার করুন'}</button>
+    </div>
+  `).join('');
+}
+
+function handleAvatarUpload(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const size = 240;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const minSide = Math.min(img.width, img.height);
+      const sx = (img.width - minSide) / 2;
+      const sy = (img.height - minSide) / 2;
+      ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+      draftAvatar = canvas.toDataURL('image/jpeg', 0.82);
+      setAvatarContent($('profileAvatarBox'), { name: $('pName').value || 'U' }, draftAvatar);
+      $('profileToast').textContent = 'ছবি প্রস্তুত হয়েছে। সেভ করুন বাটনে চাপুন।';
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearAvatar() {
+  draftAvatar = '';
+  $('pAvatarFile').value = '';
+  setAvatarContent($('profileAvatarBox'), { name: $('pName').value || 'U' }, '');
+  $('profileToast').textContent = 'ছবি সরানো হয়েছে। সেভ করলে কার্যকর হবে।';
+}
+
+function saveProfile(e) {
+  e.preventDefault();
+  const name = $('pName').value.trim();
+  if (!name) return;
+  const handle = normalizeHandle($('pHandle').value || name);
+  const bio = $('pBio').value.trim();
+  const idx = profiles.findIndex(p => p.id === activeProfileId);
+  const updated = {
+    id: idx >= 0 ? profiles[idx].id : makeId(),
+    name,
+    handle,
+    bio,
+    avatar: draftAvatar || ''
+  };
+  if (idx >= 0) profiles[idx] = updated;
+  else profiles.unshift(updated);
+  activeProfileId = updated.id;
+  localStorage.setItem(ACTIVE_PROFILE_KEY, activeProfileId);
+  saveProfilesStore();
+  renderProfileUI();
+  $('profileToast').textContent = 'প্রোফাইল সেভ হয়েছে।';
+}
+
+function startNewProfile() {
+  activeProfileId = makeId();
+  draftAvatar = '';
+  $('pName').value = '';
+  $('pHandle').value = '';
+  $('pBio').value = '';
+  $('pAvatarFile').value = '';
+  setAvatarContent($('profileAvatarBox'), { name: 'N' }, '');
+  $('pName').focus();
+  $('profileToast').textContent = 'নতুন প্রোফাইলের তথ্য লিখে সেভ করুন।';
+}
+
+function switchProfile(id) {
+  if (!profiles.some(p => p.id === id)) return;
+  activeProfileId = id;
+  localStorage.setItem(ACTIVE_PROFILE_KEY, activeProfileId);
+  fillForm(getActiveProfile());
+  renderProfileUI();
+  $('profileToast').textContent = 'প্রোফাইল পরিবর্তন হয়েছে।';
+}
+
+function deleteActiveProfile() {
+  if (profiles.length <= 1) return;
+  profiles = profiles.filter(p => p.id !== activeProfileId);
+  activeProfileId = profiles[0].id;
+  localStorage.setItem(ACTIVE_PROFILE_KEY, activeProfileId);
+  saveProfilesStore();
+  fillForm(getActiveProfile());
+  renderProfileUI();
+  $('profileToast').textContent = 'প্রোফাইল মুছে ফেলা হয়েছে।';
+}
+
+function buildRawUrl(branch, path) {
+  const encodedPath = path.split('/').map(encodeURIComponent).join('/');
+  return `https://raw.githubusercontent.com/${encodeURIComponent(GITHUB_OWNER)}/${encodeURIComponent(GITHUB_REPO)}/${encodeURIComponent(branch)}/${encodedPath}`;
+}
+
+function readCache() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+    if (!raw || Date.now() - raw.ts > CACHE_TTL) return null;
+    return Array.isArray(raw.items) ? raw.items : null;
+  } catch { return null; }
+}
+
+function writeCache(items) {
+  try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), items })); } catch {}
+}
+
+async function loadVideos(force = false) {
+  const feed = $('feed');
+  if (!force) {
+    const cached = readCache();
+    if (cached && cached.length) {
+      videos = cached;
+      $('statusText').textContent = `${videos.length}টি ভিডিও (ক্যাশ থেকে)`;
+      renderFeed();
+      return;
+    }
+  }
+  $('statusText').textContent = 'লোড হচ্ছে…';
+  feed.innerHTML = '<div class="notice" style="grid-column:1/-1;padding:24px">ভিডিও লোড হচ্ছে…</div>';
+  try {
+    const base = `https://api.github.com/repos/${encodeURIComponent(GITHUB_OWNER)}/${encodeURIComponent(GITHUB_REPO)}`;
+    const repoRes = await fetch(base, { headers: { Accept: 'application/vnd.github+json' } });
+    if (!repoRes.ok) throw new Error(repoRes.status === 404 ? 'রিপোজিটরি পাওয়া যায়নি বা Public নয়।' : `GitHub error: ${repoRes.status}`);
+    const repo = await repoRes.json();
+    const branch = repo.default_branch;
+    const treeRes = await fetch(`${base}/git/trees/${encodeURIComponent(branch)}?recursive=1`, { headers: { Accept: 'application/vnd.github+json' } });
+    if (!treeRes.ok) throw new Error(`ভিডিও তালিকা আনা যায়নি (GitHub ${treeRes.status})`);
+    const tree = await treeRes.json();
+    if (tree.truncated) throw new Error('রিপোজিটরিতে অনেক ফাইল আছে; GitHub-এর তালিকা অসম্পূর্ণ এসেছে।');
+    videos = (tree.tree || [])
+      .filter(f => f.type === 'blob' && /\.(mp4|webm|mov|m4v|ogv)$/i.test(f.path))
+      .map(f => ({ name: f.path.split('/').pop(), path: f.path, download_url: buildRawUrl(branch, f.path) }))
+      .sort((a, b) => a.path.localeCompare(b.path));
+    writeCache(videos);
+    $('statusText').textContent = `${videos.length}টি ভিডিও`;
+    renderFeed();
+  } catch (e) {
+    $('statusText').textContent = 'ব্যর্থ';
+    feed.innerHTML = `<div class="notice" style="grid-column:1/-1;padding:24px">${safe(e.message || 'ভিডিও লোড করা যায়নি।')}</div>`;
+  }
+}
+
+function renderFeed() {
+  const feed = $('feed');
+  const q = ($('searchInput').value || '').trim().toLowerCase();
+  const list = videos
+    .map((item, idx) => ({ item, idx }))
+    .filter(({ item }) => !q || item.path.toLowerCase().includes(q));
+  if (!list.length) {
+    feed.innerHTML = `<div class="notice" style="grid-column:1/-1;padding:24px">${videos.length ? 'কোনো ম্যাচিং ভিডিও পাওয়া যায়নি।' : `${safe(GITHUB_REPO)} রিপোজিটরিতে কোনো সমর্থিত ভিডিও পাওয়া যায়নি।`}</div>`;
+    return;
+  }
+  feed.innerHTML = list.map(({ item, idx }) => `
+    <button class="tile" style="padding:0;text-align:left;color:inherit;border:1px solid var(--line)" onclick="playVideo(${idx})">
+      <div class="thumb">▶ Play</div>
+      <div class="tile-name">${safe(item.path)}</div>
+    </button>
+  `).join('');
+}
+
+function safe(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+
+function playVideo(i) {
+  activeVideo = videos[i];
+  if (!activeVideo) return;
+  $('playerTitle').textContent = activeVideo.name;
+  $('player').classList.add('open');
+  $('mainVideo').style.display = 'none';
+  $('mainVideo').pause();
+  $('adArea').style.display = 'block';
+  $('skipAd').style.display = 'none';
+  $('adContainer').innerHTML = '';
+  $('adMessage').textContent = '';
+  if (VAST_TAG_URL) {
+    $('adMessage').textContent = 'VAST বিজ্ঞাপন সংযোগের জন্য উপযুক্ত ad SDK যুক্ত করতে হবে।';
+  } else {
+    startContent();
+  }
+}
+
+function startContent() {
+  clearTimeout(skipTimer);
+  $('adArea').style.display = 'none';
+  const v = $('mainVideo');
+  v.src = activeVideo.download_url;
+  v.style.display = 'block';
+  v.play().catch(() => {});
+}
+
+function skipAd() { startContent(); }
+
+function closePlayer() {
+  clearTimeout(skipTimer);
+  const v = $('mainVideo');
+  v.pause();
+  v.removeAttribute('src');
+  v.load();
+  $('player').classList.remove('open');
+}
+
+loadProfiles();
 loadVideos();
 </script>
 </body>
