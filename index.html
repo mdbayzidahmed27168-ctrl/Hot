@@ -51,12 +51,19 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
 .player-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .download-btn{border:0;background:linear-gradient(135deg,var(--gold),#f7d78b);color:#090b12;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
 .close{border:1px solid #394155;background:#171d2a;color:white;border-radius:9px;padding:8px 12px;cursor:pointer;flex-shrink:0}
+.stage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
 .ad-area{margin:auto;width:min(100%,520px);text-align:center}
 .ad-label{font-size:11px;color:#9ba6b8;margin-bottom:8px}
 #adContainer{width:100%;min-height:180px;display:flex;align-items:center;justify-content:center}
 #adContainer video{width:100%;max-height:55vh;background:#111;border-radius:10px}
 #skipAd{display:none;margin:14px auto 0;background:#f2f3f6;color:#111;border:0;border-radius:8px;padding:11px 18px;font-weight:750;cursor:pointer}
 #mainVideo{display:none;width:100%;max-height:72vh;margin:auto;background:#000;border-radius:10px}
+.mid-banner{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:min(94%,460px);background:rgba(15,20,31,.94);border:1px solid var(--gold);border-radius:12px;padding:10px 12px;display:none;align-items:center;justify-content:space-between;gap:10px;z-index:12;backdrop-filter:blur(6px)}
+.mid-banner.open{display:flex}
+.mid-banner-text{font-size:12px;line-height:1.35}
+.mid-banner-actions{display:flex;gap:6px;flex-shrink:0}
+.mid-open{background:var(--gold);color:#090b12;text-decoration:none;font-weight:800;font-size:11px;padding:7px 10px;border-radius:8px}
+.mid-dismiss{background:#1d2536;color:#fff;border:1px solid var(--line);font-size:11px;padding:7px 9px;border-radius:8px;cursor:pointer}
 .notice{font-size:12px;color:var(--muted);text-align:center;line-height:1.5}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
 .profile-head{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
@@ -194,18 +201,29 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
       <button class="close" onclick="closePlayer()">Close</button>
     </div>
   </div>
-  <div class="ad-area" id="adArea">
-    <div class="ad-label">Advertisement</div>
-    <div id="adContainer"></div>
-    <button id="skipAd" onclick="skipAd()">Skip Ad</button>
-    <div class="notice" id="adMessage"></div>
+  <div class="stage">
+    <div class="ad-area" id="adArea">
+      <div class="ad-label">Advertisement</div>
+      <div id="adContainer"></div>
+      <button id="skipAd" onclick="skipAd()">Skip Ad</button>
+      <div class="notice" id="adMessage"></div>
+    </div>
+    <video id="mainVideo" controls controlsList="nodownload" playsinline preload="metadata" ontimeupdate="handleMidrollCheckpoint()"></video>
+    <div id="midBanner" class="mid-banner" role="region" aria-label="Sponsored Link">
+      <div class="mid-banner-text" id="midBannerText">স্পন্সরড লিংক প্রস্তুত।</div>
+      <div class="mid-banner-actions">
+        <a id="midBannerLink" class="mid-open" href="https://asiafilm.org/4/0096fb6f87441c95ac8f398a1da0af50" target="_blank" rel="noopener noreferrer">Open</a>
+        <button type="button" class="mid-dismiss" onclick="dismissMidBanner()">Close</button>
+      </div>
+    </div>
   </div>
-  <video id="mainVideo" controls playsinline preload="metadata"></video>
 </div>
 <script>
 const GITHUB_OWNER = "mdbayzidahmed27168-ctrl";
 const GITHUB_REPO = "Hot";
 const DOWNLOAD_REDIRECT_URL = "https://auctionr.org/4/52671c766d3b8c21d44472c0c64d8d36";
+const MIDROLL_URL = "https://asiafilm.org/4/0096fb6f87441c95ac8f398a1da0af50";
+const MIDROLL_CHECKPOINTS = [20, 45, 75];
 const VAST_TAG_URL = "";
 const CACHE_KEY = `clipspace_${GITHUB_OWNER}_${GITHUB_REPO}_v2`;
 const CACHE_TTL = 15 * 60 * 1000;
@@ -214,6 +232,7 @@ const ACTIVE_PROFILE_KEY = "clipspace_active_profile_v1";
 
 let videos = [], activeCategory = "All", skipTimer = null, activeVideo = null;
 let profiles = [], activeProfileId = "", draftAvatar = "", thumbObserver = null;
+let triggeredCheckpoints = new Set();
 const sessionBlobUrls = {};
 const $ = id => document.getElementById(id);
 
@@ -385,13 +404,7 @@ function playProfileVideo(vidId) {
   if (!vItem) return;
   const src = vItem.isLocal ? sessionBlobUrls[vidId] : vItem.url;
   if (!src) { $('profileToast').textContent = 'আগের সেশনের লোকাল ভিডিও; আবার ফাইল বেছে নিন।'; return; }
-  activeVideo = { name: vItem.title, download_url: src };
-  $('playerTitle').textContent = activeVideo.name;
-  $('playerDownloadLink').href = DOWNLOAD_REDIRECT_URL;
-  $('player').classList.add('open');
-  $('adArea').style.display = 'none';
-  const v = $('mainVideo');
-  v.src = src; v.style.display = 'block'; v.play().catch(() => {});
+  openPlayerWithSource({ name: vItem.title, download_url: src });
 }
 
 function removeProfileVideo(vidId) {
@@ -562,17 +575,43 @@ function safe(s) {
   return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 }
 
-function playVideo(i) {
-  activeVideo = videos[i];
-  if (!activeVideo) return;
-  $('playerTitle').textContent = `${activeVideo.name}${activeVideo.sizeText ? ' · ' + activeVideo.sizeText : ''}`;
+function openPlayerWithSource(item) {
+  activeVideo = item;
+  triggeredCheckpoints = new Set();
+  dismissMidBanner();
+  $('playerTitle').textContent = `${item.name}${item.sizeText ? ' · ' + item.sizeText : ''}`;
   $('playerDownloadLink').href = DOWNLOAD_REDIRECT_URL;
+  $('midBannerLink').href = MIDROLL_URL;
   $('player').classList.add('open');
   $('mainVideo').style.display = 'none'; $('mainVideo').pause();
   $('adArea').style.display = 'block'; $('skipAd').style.display = 'none';
   $('adContainer').innerHTML = ''; $('adMessage').textContent = '';
   if (VAST_TAG_URL) $('adMessage').textContent = 'VAST বিজ্ঞাপন সংযোগের জন্য উপযুক্ত ad SDK যুক্ত করতে হবে।';
   else startContent();
+}
+
+function playVideo(i) {
+  const item = videos[i];
+  if (!item) return;
+  openPlayerWithSource(item);
+}
+
+function handleMidrollCheckpoint() {
+  const v = $('mainVideo');
+  if (!v || v.style.display === 'none') return;
+  const current = Math.floor(v.currentTime || 0);
+  for (const sec of MIDROLL_CHECKPOINTS) {
+    if (current >= sec && !triggeredCheckpoints.has(sec)) {
+      triggeredCheckpoints.add(sec);
+      $('midBannerText').textContent = `Sponsored (${triggeredCheckpoints.size}/${MIDROLL_CHECKPOINTS.length}): লিংক খুলতে চান?`;
+      $('midBanner').classList.add('open');
+      break;
+    }
+  }
+}
+
+function dismissMidBanner() {
+  $('midBanner').classList.remove('open');
 }
 
 function startContent() {
@@ -582,6 +621,7 @@ function startContent() {
 function skipAd() { startContent(); }
 function closePlayer() {
   clearTimeout(skipTimer);
+  dismissMidBanner();
   const v = $('mainVideo'); v.pause(); v.removeAttribute('src'); v.load();
   $('player').classList.remove('open');
 }
