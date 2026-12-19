@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b12">
+<title>ClipSpace</title>
+<style>
+:root{color-scheme:dark;--bg:#090b12;--panel:#151a25;--line:#293143;--muted:#9ca7b9;--pink:#ff3568;--gold:#e8bf65}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{height:58px;display:flex;align-items:center;padding:0 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#090b12;z-index:4}
+.logo{font-size:21px;font-weight:850}.logo span{color:var(--pink)}
+main{max-width:780px;margin:auto;padding:12px 10px 90px;min-height:calc(100vh - 134px)}
+.page{display:none}.page.active{display:block}
+.feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.thumb{width:100%;aspect-ratio:9/13;object-fit:cover;display:block;background:#05070c}
+.tile-name{padding:8px 9px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav{position:fixed;bottom:0;left:0;right:0;height:72px;padding-bottom:env(safe-area-inset-bottom);display:flex;align-items:center;justify-content:space-around;background:#090b12;border-top:1px solid var(--line);z-index:5}
+.nav button{border:0;background:none;color:#aab3c2;min-width:60px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px}
+.nav button.active{color:#fff}.ico{font-size:23px;line-height:1}
+.page-title{font-size:20px;margin:12px 6px}.empty{min-height:40vh}
+.player-wrap{position:fixed;inset:0;background:#05060a;z-index:10;display:none;flex-direction:column;padding:12px}
+.player-wrap.open{display:flex}.player-top{display:flex;justify-content:space-between;align-items:center;padding:8px 2px}
+.close{border:1px solid #394155;background:#171d2a;color:white;border-radius:9px;padding:8px 12px}
+.ad-area{margin:auto;width:min(100%,520px);text-align:center}
+.ad-label{font-size:11px;color:#9ba6b8;margin-bottom:8px}
+#adContainer{width:100%;min-height:180px;display:flex;align-items:center;justify-content:center}
+#adContainer video{width:100%;max-height:55vh;background:#111;border-radius:10px}
+#skipAd{display:none;margin:14px auto 0;background:#f2f3f6;color:#111;border:0;border-radius:8px;padding:11px 18px;font-weight:750}
+#mainVideo{display:none;width:100%;max-height:72vh;margin:auto;background:#000}
+.notice{font-size:12px;color:var(--muted);text-align:center;line-height:1.5}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+@media(min-width:620px){.feed{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="logo">Clip<span>Space</span></div></header>
+<main>
+<section id="home" class="page active"><div id="feed" class="feed"></div></section>
+<section id="friends" class="page"><h2 class="page-title">Friends</h2><div class="card notice">বন্ধু খোঁজা ও রিকুয়েস্ট পাঠানোর জন্য নিরাপদ লগইন এবং সার্ভার সংযোগ প্রয়োজন।</div></section>
+<section id="inbox" class="page"><h2 class="page-title">Inbox</h2><div class="card notice">ব্যক্তিগত মেসেজ চালু করতে সার্ভার-ভিত্তিক অ্যাকাউন্ট ব্যবস্থা প্রয়োজন।</div></section>
+<section id="profile" class="page"><h2 class="page-title">Profile</h2><div class="card notice">অ্যাকাউন্ট ও Premium সদস্যতা চালু করতে যাচাইকৃত সার্ভার এবং পেমেন্ট যাচাই প্রয়োজন।</div></section>
+</main>
+<nav class="nav">
+<button class="active" data-tab="home" onclick="tab('home',this)"><span class="ico">⌂</span>Home</button>
+<button data-tab="friends" onclick="tab('friends',this)"><span class="ico">♧</span>Friends</button>
+<button data-tab="inbox" onclick="tab('inbox',this)"><span class="ico">▱</span>Inbox</button>
+<button data-tab="profile" onclick="tab('profile',this)"><span class="ico">♙</span>Profile</button>
+</nav>
+<div class="player-wrap" id="player">
+ <div class="player-top"><span id="playerTitle"></span><button class="close" onclick="closePlayer()">Close</button></div>
+ <div class="ad-area" id="adArea">
+  <div class="ad-label">Advertisement</div>
+  <div id="adContainer"></div>
+  <button id="skipAd" onclick="skipAd()">Skip Ad</button>
+  <div class="notice" id="adMessage"></div>
+ </div>
+ <video id="mainVideo" controls playsinline></video>
+</div>
+<script>
+/* SET THESE ONCE IN THE SOURCE CODE.
+   GitHub repository must be public. Upload supported video files to VIDEO_FOLDER.
+   Do not put private tokens or passwords in this file. */
+const GITHUB_OWNER = "SET_GITHUB_USERNAME";
+const GITHUB_REPO = "SET_PUBLIC_REPOSITORY";
+const VIDEO_FOLDER = "videos";
+
+/* Ad integration:
+   Add only an approved ad-network VAST tag URL here.
+   Generic smartlinks / redirect links are intentionally not run as video ads.
+   A VAST-compatible ad server or SDK is required for real skippable pre-roll ads. */
+const VAST_TAG_URL = "";
+
+let videos=[],skipTimer=null,activeVideo=null;
+const $=id=>document.getElementById(id);
+function tab(id,btn){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}
+async function loadVideos(){
+ const feed=$('feed');
+ if(GITHUB_OWNER.startsWith('SET_')||GITHUB_REPO.startsWith('SET_'))return;
+ try{
+  const url=`https://api.github.com/repos/${encodeURIComponent(GITHUB_OWNER)}/${encodeURIComponent(GITHUB_REPO)}/contents/${VIDEO_FOLDER}`;
+  const r=await fetch(url,{headers:{Accept:'application/vnd.github+json'}});
+  if(!r.ok)return;
+  const data=await r.json();
+  videos=data.filter(f=>f.type==='file'&&/\.(mp4|webm|mov|m4v|ogv)$/i.test(f.name));
+  feed.innerHTML=videos.map((f,i)=>`<button class="tile" style="padding:0;text-align:left;color:inherit;border:1px solid var(--line)" onclick="playVideo(${i})"><video class="thumb" muted playsinline preload="metadata" src="${f.download_url}"></video><div class="tile-name">${safe(f.name)}</div></button>`).join('');
+ }catch(e){/* Keep feed empty if source is unavailable. */}
+}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function playVideo(i){
+ activeVideo=videos[i];$('playerTitle').textContent=activeVideo.name;$('player').classList.add('open');
+ $('mainVideo').style.display='none';$('mainVideo').pause();$('adArea').style.display='block';$('skipAd').style.display='none';
+ $('adContainer').innerHTML='';$('adMessage').textContent='';
+ if(VAST_TAG_URL){$('adMessage').textContent='VAST বিজ্ঞাপন সংযোগের জন্য উপযুক্ত ad SDK যুক্ত করতে হবে।';}
+ else {startContent();}
+}
+function startContent(){
+ clearTimeout(skipTimer);$('adArea').style.display='none';
+ const v=$('mainVideo');v.src=activeVideo.download_url;v.style.display='block';v.play().catch(()=>{});
+}
+function skipAd(){startContent()}
+function closePlayer(){clearTimeout(skipTimer);$('mainVideo').pause();$('mainVideo').removeAttribute('src');$('mainVideo').load();$('player').classList.remove('open')}
+loadVideos();
+</script>
+</body>
+</html>
