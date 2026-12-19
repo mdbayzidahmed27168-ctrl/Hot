@@ -62,9 +62,8 @@ main{max-width:780px;margin:auto;padding:12px 10px 90px;min-height:calc(100vh - 
 /* SET THESE ONCE IN THE SOURCE CODE.
    GitHub repository must be public. Upload supported video files to VIDEO_FOLDER.
    Do not put private tokens or passwords in this file. */
-const GITHUB_OWNER = "SET_GITHUB_USERNAME";
-const GITHUB_REPO = "SET_PUBLIC_REPOSITORY";
-const VIDEO_FOLDER = "videos";
+const GITHUB_OWNER = "mdbayzidahmed27168-ctrl";
+const GITHUB_REPO = "Hot";
 
 /* Ad integration:
    Add only an approved ad-network VAST tag URL here.
@@ -77,15 +76,29 @@ const $=id=>document.getElementById(id);
 function tab(id,btn){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}
 async function loadVideos(){
  const feed=$('feed');
- if(GITHUB_OWNER.startsWith('SET_')||GITHUB_REPO.startsWith('SET_'))return;
+ feed.innerHTML='<div class="notice" style="grid-column:1/-1;padding:24px">ভিডিও লোড হচ্ছে…</div>';
  try{
-  const url=`https://api.github.com/repos/${encodeURIComponent(GITHUB_OWNER)}/${encodeURIComponent(GITHUB_REPO)}/contents/${VIDEO_FOLDER}`;
-  const r=await fetch(url,{headers:{Accept:'application/vnd.github+json'}});
-  if(!r.ok)return;
-  const data=await r.json();
-  videos=data.filter(f=>f.type==='file'&&/\.(mp4|webm|mov|m4v|ogv)$/i.test(f.name));
-  feed.innerHTML=videos.map((f,i)=>`<button class="tile" style="padding:0;text-align:left;color:inherit;border:1px solid var(--line)" onclick="playVideo(${i})"><video class="thumb" muted playsinline preload="metadata" src="${f.download_url}"></video><div class="tile-name">${safe(f.name)}</div></button>`).join('');
- }catch(e){/* Keep feed empty if source is unavailable. */}
+  const base=`https://api.github.com/repos/${encodeURIComponent(GITHUB_OWNER)}/${encodeURIComponent(GITHUB_REPO)}`;
+  const repoRes=await fetch(base,{headers:{Accept:'application/vnd.github+json'}});
+  if(!repoRes.ok) throw new Error(repoRes.status===404?'রিপোজিটরি পাওয়া যায়নি বা Public নয়।':`GitHub error: ${repoRes.status}`);
+  const repo=await repoRes.json();
+  const branch=repo.default_branch;
+  const treeRes=await fetch(`${base}/git/trees/${encodeURIComponent(branch)}?recursive=1`,{headers:{Accept:'application/vnd.github+json'}});
+  if(!treeRes.ok) throw new Error(`ভিডিও তালিকা আনা যায়নি (GitHub ${treeRes.status})`);
+  const tree=await treeRes.json();
+  if(tree.truncated) throw new Error('রিপোজিটরিতে অনেক ফাইল আছে; GitHub-এর তালিকা অসম্পূর্ণ এসেছে।');
+  videos=(tree.tree||[])
+   .filter(f=>f.type==='blob'&&/\.(mp4|webm|mov|m4v|ogv)$/i.test(f.path))
+   .map(f=>({name:f.path.split('/').pop(),path:f.path,download_url:`https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${encodeURIComponent(branch)}/${f.path.split('/').map(encodeURIComponent).join('/')}`}))
+   .sort((a,b)=>a.path.localeCompare(b.path));
+  if(!videos.length){
+   feed.innerHTML='<div class="notice" style="grid-column:1/-1;padding:24px">Hot রিপোজিটরিতে কোনো সমর্থিত ভিডিও পাওয়া যায়নি। MP4 বা WebM ভিডিও আপলোড করো।</div>';
+   return;
+  }
+  feed.innerHTML=videos.map((f,i)=>`<button class="tile" style="padding:0;text-align:left;color:inherit;border:1px solid var(--line)" onclick="playVideo(${i})"><video class="thumb" muted playsinline preload="metadata" src="${f.download_url}"></video><div class="tile-name">${safe(f.path)}</div></button>`).join('');
+ }catch(e){
+  feed.innerHTML=`<div class="notice" style="grid-column:1/-1;padding:24px">${safe(e.message||'ভিডিও লোড করা যায়নি।')}</div>`;
+ }
 }
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function playVideo(i){
