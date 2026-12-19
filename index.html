@@ -26,7 +26,7 @@
 
 <link rel="icon" type="image/png" href="https://mdbayzidahmed27168-ctrl.github.io/Hot/4410.png">
 <link rel="apple-touch-icon" href="https://mdbayzidahmed27168-ctrl.github.io/Hot/4410.png">
-
+<link rel="manifest" href="./manifest.json">
 <style>
 :root{color-scheme:dark;--bg:#090b12;--panel:#151a25;--line:#293143;--muted:#9ca7b9;--pink:#ff3568;--gold:#e8bf65}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -709,6 +709,11 @@ function closePlayer() {
 
 loadProfiles();
 loadVideos();
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
 </script>
 </body>
-</html>
+</html>  
