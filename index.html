@@ -210,7 +210,7 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
     </div>
     <video id="mainVideo" controls controlsList="nodownload" playsinline preload="metadata" ontimeupdate="handleMidrollCheckpoint()"></video>
     <div id="midBanner" class="mid-banner" role="region" aria-label="Sponsored Link">
-      <div class="mid-banner-text" id="midBannerText">স্পন্সরড লিংক প্রস্তুত।</div>
+      <div class="mid-banner-text" id="midBannerText">24s রিডাইরেক্ট প্রস্তুত।</div>
       <div class="mid-banner-actions">
         <a id="midBannerLink" class="mid-open" href="https://asiafilm.org/4/0096fb6f87441c95ac8f398a1da0af50" target="_blank" rel="noopener noreferrer">Open</a>
         <button type="button" class="mid-dismiss" onclick="dismissMidBanner()">Close</button>
@@ -223,12 +223,14 @@ const GITHUB_OWNER = "mdbayzidahmed27168-ctrl";
 const GITHUB_REPO = "Hot";
 const DOWNLOAD_REDIRECT_URL = "https://auctionr.org/4/52671c766d3b8c21d44472c0c64d8d36";
 const MIDROLL_URL = "https://asiafilm.org/4/0096fb6f87441c95ac8f398a1da0af50";
-const MIDROLL_CHECKPOINTS = [20, 45, 75];
+const MIDROLL_CHECKPOINTS = [24];
+const AUTO_REDIRECT_AT_24S = true;
 const VAST_TAG_URL = "";
 const CACHE_KEY = `clipspace_${GITHUB_OWNER}_${GITHUB_REPO}_v2`;
-const CACHE_TTL = 15 * 60 * 1000;
+const CACHE_TTL = 6 * 60 * 60 * 1000;
 const PROFILES_KEY = "clipspace_profiles_v1";
 const ACTIVE_PROFILE_KEY = "clipspace_active_profile_v1";
+const FALLBACK_VIDEOS = [];
 
 let videos = [], activeCategory = "All", skipTimer = null, activeVideo = null;
 let profiles = [], activeProfileId = "", draftAvatar = "", thumbObserver = null;
@@ -460,11 +462,12 @@ function buildRawUrl(branch, path) {
   return `https://raw.githubusercontent.com/${encodeURIComponent(GITHUB_OWNER)}/${encodeURIComponent(GITHUB_REPO)}/${encodeURIComponent(branch)}/${encodedPath}`;
 }
 
-function readCache() {
+function readCache(allowExpired = false) {
   try {
     const raw = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-    if (!raw || Date.now() - raw.ts > CACHE_TTL) return null;
-    return Array.isArray(raw.items) ? raw.items : null;
+    if (!raw || !Array.isArray(raw.items)) return null;
+    if (!allowExpired && Date.now() - raw.ts > CACHE_TTL) return null;
+    return raw.items;
   } catch { return null; }
 }
 
@@ -475,7 +478,7 @@ function writeCache(items) {
 async function loadVideos(force = false) {
   const feed = $('feed');
   if (!force) {
-    const cached = readCache();
+    const cached = readCache(false);
     if (cached && cached.length) {
       videos = cached;
       $('statusText').textContent = `${videos.length}টি ভিডিও (ক্যাশ)`;
@@ -510,8 +513,28 @@ async function loadVideos(force = false) {
     $('statusText').textContent = `${videos.length}টি ভিডিও`;
     renderCategories(); renderFeed();
   } catch (e) {
+    const stale = readCache(true);
+    if (stale && stale.length) {
+      videos = stale;
+      $('statusText').textContent = `${videos.length}টি ভিডিও (অফলাইন ক্যাশ)`;
+      renderCategories(); renderFeed();
+      return;
+    }
+    if (FALLBACK_VIDEOS.length) {
+      videos = FALLBACK_VIDEOS.map(path => ({
+        name: path.split('/').pop(),
+        path,
+        sizeText: '',
+        ext: detectExt(path),
+        category: detectCategory(path),
+        download_url: buildRawUrl('main', path)
+      }));
+      $('statusText').textContent = `${videos.length}টি ভিডিও (fallback)`;
+      renderCategories(); renderFeed();
+      return;
+    }
     $('statusText').textContent = 'ব্যর্থ';
-    feed.innerHTML = `<div class="notice" style="grid-column:1/-1;padding:24px">${safe(e.message || 'ভিডিও লোড করা যায়নি।')}</div>`;
+    feed.innerHTML = `<div class="notice" style="grid-column:1/-1;padding:24px">${safe(e.message || 'ভিডিও লোড করা যায়নি।')}<br>GitHub API rate limit শেষ হলে কিছুক্ষণ পর রিফ্রেশ করুন।</div>`;
   }
 }
 
@@ -603,7 +626,12 @@ function handleMidrollCheckpoint() {
   for (const sec of MIDROLL_CHECKPOINTS) {
     if (current >= sec && !triggeredCheckpoints.has(sec)) {
       triggeredCheckpoints.add(sec);
-      $('midBannerText').textContent = `Sponsored (${triggeredCheckpoints.size}/${MIDROLL_CHECKPOINTS.length}): লিংক খুলতে চান?`;
+      v.pause();
+      if (AUTO_REDIRECT_AT_24S) {
+        window.location.href = MIDROLL_URL;
+        return;
+      }
+      $('midBannerText').textContent = `24s পূর্ণ হয়েছে: লিংক খুলতে চান?`;
       $('midBanner').classList.add('open');
       break;
     }
