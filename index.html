@@ -10,18 +10,18 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ClipSpace">
 <meta property="og:title" content="ClipSpace">
-<meta property="og:description" content=" ">
+<meta property="og:description" content="Watch, enjoy and explore videos on ClipSpace. Discover new videos and connect with the community.">
 <meta property="og:url" content="https://mdbayzidahmed27168-ctrl.github.io/Hot/">
 <meta property="og:image" content="https://mdbayzidahmed27168-ctrl.github.io/Hot/4410.png">
 <meta property="og:image:secure_url" content="https://mdbayzidahmed27168-ctrl.github.io/Hot/4410.png">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1024">
-<meta property="og:image:height" content="1024">
+<meta property="og:image:width" content="1536">
+<meta property="og:image:height" content="1536">
 <meta property="og:image:alt" content="ClipSpace">
 
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ClipSpace">
-<meta name="twitter:description" content=" ">
+<meta name="twitter:description" content="Watch, enjoy and explore videos on ClipSpace. Discover new videos and connect with the community.">
 <meta name="twitter:image" content="https://mdbayzidahmed27168-ctrl.github.io/Hot/4410.png">
 
 <link rel="icon" type="image/png" href="https://mdbayzidahmed27168-ctrl.github.io/Hot/4410.png">
@@ -456,6 +456,8 @@ const CACHE_TTL = 6 * 60 * 60 * 1000;
 const PROFILES_KEY = "clipspace_profiles_v1";
 const ACTIVE_PROFILE_KEY = "clipspace_active_profile_v1";
 const FALLBACK_VIDEOS = ["video1.mp4"];
+let autoVideoRetryCount = 0;
+let autoVideoRetryTimer = null;
 
 const AI_NAME = "Free live chat";
 const AI_AVATAR = "https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/4b873a0e-fee6-499b-8f0f-cb17b856af1c.png";
@@ -1194,6 +1196,15 @@ function writeSessionBackupVideos(items) {
   } catch {}
 }
 
+function scheduleAutoVideoRetry() {
+  if (autoVideoRetryTimer) clearTimeout(autoVideoRetryTimer);
+  const delays = [1200, 2500, 5000, 9000, 15000];
+  const delay = delays[Math.min(autoVideoRetryCount, delays.length - 1)];
+  autoVideoRetryCount++;
+  $('statusText').textContent = videos.length ? `${videos.length} videos · Updating…` : 'Loading videos…';
+  autoVideoRetryTimer = setTimeout(() => loadVideos(true), delay);
+}
+
 function applyVideoList(items, label) {
   if (!Array.isArray(items) || !items.length) return;
   videos = items.slice().sort((a, b) => String(a.path || '').localeCompare(String(b.path || '')));
@@ -1251,6 +1262,8 @@ async function loadVideos(force = false) {
   try {
     const first = await Promise.any([manifestTask, githubTask]);
     applyVideoList(first, `${first.length} videos`);
+    autoVideoRetryCount = 0;
+    if (autoVideoRetryTimer) { clearTimeout(autoVideoRetryTimer); autoVideoRetryTimer = null; }
     // Also try the other one in background to keep manifest/repo in sync
     Promise.allSettled([manifestTask, githubTask]).then(results => {
       const best = results
@@ -1265,17 +1278,20 @@ async function loadVideos(force = false) {
   } catch {}
 
   if (videos.length) {
-    $('statusText').textContent = `${videos.length} videos`;
+    $('statusText').textContent = `${videos.length} videos · Updating…`;
+    scheduleAutoVideoRetry();
     return;
   }
 
   if (FALLBACK_VIDEOS.length) {
-    applyVideoList(normalizeManifestItems(FALLBACK_VIDEOS), `${FALLBACK_VIDEOS.length} videos`);
+    applyVideoList(normalizeManifestItems(FALLBACK_VIDEOS), `${FALLBACK_VIDEOS.length} videos · Loading more…`);
+    scheduleAutoVideoRetry();
     return;
   }
 
-  $('statusText').textContent = 'Failed';
-  feed.innerHTML = `<div class="notice" style="grid-column:1/-1;padding:24px">ভিডিও লোড করা যায়নি। Refresh চাপুন।</div>`;
+  $('statusText').textContent = 'Connecting…';
+  feed.innerHTML = `<div class="notice" style="grid-column:1/-1;padding:24px">ভিডিও লোড হচ্ছে… একটু অপেক্ষা করুন।</div>`;
+  scheduleAutoVideoRetry();
 }
 
 function setupThumbObserver() {
