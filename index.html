@@ -162,6 +162,19 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
 .user-msg-row.peer .user-msg-bubble{background:#182032;color:#f1f5f9;border:1px solid var(--line);border-bottom-left-radius:4px}
 .user-msg-row.mine .user-msg-bubble{background:linear-gradient(135deg,var(--gold),#f7d78b);color:#090b12;font-weight:600;border-bottom-right-radius:4px}
 
+
+/* Registration Gate Modal */
+.auth-modal{position:fixed;inset:0;background:rgba(5,6,10,.88);backdrop-filter:blur(8px);z-index:30;display:none;align-items:center;justify-content:center;padding:16px}
+.auth-modal.open{display:flex}
+.auth-box{width:min(100%,410px);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.65)}
+.auth-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.auth-title{font-size:19px;font-weight:850}
+.auth-sub{font-size:12.5px;color:var(--muted);line-height:1.45;margin-bottom:14px}
+.auth-err{font-size:12px;color:#ff8ea6;min-height:18px;margin-top:6px}
+.auth-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--gold);background:rgba(232,191,101,.12);border:1px solid rgba(232,191,101,.35);padding:3px 9px;border-radius:999px;margin-bottom:10px}
+
+.reg-toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(14px);background:linear-gradient(135deg,#0f291e,#163829);color:#8ef0b8;border:1px solid rgba(142,240,184,.55);border-radius:999px;padding:10px 18px;font-size:13.5px;font-weight:750;z-index:50;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.reg-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
@@ -169,7 +182,7 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
   <div class="logo">Clip<span>Space</span></div>
   <div class="header-right">
     <input id="searchInput" class="search" type="search" placeholder="Search videos..." oninput="renderFeed()">
-    <button class="mini-chip" onclick="openProfileTab()" title="Profile">
+    <button class="mini-chip" onclick="guardedOpenProfile()" title="Profile">
       <span id="headerAvatarWrap" class="dot">U</span>
       <span id="headerName">Profile</span>
     </button>
@@ -345,9 +358,9 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
 </main>
 <nav class="nav">
   <button class="active" data-tab="home" onclick="tab('home',this)"><span class="ico">⌂</span>Home</button>
-  <button data-tab="friends" onclick="tab('friends',this)"><span class="ico">♧</span>Friends</button>
-  <button data-tab="inbox" onclick="tab('inbox',this)"><span class="ico">▱</span>Inbox</button>
-  <button data-tab="profile" onclick="tab('profile',this)"><span class="ico">♙</span>Profile</button>
+  <button data-tab="friends" onclick="guardedTab('friends',this)"><span class="ico">♧</span>Friends</button>
+  <button data-tab="inbox" onclick="guardedTab('inbox',this)"><span class="ico">▱</span>Inbox</button>
+  <button data-tab="profile" onclick="guardedTab('profile',this)"><span class="ico">♙</span>Profile</button>
 </nav>
 <div class="player-wrap" id="player">
   <div class="player-top">
@@ -375,6 +388,36 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
     </div>
   </div>
 </div>
+
+<div id="authModal" class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="auth-box">
+    <div class="auth-top">
+      <div id="authTitle" class="auth-title">Create Account</div>
+      <button type="button" class="close" onclick="closeAuthModal()">Close</button>
+    </div>
+    <div class="auth-badge">ClipSpace Member Access</div>
+    <div id="authSub" class="auth-sub">Register with your Name, Password, and Confirm Password to access Friends, Inbox, and Profile.</div>
+    <form id="authForm" class="form-grid" onsubmit="submitRegistration(event)">
+      <div class="field">
+        <label for="regName">Name</label>
+        <input id="regName" class="input" type="text" maxlength="40" placeholder="Enter your name" required>
+      </div>
+      <div class="field">
+        <label for="regPass">Password</label>
+        <input id="regPass" class="input" type="password" minlength="4" maxlength="64" placeholder="Create a password" required>
+      </div>
+      <div class="field">
+        <label for="regConfirm">Confirm Password</label>
+        <input id="regConfirm" class="input" type="password" minlength="4" maxlength="64" placeholder="Confirm your password" required>
+      </div>
+      <div class="row-actions">
+        <button type="submit" class="btn-primary" style="flex:1">Register & Continue</button>
+      </div>
+      <div id="authError" class="auth-err"></div>
+    </form>
+  </div>
+</div>
+
 <script>
 const GITHUB_OWNER = "mdbayzidahmed27168-ctrl";
 const GITHUB_REPO = "Hot";
@@ -410,6 +453,136 @@ function tab(id, btn) {
     closeAiChatView();
     renderInboxList();
   }
+}
+
+
+const AUTH_ACCOUNT_KEY = "clipspace_registered_account_v1";
+let pendingGatedAction = null;
+
+function getRegisteredAccount() {
+  try {
+    const acc = JSON.parse(localStorage.getItem(AUTH_ACCOUNT_KEY) || "null");
+    if (acc && acc.name && acc.passwordHash) return acc;
+  } catch {}
+  return null;
+}
+
+function simpleHash(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16);
+}
+
+function isUserRegistered() {
+  return Boolean(getRegisteredAccount());
+}
+
+function openAuthModal(onSuccess) {
+  pendingGatedAction = typeof onSuccess === "function" ? onSuccess : null;
+  const acc = getRegisteredAccount();
+  if ($("regName")) $("regName").value = acc?.name || "";
+  if ($("regPass")) $("regPass").value = "";
+  if ($("regConfirm")) $("regConfirm").value = "";
+  if ($("authError")) $("authError").textContent = "";
+  if ($("authModal")) $("authModal").classList.add("open");
+  setTimeout(() => { $("regName")?.focus(); }, 50);
+}
+
+function closeAuthModal() {
+  pendingGatedAction = null;
+  if ($("authModal")) $("authModal").classList.remove("open");
+}
+
+function guardedTab(id, btn) {
+  if (id === "home") {
+    tab(id, btn);
+    return;
+  }
+  if (!isUserRegistered()) {
+    openAuthModal(() => {
+      const targetBtn = document.querySelector(`.nav button[data-tab="${id}"]`) || btn;
+      tab(id, targetBtn);
+    });
+    return;
+  }
+  tab(id, btn);
+}
+
+function guardedOpenProfile() {
+  if (!isUserRegistered()) {
+    openAuthModal(() => {
+      const targetBtn = document.querySelector('.nav button[data-tab="profile"]');
+      tab("profile", targetBtn);
+    });
+    return;
+  }
+  openProfileTab();
+}
+
+function submitRegistration(e) {
+  e.preventDefault();
+  const name = ($("regName")?.value || "").trim();
+  const pass = $("regPass")?.value || "";
+  const confirm = $("regConfirm")?.value || "";
+  const errEl = $("authError");
+
+  if (name.length < 2) {
+    if (errEl) errEl.textContent = "Please enter your name (at least 2 characters).";
+    return;
+  }
+  if (pass.length < 4) {
+    if (errEl) errEl.textContent = "Password must be at least 4 characters.";
+    return;
+  }
+  if (pass !== confirm) {
+    if (errEl) errEl.textContent = "Password and Confirm Password do not match.";
+    return;
+  }
+
+  const handle = normalizeHandle(name);
+  const account = {
+    name,
+    handle,
+    passwordHash: simpleHash(pass),
+    createdAt: Date.now()
+  };
+  try { localStorage.setItem(AUTH_ACCOUNT_KEY, JSON.stringify(account)); } catch {}
+
+  const active = getActiveProfile();
+  if (active) {
+    active.name = name;
+    active.handle = handle;
+    saveProfilesStore();
+    fillForm(active);
+    renderProfileUI();
+  }
+
+  if (window.syncRegisteredUserToFirestore) {
+    window.syncRegisteredUserToFirestore(account);
+  }
+
+  const nextAction = pendingGatedAction;
+  if (errEl) {
+    errEl.style.color = "#8ef0b8";
+    errEl.textContent = "রেজিস্ট্রেশন সাকসেস";
+  }
+  const toastEl = $("regToast");
+  if (toastEl) {
+    toastEl.textContent = "রেজিস্ট্রেশন সাকসেস";
+    toastEl.classList.add("show");
+    clearTimeout(window.__regToastTimer);
+    window.__regToastTimer = setTimeout(() => {
+      toastEl.classList.remove("show");
+    }, 2400);
+  }
+  setTimeout(() => {
+    if (errEl) errEl.style.color = "";
+    closeAuthModal();
+    if (nextAction) nextAction();
+  }, 650);
 }
 
 function openProfileTab() {
@@ -622,7 +795,19 @@ let activePeerUser = null;
 window.getActiveProfile = getActiveProfile;
 
 window.renderFirestoreInboxUsers = function(users) {
-  firebaseInboxUsers = Array.isArray(users) ? users : [];
+  const arr = Array.isArray(users) ? users : [];
+  const seen = new Set();
+  const deduped = [];
+  for (const u of arr) {
+    if (!u || !u.uid) continue;
+    const handle = normalizeHandle(u.handle || u.name || "guest");
+    const isGuest = handle === "guest" && (u.name || "").trim().toLowerCase() === "guest user";
+    const key = isGuest ? "guest_singleton" : (u.accountKey || u.uid);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    deduped.push(u);
+  }
+  firebaseInboxUsers = deduped;
   renderInboxList();
 };
 
@@ -732,7 +917,7 @@ window.renderUserMessages = function(peer, msgs, currentUid) {
   const box = $('userChatMessages');
   if (!box) return;
   if (!msgs.length) {
-    box.innerHTML = `<div class="inbox-empty">${safe(peer.name || 'User')}- — no messages yet.</div>`;
+    box.innerHTML = `<div class="inbox-empty">${safe(peer.name || 'User')} — no messages yet.</div>`;
     return;
   }
   box.innerHTML = msgs.map(m => {
@@ -1193,17 +1378,36 @@ if ("serviceWorker" in navigator) {
 
       signInAnonymously(auth).catch(() => {});
 
-      onAuthStateChanged(auth, async (user) => {
-        if (!user) return;
-        currentUid = user.uid;
+      window.syncRegisteredUserToFirestore = async function(account) {
+        if (!db || !currentUid || !account) return;
         const p = window.getActiveProfile ? window.getActiveProfile() : null;
         await setDoc(doc(db, "users", currentUid), {
           uid: currentUid,
-          name: p?.name || "Guest User",
-          handle: p?.handle || "guest",
+          accountKey: account.handle + "_" + account.passwordHash,
+          name: account.name,
+          handle: account.handle,
           avatar: p?.avatar || "",
+          registered: true,
           updatedAt: serverTimestamp()
         }, { merge: true });
+      };
+
+      onAuthStateChanged(auth, async (user) => {
+        if (!user) return;
+        currentUid = user.uid;
+        const acc = typeof getRegisteredAccount === "function" ? getRegisteredAccount() : null;
+        const p = window.getActiveProfile ? window.getActiveProfile() : null;
+        if (acc) {
+          await setDoc(doc(db, "users", currentUid), {
+            uid: currentUid,
+            accountKey: acc.handle + "_" + acc.passwordHash,
+            name: acc.name,
+            handle: acc.handle,
+            avatar: p?.avatar || "",
+            registered: true,
+            updatedAt: serverTimestamp()
+          }, { merge: true });
+        }
         listenUsers();
       });
     }
@@ -1251,5 +1455,6 @@ if ("serviceWorker" in navigator) {
     });
   };
 </script>
+<div id="regToast" class="reg-toast" role="status" aria-live="polite"></div>
 </body>
 </html>
