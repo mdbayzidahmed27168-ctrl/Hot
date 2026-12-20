@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090b12">
 <title>ClipSpace</title>
 
-<!-- Link Preview (শুধু অ্যাপের নাম ও প্রোফাইল ছবি) -->
+<!-- Link Preview (শুধু অ্যাপের নাম ও Profile Photo) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ClipSpace">
 <meta property="og:title" content="ClipSpace">
@@ -168,8 +168,8 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
 <header>
   <div class="logo">Clip<span>Space</span></div>
   <div class="header-right">
-    <input id="searchInput" class="search" type="search" placeholder="ভিডিও খুঁজুন..." oninput="renderFeed()">
-    <button class="mini-chip" onclick="openProfileTab()" title="প্রোফাইল">
+    <input id="searchInput" class="search" type="search" placeholder="Search videos..." oninput="renderFeed()">
+    <button class="mini-chip" onclick="openProfileTab()" title="Profile">
       <span id="headerAvatarWrap" class="dot">U</span>
       <span id="headerName">Profile</span>
     </button>
@@ -179,8 +179,8 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
   <section id="home" class="page active">
     <div id="categoryBar" class="cats"></div>
     <div class="toolbar">
-      <span id="statusText">প্রস্তুত হচ্ছে…</span>
-      <button class="btn-mini" onclick="loadVideos(true)">রিফ্রেশ</button>
+      <span id="statusText">Preparing...</span>
+      <button class="btn-mini" onclick="loadVideos(true)">Refresh</button>
     </div>
     <div id="feed" class="feed"></div>
     <div class="card" style="margin-top:12px">
@@ -206,11 +206,41 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
 
   <section id="friends" class="page">
     <h2 class="page-title">Friends</h2>
-    <div class="card notice" id="friendsStatus">বন্ধু খোঁজা ও রিকুয়েস্ট পাঠানোর জন্য নিরাপদ লগইন এবং সার্ভার সংযোগ প্রয়োজন।</div>
+    <div class="card" style="margin:6px 0 10px;padding:8px;text-align:center;overflow:hidden">
+      <div style="font-size:10px;color:#9ca7b9;margin-bottom:4px">Advertisement</div>
+      <div style="width:320px;max-width:100%;min-height:50px;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden">
+        <script>
+          atOptions = {
+            'key' : 'c0dc509211e6c42dfee643af7a9e8d63',
+            'format' : 'iframe',
+            'height' : 50,
+            'width' : 320,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://dcengg.org/22/c0dc509211e6c42dfee643af7a9e8d63"></script>
+      </div>
+    </div>
+    <div class="card notice" id="friendsStatus">Secure login and server connection are required to search friends and send requests.</div>
   </section>
 
   <section id="inbox" class="page">
     <h2 class="page-title">Inbox</h2>
+    <div class="card" style="margin:6px 0 10px;padding:8px;text-align:center;overflow:hidden">
+      <div style="font-size:10px;color:#9ca7b9;margin-bottom:4px">Advertisement</div>
+      <div style="width:320px;max-width:100%;min-height:50px;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden">
+        <script>
+          atOptions = {
+            'key' : 'c0dc509211e6c42dfee643af7a9e8d63',
+            'format' : 'iframe',
+            'height' : 50,
+            'width' : 320,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://dcengg.org/22/c0dc509211e6c42dfee643af7a9e8d63"></script>
+      </div>
+    </div>
 
     <!-- ১. মেসেঞ্জারের মতো চ্যাট লিস্ট ভিউ -->
     <div id="inboxListView" class="card" style="padding:0;overflow:hidden">
@@ -227,16 +257,18 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
         <img class="ai-avatar" src="https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/4b873a0e-fee6-499b-8f0f-cb17b856af1c.png" alt="4679">
         <div class="ai-head-info">
           <div class="ai-head-name">Free live chat <span class="ai-online-dot"></span></div>
-          <div class="ai-head-sub" id="inboxStatus">Online · যে কোনো ভাষায় মেসেজ করুন</div>
+          <div class="ai-head-sub" id="inboxStatus">Online · Chat freely</div>
         </div>
         <button class="btn-mini" type="button" onclick="clearAiChat()">Clear</button>
       </div>
       <div id="aiMessages" class="ai-messages"></div>
       <div id="aiTyping" class="ai-typing">Free live chat টাইপ করছে...</div>
       <form class="ai-input-bar" onsubmit="sendAiMessage(event)">
-        <input id="aiInput" class="ai-input" type="text" placeholder="যে কোনো ভাষায় মেসেজ লিখুন..." autocomplete="off" required>
+        <input id="aiInput" class="ai-input" type="text" placeholder="Type a message..." autocomplete="off" required>
         <button type="submit" class="ai-send">Send</button>
       </form>
+    </div>
+
     <!-- ৩. ইউজার-টু-ইউজার লাইভ চ্যাট উইন্ডো (Firebase Firestore) -->
     <div id="userChatView" class="card user-chat-card" style="display:none">
       <div class="ai-head">
@@ -249,7 +281,7 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
       </div>
       <div id="userChatMessages" class="ai-messages"></div>
       <form class="ai-input-bar" onsubmit="sendUserChatForm(event)">
-        <input id="userChatInput" class="ai-input" type="text" placeholder="মেসেজ লিখুন..." autocomplete="off" required>
+        <input id="userChatInput" class="ai-input" type="text" placeholder="Type a message..." autocomplete="off" required>
         <button type="submit" class="ai-send">Send</button>
       </form>
     </div>
@@ -257,70 +289,58 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
 
   <section id="profile" class="page">
     <h2 class="page-title">Profile</h2>
+    <div class="card" style="margin:6px 0 10px;padding:8px;text-align:center;overflow:hidden">
+      <div style="font-size:10px;color:#9ca7b9;margin-bottom:4px">Advertisement</div>
+      <div style="width:320px;max-width:100%;min-height:50px;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden">
+        <script>
+          atOptions = {
+            'key' : 'c0dc509211e6c42dfee643af7a9e8d63',
+            'format' : 'iframe',
+            'height' : 50,
+            'width' : 320,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://dcengg.org/22/c0dc509211e6c42dfee643af7a9e8d63"></script>
+      </div>
+    </div>
     <div class="card">
       <div class="profile-head">
         <div id="profileAvatarBox" class="avatar-box">U</div>
         <div class="profile-meta">
           <div id="profileDisplayName" class="profile-name">Guest User</div>
           <div id="profileDisplayHandle" class="profile-handle">@guest</div>
-          <div id="profileDisplayBio" class="profile-bio">এখানে আপনার প্রোফাইল তৈরি করুন।</div>
+          <div id="profileDisplayBio" class="profile-bio">Create your profile here.</div>
         </div>
       </div>
 
       <form class="form-grid" onsubmit="saveProfile(event)">
         <div class="field">
-          <label for="pName">নাম (আবশ্যক)</label>
-          <input id="pName" class="input" type="text" maxlength="40" placeholder="যেমন: Bayzid" required>
+          <label for="pName">Name (Required)</label>
+          <input id="pName" class="input" type="text" maxlength="40" placeholder="e.g. Bayzid" required>
         </div>
         <div class="field">
-          <label for="pHandle">ইউজারনেম</label>
-          <input id="pHandle" class="input" type="text" maxlength="30" placeholder="যেমন: bayzid_bd">
+          <label for="pHandle">Username</label>
+          <input id="pHandle" class="input" type="text" maxlength="30" placeholder="e.g. bayzid_bd">
         </div>
         <div class="field">
-          <label for="pBio">বায়ো</label>
-          <textarea id="pBio" class="textarea" maxlength="180" placeholder="নিজের সম্পর্কে সংক্ষেপে লিখুন..."></textarea>
+          <label for="pBio">Bio</label>
+          <textarea id="pBio" class="textarea" maxlength="180" placeholder="Tell something about yourself..."></textarea>
         </div>
         <div class="field">
-          <label for="pAvatarFile">প্রোফাইল ছবি</label>
+          <label for="pAvatarFile">Profile Photo</label>
           <input id="pAvatarFile" class="input" type="file" accept="image/*" onchange="handleAvatarUpload(event)">
         </div>
         <div class="row-actions">
-          <button type="submit" class="btn-primary">প্রোফাইল সেভ করুন</button>
-          <button type="button" class="btn-ghost" onclick="startNewProfile()">নতুন প্রোফাইল</button>
-          <button type="button" class="btn-ghost" onclick="clearAvatar()">ছবি সরান</button>
-          <button type="button" class="btn-danger" id="deleteProfileBtn" onclick="deleteActiveProfile()">মুছুন</button>
+          <button type="submit" class="btn-primary">Save Profile</button>
+          <button type="button" class="btn-ghost" onclick="startNewProfile()">New Profile</button>
+          <button type="button" class="btn-ghost" onclick="clearAvatar()">Remove Photo</button>
+          <button type="button" class="btn-danger" id="deleteProfileBtn" onclick="deleteActiveProfile()">Delete</button>
         </div>
         <div id="profileToast" class="toast"></div>
       </form>
     </div>
 
-    <div class="card">
-      <div style="font-size:14px;font-weight:700">আমার ভিডিও প্রোফাইল (ভিডিও আপলোড)</div>
-      <div class="notice" style="text-align:left;margin-top:4px">সরাসরি MP4/WebM লিংক দিন অথবা ডিভাইস থেকে ভিডিও পিক করুন।</div>
-      <form class="form-grid" onsubmit="addProfileVideo(event)">
-        <div class="field">
-          <label for="vTitle">ভিডিও শিরোনাম</label>
-          <input id="vTitle" class="input" type="text" maxlength="60" placeholder="যেমন: আমার প্রথম ক্লিপ">
-        </div>
-        <div class="field">
-          <label for="vUrl">ভিডিও URL (https://...mp4)</label>
-          <input id="vUrl" class="input" type="url" placeholder="https://example.com/video.mp4">
-        </div>
-        <div class="field">
-          <label for="vFile">অথবা ডিভাইস থেকে ভিডিও আপলোড (এই সেশনে প্লে হবে)</label>
-          <input id="vFile" class="input" type="file" accept="video/*">
-        </div>
-        <div class="row-actions">
-          <button type="submit" class="btn-primary">প্রোফাইলে ভিডিও যোগ করুন</button>
-        </div>
-      </form>
-      <div id="myVideosList" class="my-videos"></div>
-    </div>
-
-    <div class="card">
-      <div style="font-size:14px;font-weight:700">এই ডিভাইসে তৈরি প্রোফাইলসমূহ</div>
-      <div id="profilesList" class="profiles-list"></div>
-    </div>
   </section>
 </main>
 <nav class="nav">
@@ -347,7 +367,7 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
     <div class="player-banner" id="playerBanner" aria-label="Advertisement"></div>
     <video id="mainVideo" controls controlsList="nodownload" playsinline preload="metadata" ontimeupdate="handleMidrollCheckpoint()"></video>
     <div id="midBanner" class="mid-banner" role="region" aria-label="Sponsored Link">
-      <div class="mid-banner-text" id="midBannerText">24s রিডাইরেক্ট প্রস্তুত।</div>
+      <div class="mid-banner-text" id="midBannerText">24s redirect ready.</div>
       <div class="mid-banner-actions">
         <a id="midBannerLink" class="mid-open" href="https://asiafilm.org/4/0096fb6f87441c95ac8f398a1da0af50" target="_blank" rel="noopener noreferrer">Open</a>
         <button type="button" class="mid-dismiss" onclick="dismissMidBanner()">Close</button>
@@ -451,7 +471,7 @@ function loadProfiles() {
   } catch { profiles = []; }
   profiles = profiles.map(p => ({ ...p, videos: Array.isArray(p.videos) ? p.videos : [] }));
   if (!profiles.length) {
-    profiles = [{ id: makeId(), name: 'Guest User', handle: 'guest', bio: 'নিজের প্রোফাইল তৈরি করুন।', avatar: '', videos: [] }];
+    profiles = [{ id: makeId(), name: 'Guest User', handle: 'guest', bio: 'Create your profile.', avatar: '', videos: [] }];
     saveProfilesStore();
   }
   const savedActive = localStorage.getItem(ACTIVE_PROFILE_KEY) || '';
@@ -493,30 +513,20 @@ function renderProfileUI() {
   setAvatarContent($('headerAvatarWrap'), p);
   $('profileDisplayName').textContent = p.name || 'Guest User';
   $('profileDisplayHandle').textContent = '@' + (p.handle || 'guest');
-  $('profileDisplayBio').textContent = p.bio || 'কোনো বায়ো যুক্ত করা হয়নি।';
+  $('profileDisplayBio').textContent = p.bio || 'কোনো Bio যুক্ত করা হয়নি।';
   setAvatarContent($('profileAvatarBox'), p, draftAvatar);
-  $('friendsStatus').textContent = `বর্তমান প্রোফাইল: ${p.name} (@${p.handle})।`;
-  if ($('inboxStatus')) $('inboxStatus').textContent = `Online · চ্যাট করছেন: ${p.name}`;
-  $('deleteProfileBtn').style.display = profiles.length > 1 ? 'inline-block' : 'none';
-  $('profilesList').innerHTML = profiles.map(item => `
-    <div class="p-item ${item.id === activeProfileId ? 'active' : ''}">
-      <div class="p-info">
-        <div class="p-title">${safe(item.name)} ${item.id === activeProfileId ? '(সক্রিয়)' : ''}</div>
-        <div class="p-sub">@${safe(item.handle)} · ${item.videos.length} ভিডিও</div>
-      </div>
-      <button class="btn-mini" onclick="switchProfile('${item.id}')">${item.id === activeProfileId ? 'চলমান' : 'ব্যবহার করুন'}</button>
-    </div>
-  `).join('');
+  $('friendsStatus').textContent = `Active profile: ${p.name} (@${p.handle})।`;
+  if ($('inboxStatus')) $('inboxStatus').textContent = `Online · Chatting as: ${p.name}`;
   const vList = p.videos || [];
   $('myVideosList').innerHTML = vList.length ? vList.map(v => `
     <div class="v-item">
       <div class="p-info">
         <div class="p-title">${safe(v.title)}</div>
-        <div class="p-sub">${v.isLocal ? 'ডিভাইস ফাইল (সেশন)' : safe(v.url)}</div>
+        <div class="p-sub">${v.isLocal ? 'Local file (session)' : safe(v.url)}</div>
       </div>
       <div class="row-actions" style="margin:0">
         <button class="btn-mini" onclick="playProfileVideo('${v.id}')">▶ প্লে</button>
-        <button class="btn-danger" style="padding:6px 9px;font-size:12px" onclick="removeProfileVideo('${v.id}')">মুছুন</button>
+        <button class="btn-danger" style="padding:6px 9px;font-size:12px" onclick="removeProfileVideo('${v.id}')">Delete</button>
       </div>
     </div>
   `).join('') : '<div class="notice">এই প্রোফাইলে এখনো কোনো ভিডিও যোগ করা হয়নি।</div>';
@@ -538,14 +548,14 @@ function addProfileVideo(e) {
   } else if (/^https?:\/\//i.test(rawUrl)) {
     item = { id: vidId, title, url: rawUrl, isLocal: false };
   } else {
-    $('profileToast').textContent = 'সঠিক https:// ভিডিও লিংক দিন অথবা ডিভাইস থেকে ভিডিও বেছে নিন।';
+    $('profileToast').textContent = 'Enter a valid https:// video link or choose a file from your device.';
     return;
   }
   p.videos = [item, ...(p.videos || [])];
   saveProfilesStore();
   $('vTitle').value = ''; $('vUrl').value = ''; $('vFile').value = '';
   renderProfileUI();
-  $('profileToast').textContent = 'ভিডিও প্রোফাইলে যোগ হয়েছে।';
+  $('profileToast').textContent = 'Video added to profile.';
 }
 
 function playProfileVideo(vidId) {
@@ -553,7 +563,7 @@ function playProfileVideo(vidId) {
   const vItem = p?.videos?.find(x => x.id === vidId);
   if (!vItem) return;
   const src = vItem.isLocal ? sessionBlobUrls[vidId] : vItem.url;
-  if (!src) { $('profileToast').textContent = 'আগের সেশনের লোকাল ভিডিও; আবার ফাইল বেছে নিন।'; return; }
+  if (!src) { $('profileToast').textContent = 'Local video from a previous session; please choose the file again.'; return; }
   openPlayerWithSource({ name: vItem.title, download_url: src });
 }
 
@@ -579,7 +589,7 @@ function handleAvatarUpload(e) {
       ctx.drawImage(img, (img.width - minSide)/2, (img.height - minSide)/2, minSide, minSide, 0, 0, size, size);
       draftAvatar = canvas.toDataURL('image/jpeg', 0.82);
       setAvatarContent($('profileAvatarBox'), { name: $('pName').value || 'U' }, draftAvatar);
-      $('profileToast').textContent = 'ছবি প্রস্তুত হয়েছে। সেভ করুন বাটনে চাপুন।';
+      $('profileToast').textContent = 'Photo ready. Click Save Profile.';
     };
     img.src = reader.result;
   };
@@ -599,7 +609,7 @@ function saveProfile(e) {
   activeProfileId = updated.id;
   localStorage.setItem(ACTIVE_PROFILE_KEY, activeProfileId);
   saveProfilesStore(); renderProfileUI();
-  $('profileToast').textContent = 'প্রোফাইল সেভ হয়েছে।';
+  $('profileToast').textContent = 'Profile saved.';
 }
 function startNewProfile() { activeProfileId = makeId(); draftAvatar = ''; $('pName').value = ''; $('pHandle').value = ''; $('pBio').value = ''; $('pAvatarFile').value = ''; setAvatarContent($('profileAvatarBox'), { name: 'N' }, ''); $('pName').focus(); }
 function switchProfile(id) { if (!profiles.some(p => p.id === id)) return; activeProfileId = id; localStorage.setItem(ACTIVE_PROFILE_KEY, id); fillForm(getActiveProfile()); renderProfileUI(); }
@@ -620,7 +630,7 @@ function renderInboxList() {
   const listEl = $('inboxChatList');
   if (!listEl) return;
   const q = ($('inboxSearchInput')?.value || '').trim().toLowerCase();
-  const lastAiMsg = aiChatHistory.length ? aiChatHistory[aiChatHistory.length - 1].text : 'যেকোনো ভাষায় মেসেজ করুন...';
+  const lastAiMsg = aiChatHistory.length ? aiChatHistory[aiChatHistory.length - 1].text : 'Send a message...';
 
   const aiItem = {
     id: 'ai',
@@ -643,7 +653,7 @@ function renderInboxList() {
   );
 
   if (!allItems.length) {
-    listEl.innerHTML = '<div class="inbox-empty">কোনো ইউজার বা মেসেজ পাওয়া যায়নি।</div>';
+    listEl.innerHTML = '<div class="inbox-empty">No users or messages found.</div>';
     return;
   }
 
@@ -701,22 +711,28 @@ function openPeerChatFromEncoded(encoded) {
     if (peer.avatar) {
       wrap.innerHTML = `<img src="${safe(peer.avatar)}" alt="${safe(peer.name)}" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`;
     } else {
+      wrap.innerHTML = '';
       wrap.textContent = (peer.name || 'U').trim().charAt(0).toUpperCase() || 'U';
     }
-    $('userChatMessages').innerHTML = '<div class="inbox-empty">মেসেজ লোড হচ্ছে...</div>';
+    $('userChatMessages').innerHTML = '<div class="inbox-empty">Loading messages...</div>';
     if (window.openUserChat) {
       window.openUserChat(peer);
     } else {
-      $('userChatMessages').innerHTML = '<div class="inbox-empty">Firebase config যুক্ত করুন।</div>';
+      $('userChatMessages').innerHTML = '<div class="inbox-empty">Connecting to Firebase or check Firestore rules.</div>';
     }
-  } catch {}
+  } catch (err) {
+    if ($('inboxListView')) $('inboxListView').style.display = 'none';
+    if ($('aiChatView')) $('aiChatView').style.display = 'none';
+    if ($('userChatView')) $('userChatView').style.display = 'flex';
+    $('userChatMessages').innerHTML = '<div class="inbox-empty">Failed to open chat. Please try again.</div>';
+  }
 }
 
 window.renderUserMessages = function(peer, msgs, currentUid) {
   const box = $('userChatMessages');
   if (!box) return;
   if (!msgs.length) {
-    box.innerHTML = `<div class="inbox-empty">${safe(peer.name || 'User')}-এর সাথে এখনো কোনো মেসেজ নেই।</div>`;
+    box.innerHTML = `<div class="inbox-empty">${safe(peer.name || 'User')}- — no messages yet.</div>`;
     return;
   }
   box.innerHTML = msgs.map(m => {
@@ -769,7 +785,7 @@ function loadAiChat() {
   if (!aiChatHistory.length) {
     aiChatHistory = [{
       role: 'bot',
-      text: 'হ্যালো! আমি Free live chat 🤖। আপনি পৃথিবীর যে কোনো ভাষায় আমাকে মেসেজ করতে পারেন — আমি আপনার সাথে কথা বলতে প্রস্তুত!'
+      text: 'Hello! I am Free live chat. Feel free to send a message anytime.'
     }];
   }
   renderAiMessages();
@@ -802,7 +818,7 @@ function renderAiMessages() {
 function clearAiChat() {
   aiChatHistory = [{
     role: 'bot',
-    text: 'চ্যাট ক্লিয়ার করা হয়েছে! নতুন করে যে কোনো ভাষায় মেসেজ দিন।'
+    text: 'Chat cleared! Send a new message.'
   }];
   saveAiChat();
   renderAiMessages();
@@ -822,18 +838,18 @@ function generateSmartReply(input) {
 
   if (hasBengali) {
     if (/(হাই|হ্যালো|সালাম|নমস্কার|কেমন আছ|কেমন আছেন)/.test(text)) {
-      return `হ্যালো ${userName}! আমি একদম ভালো আছি 😊। আপনি কেমন আছেন? আজ কীভাবে সাহায্য করতে পারি?`;
+      return `Hello ${userName}! I am doing great. How can I help you today?`;
     }
     if (/(নাম কি|তুমি কে|পরিচয়)/.test(text)) {
-      return `আমার নাম ${AI_NAME}! আমি ClipSpace ইনবক্সের AI সহকারী।`;
+      return `My name is ${AI_NAME}, your AI assistant in ClipSpace Inbox.`;
     }
     if (/(ধন্যবাদ|থ্যাংকস|শুকরিয়া)/.test(text)) {
-      return `আপনাকেও অনেক ধন্যবাদ ${userName}! আর কিছু জানতে চাইলে বলুন।`;
+      return `You are very welcome, ${userName}! Let me know if you need anything else.`;
     }
     if (/(ভিডিও|ক্লিপ|প্লে)/.test(text)) {
-      return `আপনি Home ট্যাবে গিয়ে সব ভিডিও দেখতে পারবেন। কোনো নির্দিষ্ট ভিডিও খুঁজতে উপরের সার্চ বক্স ব্যবহার করুন!`;
+      return `You can watch all videos in the Home tab or use the search bar at the top.`;
     }
-    return `বুঝতে পেরেছি! আপনি বলেছেন: "${text}"। আপনার সাথে কথা বলে ভালো লাগছে ${userName}—আরও বিস্তারিত বলুন, আমি শুনছি।`;
+    return `Got it! You said: "${text}"". Nice talking to you, ${userName} — tell me more!`;
   }
 
   if (hasArabic) {
@@ -938,13 +954,13 @@ async function loadVideos(force = false) {
     const cached = readCache(false);
     if (cached && cached.length) {
       videos = cached;
-      $('statusText').textContent = `${videos.length}টি ভিডিও (ক্যাশ)`;
+      $('statusText').textContent = `${videos.length} videos (cached)`;
       renderCategories(); renderFeed();
       return;
     }
   }
-  $('statusText').textContent = 'লোড হচ্ছে…';
-  feed.innerHTML = '<div class="notice" style="grid-column:1/-1;padding:24px">ভিডিও লোড হচ্ছে…</div>';
+  $('statusText').textContent = 'Loading...';
+  feed.innerHTML = '<div class="notice" style="grid-column:1/-1;padding:24px">ভিডিও Loading...</div>';
 
   try {
     const res = await fetch(`${MANIFEST_URL}?t=${Date.now()}`, { cache: 'no-store' });
@@ -953,7 +969,7 @@ async function loadVideos(force = false) {
       if (items.length) {
         videos = items.sort((a, b) => a.path.localeCompare(b.path));
         writeCache(videos);
-        $('statusText').textContent = `${videos.length}টি ভিডিও`;
+        $('statusText').textContent = `${videos.length} videos`;
         renderCategories(); renderFeed();
         return;
       }
@@ -963,13 +979,13 @@ async function loadVideos(force = false) {
   try {
     const base = `https://api.github.com/repos/${encodeURIComponent(GITHUB_OWNER)}/${encodeURIComponent(GITHUB_REPO)}`;
     const repoRes = await fetch(base, { headers: { Accept: 'application/vnd.github+json' } });
-    if (!repoRes.ok) throw new Error(repoRes.status === 404 ? 'রিপোজিটরি পাওয়া যায়নি বা Public নয়।' : `GitHub error: ${repoRes.status}`);
+    if (!repoRes.ok) throw new Error(repoRes.status === 404 ? 'Repository not found or not public.' : `GitHub error: ${repoRes.status}`);
     const repo = await repoRes.json();
     const branch = repo.default_branch;
     const treeRes = await fetch(`${base}/git/trees/${encodeURIComponent(branch)}?recursive=1`, { headers: { Accept: 'application/vnd.github+json' } });
-    if (!treeRes.ok) throw new Error(`ভিডিও তালিকা আনা যায়নি (GitHub ${treeRes.status})`);
+    if (!treeRes.ok) throw new Error(`Could not fetch video list (GitHub ${treeRes.status})`);
     const tree = await treeRes.json();
-    if (tree.truncated) throw new Error('রিপোজিটরিতে অনেক ফাইল আছে; তালিকা অসম্পূর্ণ।');
+    if (tree.truncated) throw new Error('Repository has too many files; list is incomplete.');
     videos = (tree.tree || [])
       .filter(f => f.type === 'blob' && /\.(mp4|webm|mov|m4v|ogv)$/i.test(f.path))
       .map(f => ({
@@ -982,24 +998,24 @@ async function loadVideos(force = false) {
       }))
       .sort((a, b) => a.path.localeCompare(b.path));
     writeCache(videos);
-    $('statusText').textContent = `${videos.length}টি ভিডিও`;
+    $('statusText').textContent = `${videos.length} videos`;
     renderCategories(); renderFeed();
   } catch (e) {
     const stale = readCache(true);
     if (stale && stale.length) {
       videos = stale;
-      $('statusText').textContent = `${videos.length}টি ভিডিও (অফলাইন ক্যাশ)`;
+      $('statusText').textContent = `${videos.length} videos (অফলাইন ক্যাশ)`;
       renderCategories(); renderFeed();
       return;
     }
     if (FALLBACK_VIDEOS.length) {
       videos = normalizeManifestItems(FALLBACK_VIDEOS);
-      $('statusText').textContent = `${videos.length}টি ভিডিও (fallback)`;
+      $('statusText').textContent = `${videos.length} videos (fallback)`;
       renderCategories(); renderFeed();
       return;
     }
-    $('statusText').textContent = 'ব্যর্থ';
-    feed.innerHTML = `<div class="notice" style="grid-column:1/-1;padding:24px">${safe(e.message || 'ভিডিও লোড করা যায়নি।')}<br>GitHub API rate limit শেষ হলে কিছুক্ষণ পর রিফ্রেশ করুন।</div>`;
+    $('statusText').textContent = 'Failed';
+    feed.innerHTML = `<div class="notice" style="grid-column:1/-1;padding:24px">${safe(e.message || 'Failed to load videos.')}<br>GitHub API rate limit শেষ হলে কিছুক্ষণ পর Refresh করুন।</div>`;
   }
 }
 
@@ -1036,7 +1052,7 @@ function renderFeed() {
       return catOk && qOk;
     });
   if (!list.length) {
-    feed.innerHTML = `<div class="notice" style="grid-column:1/-1;padding:24px">কোনো ভিডিও পাওয়া যায়নি।</div>`;
+    feed.innerHTML = `<div class="notice" style="grid-column:1/-1;padding:24px">No videos found.</div>`;
     return;
   }
   feed.innerHTML = list.map(({ item, idx }) => `
@@ -1074,7 +1090,7 @@ function openPlayerWithSource(item) {
   $('mainVideo').style.display = 'none'; $('mainVideo').pause();
   $('adArea').style.display = 'block'; $('skipAd').style.display = 'none';
   $('adContainer').innerHTML = ''; $('adMessage').textContent = '';
-  if (VAST_TAG_URL) $('adMessage').textContent = 'VAST বিজ্ঞাপন সংযোগের জন্য উপযুক্ত ad SDK যুক্ত করতে হবে।';
+  if (VAST_TAG_URL) $('adMessage').textContent = 'Add a VAST ad SDK to connect VAST ads.';
   else startContent();
 }
 
@@ -1096,7 +1112,7 @@ function handleMidrollCheckpoint() {
         window.location.href = MIDROLL_URL;
         return;
       }
-      $('midBannerText').textContent = `24s পূর্ণ হয়েছে: লিংক খুলতে চান?`;
+      $('midBannerText').textContent = `24s reached: Open link?`;
       $('midBanner').classList.add('open');
       break;
     }
@@ -1202,7 +1218,7 @@ if ("serviceWorker" in navigator) {
     onSnapshot(collection(db, "users"), (snap) => {
       const users = snap.docs
         .map(d => d.data())
-        .filter(u => u.uid && u.uid !== currentUid);
+        .filter(u => u && u.uid && u.uid !== currentUid);
       window.renderFirestoreInboxUsers?.(users);
     });
   }
