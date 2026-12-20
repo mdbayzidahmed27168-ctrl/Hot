@@ -132,14 +132,14 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
 .ai-back-btn{border:1px solid var(--line);background:#171d2c;color:#fff;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;flex-shrink:0}
 
 /* Free live chat AI styles */
-.ai-chat-card{padding:0;overflow:hidden;display:flex;flex-direction:column;height:calc(100vh - 230px);min-height:380px}
-.ai-head{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);background:#101522}
+.ai-chat-card{padding:0;overflow:hidden;display:flex;flex-direction:column;height:calc(100dvh - 308px);min-height:300px;max-height:540px}
+.ai-head{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);background:#101522;flex-shrink:0}
 .ai-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--pink);flex-shrink:0}
 .ai-head-info{min-width:0;flex:1}
 .ai-head-name{font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px}
 .ai-online-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;display:inline-block}
 .ai-head-sub{font-size:11px;color:var(--muted)}
-.ai-messages{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;background:#0c101a}
+.ai-messages{flex:1;min-height:0;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;background:#0c101a}
 .ai-msg-row{display:flex;align-items:flex-end;gap:7px;max-width:86%}
 .ai-msg-row.user{align-self:flex-end;flex-direction:row-reverse}
 .ai-msg-row.bot{align-self:flex-start}
@@ -147,14 +147,14 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
 .ai-bubble{padding:9px 12px;border-radius:14px;font-size:13.5px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
 .ai-msg-row.bot .ai-bubble{background:#182032;color:#f1f5f9;border:1px solid var(--line);border-bottom-left-radius:4px}
 .ai-msg-row.user .ai-bubble{background:linear-gradient(135deg,var(--pink),#ff5f87);color:#fff;border-bottom-right-radius:4px}
-.ai-typing{font-size:11px;color:var(--muted);padding:0 14px 6px;display:none}
-.ai-input-bar{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:#101522}
+.ai-typing{font-size:11px;color:var(--muted);padding:0 14px 6px;display:none;flex-shrink:0}
+.ai-input-bar{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:#101522;flex-shrink:0}
 .ai-input{flex:1;background:#090d16;border:1px solid var(--line);color:#fff;border-radius:999px;padding:10px 14px;font-size:13.5px;outline:none}
 .ai-input:focus{border-color:var(--pink)}
 .ai-send{border:0;background:linear-gradient(135deg,var(--pink),var(--gold));color:#090b12;font-weight:800;border-radius:999px;padding:0 16px;font-size:13px;cursor:pointer}
 
 /* User-to-User Firestore Chat */
-.user-chat-card{padding:0;overflow:hidden;display:flex;flex-direction:column;height:calc(100vh - 230px);min-height:380px}
+.user-chat-card{padding:0;overflow:hidden;display:flex;flex-direction:column;height:calc(100dvh - 308px);min-height:300px;max-height:540px}
 .user-msg-row{display:flex;align-items:flex-end;gap:7px;max-width:86%}
 .user-msg-row.mine{align-self:flex-end;flex-direction:row-reverse}
 .user-msg-row.peer{align-self:flex-start}
@@ -175,6 +175,21 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
 
 .reg-toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(14px);background:linear-gradient(135deg,#0f291e,#163829);color:#8ef0b8;border:1px solid rgba(142,240,184,.55);border-radius:999px;padding:10px 18px;font-size:13.5px;font-weight:750;z-index:50;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;box-shadow:0 12px 30px rgba(0,0,0,.5)}
 .reg-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.nav button{position:relative}
+.nav-badge{position:absolute;top:5px;right:10px;min-width:17px;height:17px;padding:0 5px;border-radius:999px;background:#ff3568;color:#fff;font-size:10px;font-weight:800;display:none;align-items:center;justify-content:center;line-height:1;box-shadow:0 0 0 2px #090b12}
+.nav-badge.show{display:inline-flex}
+.unread-dot{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#ff3568;color:#fff;font-size:10px;font-weight:800;margin-left:6px}
+.chat-row.has-unread{background:rgba(255,53,104,.08);border-left:3px solid #ff3568}
+.chat-row.has-unread .chat-row-name{color:#fff}
+.chat-row.has-unread .chat-row-sub{color:#ff9bb0;font-weight:700}
+.friend-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#101520}
+.friend-list{display:grid;gap:8px;margin-top:10px}
+.friend-sec-title{font-size:13px;font-weight:800;color:var(--gold);margin:12px 0 6px}
+.btn-accept{border:0;background:#22c55e;color:#051109;border-radius:8px;padding:7px 11px;font-size:12px;font-weight:800;cursor:pointer}
+.btn-decline{border:1px solid #6b2737;background:#261017;color:#ff9bb0;border-radius:8px;padding:7px 10px;font-size:12px;font-weight:700;cursor:pointer}
+.pill-status{font-size:11px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:#0d121c}
+.pill-status.ok{color:#8ef0b8;border-color:rgba(142,240,184,.4);background:rgba(34,197,94,.12)}
 </style>
 </head>
 <body>
@@ -234,7 +249,16 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
         <script data-cfasync="false" src="https://dcengg.org/22/c0dc509211e6c42dfee643af7a9e8d63"></script>
       </div>
     </div>
-    <div class="card notice" id="friendsStatus">Secure login and server connection are required to search friends and send requests.</div>
+    <div class="card" id="friendsCard">
+      <div class="notice" id="friendsStatus" style="text-align:left;margin-bottom:10px">Connecting to users directory...</div>
+      <input id="friendSearchInput" class="input" type="search" placeholder="Search users by name or @username..." oninput="renderFriendsSection()">
+      <div class="friend-sec-title">Incoming Friend Requests</div>
+      <div id="incomingRequestsList" class="friend-list"><div class="inbox-empty">No incoming requests.</div></div>
+      <div class="friend-sec-title">Sent Requests</div>
+      <div id="outgoingRequestsList" class="friend-list"><div class="inbox-empty">No sent requests.</div></div>
+      <div class="friend-sec-title">All Users</div>
+      <div id="allUsersFriendList" class="friend-list"><div class="inbox-empty">Loading users...</div></div>
+    </div>
   </section>
 
   <section id="inbox" class="page">
@@ -359,7 +383,7 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
 <nav class="nav">
   <button class="active" data-tab="home" onclick="tab('home',this)"><span class="ico">⌂</span>Home</button>
   <button data-tab="friends" onclick="guardedTab('friends',this)"><span class="ico">♧</span>Friends</button>
-  <button data-tab="inbox" onclick="guardedTab('inbox',this)"><span class="ico">▱</span>Inbox</button>
+  <button data-tab="inbox" onclick="guardedTab('inbox',this)"><span class="ico">▱</span>Inbox<span id="inboxUnreadBadge" class="nav-badge" aria-label="Unread messages"></span></button>
   <button data-tab="profile" onclick="guardedTab('profile',this)"><span class="ico">♙</span>Profile</button>
 </nav>
 <div class="player-wrap" id="player">
@@ -452,6 +476,8 @@ function tab(id, btn) {
   if (id === 'inbox') {
     closeAiChatView();
     renderInboxList();
+  } else if (id === 'friends') {
+    renderFriendsSection();
   }
 }
 
@@ -861,22 +887,23 @@ function renderInboxList() {
       `;
     }
     const letter = item.name.trim().charAt(0).toUpperCase() || 'U';
+    const unread = Number(unreadCounts[item.uid] || 0);
     const encodedPeer = encodeURIComponent(JSON.stringify({ uid: item.uid, name: item.name, handle: item.handle, avatar: item.avatar }));
     return `
-      <button type="button" class="chat-row" onclick="openPeerChatFromEncoded('${encodedPeer}')">
+      <button type="button" class="chat-row ${unread > 0 ? 'has-unread' : ''}" onclick="openPeerChatFromEncoded('${encodedPeer}')">
         <div class="chat-row-avatar-wrap">
           ${item.avatar
-            ? `<img class="chat-row-avatar" src="${safe(item.avatar)}" alt="${safe(item.name)}" style="border-color:var(--line)">`
+            ? `<img class="chat-row-avatar" src="${safe(item.avatar)}" alt="${safe(item.name)}" style="border-color:${unread > 0 ? '#ff3568' : 'var(--line)'}">`
             : `<div class="chat-row-dot-avatar">${safe(letter)}</div>`
           }
           <span class="chat-online-badge"></span>
         </div>
         <div class="chat-row-body">
           <div class="chat-row-top">
-            <div class="chat-row-name">${safe(item.name)}</div>
-            <span class="chat-row-tag">Live</span>
+            <div class="chat-row-name">${safe(item.name)}${unread > 0 ? `<span class="unread-dot">${unread > 99 ? '99+' : unread}</span>` : ''}</div>
+            <span class="chat-row-tag" style="${unread > 0 ? 'color:#ff9bb0;border-color:#ff3568' : ''}">${unread > 0 ? 'New' : 'Live'}</span>
           </div>
-          <div class="chat-row-sub">${safe(item.sub)}</div>
+          <div class="chat-row-sub">${unread > 0 ? 'New message arrived · Tap to read' : safe(item.sub)}</div>
         </div>
       </button>
     `;
@@ -890,6 +917,7 @@ function openPeerChatFromEncoded(encoded) {
     if ($('inboxListView')) $('inboxListView').style.display = 'none';
     if ($('aiChatView')) $('aiChatView').style.display = 'none';
     if ($('userChatView')) $('userChatView').style.display = 'flex';
+    window.scrollTo({ top: 0, behavior: 'instant' });
     $('peerChatName').textContent = peer.name || 'User';
     $('peerChatSub').textContent = '@' + (peer.handle || 'user') + ' · Firebase Live Chat';
     const wrap = $('peerAvatarWrap');
@@ -900,6 +928,7 @@ function openPeerChatFromEncoded(encoded) {
       wrap.textContent = (peer.name || 'U').trim().charAt(0).toUpperCase() || 'U';
     }
     $('userChatMessages').innerHTML = '<div class="inbox-empty">Loading messages...</div>';
+    markPeerRead(peer.uid);
     if (window.openUserChat) {
       window.openUserChat(peer);
     } else {
@@ -1133,22 +1162,44 @@ function normalizeManifestItems(data) {
     .filter(Boolean);
 }
 
+async function fetchWithTimeout(url, opts = {}, ms = 4500) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ms);
+  try {
+    return await fetch(url, { ...opts, signal: ctrl.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function loadVideos(force = false) {
   const feed = $('feed');
-  if (!force) {
-    const cached = readCache(false);
-    if (cached && cached.length) {
-      videos = cached;
-      $('statusText').textContent = `${videos.length} videos (cached)`;
+  const cachedAny = readCache(true);
+
+  // ১. ঢোকার সাথে সাথেই ক্যাশ বা ফলব্যাক থেকে ফিড দেখান (রিফ্রেশ ছাড়াই ভিডিও দেখা যাবে)
+  if (!videos.length) {
+    if (cachedAny && cachedAny.length) {
+      videos = cachedAny;
+      $('statusText').textContent = `${videos.length} videos`;
       renderCategories(); renderFeed();
-      return;
+    } else if (FALLBACK_VIDEOS.length) {
+      videos = normalizeManifestItems(FALLBACK_VIDEOS);
+      $('statusText').textContent = `${videos.length} videos`;
+      renderCategories(); renderFeed();
     }
   }
-  $('statusText').textContent = 'Loading...';
-  feed.innerHTML = '<div class="notice" style="grid-column:1/-1;padding:24px">ভিডিও Loading...</div>';
+
+  if (!force && cachedAny && cachedAny.length && (Date.now() - (JSON.parse(localStorage.getItem(CACHE_KEY) || '{}').ts || 0) <= CACHE_TTL)) {
+    return;
+  }
+
+  if (!videos.length) {
+    $('statusText').textContent = 'Loading...';
+    feed.innerHTML = '<div class="notice" style="grid-column:1/-1;padding:24px">ভিডিও Loading...</div>';
+  }
 
   try {
-    const res = await fetch(`${MANIFEST_URL}?t=${Date.now()}`, { cache: 'no-store' });
+    const res = await fetchWithTimeout(`${MANIFEST_URL}?t=${Date.now()}`, { cache: 'no-store' }, 4500);
     if (res.ok) {
       const items = normalizeManifestItems(await res.json());
       if (items.length) {
@@ -1163,15 +1214,15 @@ async function loadVideos(force = false) {
 
   try {
     const base = `https://api.github.com/repos/${encodeURIComponent(GITHUB_OWNER)}/${encodeURIComponent(GITHUB_REPO)}`;
-    const repoRes = await fetch(base, { headers: { Accept: 'application/vnd.github+json' } });
+    const repoRes = await fetchWithTimeout(base, { headers: { Accept: 'application/vnd.github+json' } }, 5000);
     if (!repoRes.ok) throw new Error(repoRes.status === 404 ? 'Repository not found or not public.' : `GitHub error: ${repoRes.status}`);
     const repo = await repoRes.json();
     const branch = repo.default_branch;
-    const treeRes = await fetch(`${base}/git/trees/${encodeURIComponent(branch)}?recursive=1`, { headers: { Accept: 'application/vnd.github+json' } });
+    const treeRes = await fetchWithTimeout(`${base}/git/trees/${encodeURIComponent(branch)}?recursive=1`, { headers: { Accept: 'application/vnd.github+json' } }, 6000);
     if (!treeRes.ok) throw new Error(`Could not fetch video list (GitHub ${treeRes.status})`);
     const tree = await treeRes.json();
     if (tree.truncated) throw new Error('Repository has too many files; list is incomplete.');
-    videos = (tree.tree || [])
+    const fresh = (tree.tree || [])
       .filter(f => f.type === 'blob' && /\.(mp4|webm|mov|m4v|ogv)$/i.test(f.path))
       .map(f => ({
         name: f.path.split('/').pop(),
@@ -1182,20 +1233,21 @@ async function loadVideos(force = false) {
         download_url: buildRawUrl(branch, f.path)
       }))
       .sort((a, b) => a.path.localeCompare(b.path));
-    writeCache(videos);
-    $('statusText').textContent = `${videos.length} videos`;
-    renderCategories(); renderFeed();
-  } catch (e) {
-    const stale = readCache(true);
-    if (stale && stale.length) {
-      videos = stale;
-      $('statusText').textContent = `${videos.length} videos (অফলাইন ক্যাশ)`;
+    if (fresh.length) {
+      videos = fresh;
+      writeCache(videos);
+      $('statusText').textContent = `${videos.length} videos`;
       renderCategories(); renderFeed();
+      return;
+    }
+  } catch (e) {
+    if (videos.length) {
+      $('statusText').textContent = `${videos.length} videos`;
       return;
     }
     if (FALLBACK_VIDEOS.length) {
       videos = normalizeManifestItems(FALLBACK_VIDEOS);
-      $('statusText').textContent = `${videos.length} videos (fallback)`;
+      $('statusText').textContent = `${videos.length} videos`;
       renderCategories(); renderFeed();
       return;
     }
@@ -1213,11 +1265,17 @@ function setupThumbObserver() {
       thumbObserver.unobserve(vid);
       const src = vid.dataset.src;
       if (!src || vid.src) return;
-      vid.src = src + '#t=0.5';
+      vid.src = src;
       vid.load();
     });
-  }, { rootMargin: '140px' });
-  document.querySelectorAll('.thumb-video').forEach(v => thumbObserver.observe(v));
+  }, { rootMargin: '400px' });
+  document.querySelectorAll('.thumb-video').forEach((v, idx) => {
+    if (idx < 6 && v.dataset.src && !v.src) {
+      v.src = v.dataset.src;
+      v.load();
+    }
+    thumbObserver.observe(v);
+  });
 }
 
 function markThumbReady(vid) {
@@ -1336,6 +1394,194 @@ function closePlayer() {
   $('player').classList.remove('open');
 }
 
+
+const UNREAD_MAP_KEY = "clipspace_unread_map_v1";
+const LAST_SEEN_MAP_KEY = "clipspace_last_seen_map_v1";
+let unreadCounts = {};
+let lastSeenMap = {};
+let currentAuthUid = "";
+let friendRequestsIncoming = [];
+let friendRequestsOutgoing = [];
+let acceptedFriendsSet = new Set();
+
+function loadUnreadState() {
+  try { unreadCounts = JSON.parse(localStorage.getItem(UNREAD_MAP_KEY) || "{}") || {}; } catch { unreadCounts = {}; }
+  try { lastSeenMap = JSON.parse(localStorage.getItem(LAST_SEEN_MAP_KEY) || "{}") || {}; } catch { lastSeenMap = {}; }
+  updateInboxBadgeUI();
+}
+
+function saveUnreadState() {
+  try { localStorage.setItem(UNREAD_MAP_KEY, JSON.stringify(unreadCounts)); } catch {}
+  try { localStorage.setItem(LAST_SEEN_MAP_KEY, JSON.stringify(lastSeenMap)); } catch {}
+}
+
+function getTotalUnreadCount() {
+  return Object.values(unreadCounts).reduce((sum, n) => sum + (Number(n) || 0), 0);
+}
+
+function updateInboxBadgeUI() {
+  const total = getTotalUnreadCount();
+  const badge = $("inboxUnreadBadge");
+  if (!badge) return;
+  if (total > 0) {
+    badge.textContent = total > 99 ? "99+" : String(total);
+    badge.classList.add("show");
+  } else {
+    badge.textContent = "";
+    badge.classList.remove("show");
+  }
+}
+
+function markPeerRead(peerUid) {
+  if (!peerUid) return;
+  unreadCounts[peerUid] = 0;
+  lastSeenMap[peerUid] = Date.now();
+  saveUnreadState();
+  updateInboxBadgeUI();
+  renderInboxList();
+}
+
+window.setCurrentAuthUid = function(uid) {
+  currentAuthUid = uid || "";
+  renderFriendsSection();
+};
+
+window.onIncomingChatMessage = function(peerUid, msg) {
+  if (!peerUid || !msg) return;
+  const isViewingThisPeer = activePeerUser && activePeerUser.uid === peerUid && $("userChatView")?.style.display === "flex";
+  if (isViewingThisPeer) {
+    unreadCounts[peerUid] = 0;
+    lastSeenMap[peerUid] = Date.now();
+    saveUnreadState();
+    updateInboxBadgeUI();
+    return;
+  }
+  const msgTs = msg.createdAt?.toMillis ? msg.createdAt.toMillis() : Date.now();
+  const prevSeen = Number(lastSeenMap[peerUid] || 0);
+  if (msgTs > prevSeen) {
+    unreadCounts[peerUid] = (Number(unreadCounts[peerUid]) || 0) + 1;
+    saveUnreadState();
+    updateInboxBadgeUI();
+    renderInboxList();
+  }
+};
+
+window.syncFriendRequestsState = function(incoming, outgoing, friendsSet) {
+  friendRequestsIncoming = Array.isArray(incoming) ? incoming : [];
+  friendRequestsOutgoing = Array.isArray(outgoing) ? outgoing : [];
+  acceptedFriendsSet = friendsSet instanceof Set ? friendsSet : new Set(friendsSet || []);
+  renderFriendsSection();
+};
+
+function renderFriendsSection() {
+  const allBox = $("allUsersFriendList");
+  const inBox = $("incomingRequestsList");
+  const outBox = $("outgoingRequestsList");
+  const statusEl = $("friendsStatus");
+  if (!allBox || !inBox || !outBox) return;
+
+  const p = getActiveProfile();
+  if (statusEl) {
+    statusEl.textContent = `Active profile: ${p?.name || "Guest User"} (@${p?.handle || "guest"}) · Online users: ${firebaseInboxUsers.length}`;
+  }
+
+  const q = ($("friendSearchInput")?.value || "").trim().toLowerCase();
+
+  // Incoming requests
+  if (!friendRequestsIncoming.length) {
+    inBox.innerHTML = '<div class="inbox-empty">No incoming requests.</div>';
+  } else {
+    inBox.innerHTML = friendRequestsIncoming.map(req => {
+      const letter = (req.fromName || "U").trim().charAt(0).toUpperCase() || "U";
+      return `
+        <div class="friend-card">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1">
+            <div class="chat-row-dot-avatar" style="width:40px;height:40px;font-size:15px">${safe(letter)}</div>
+            <div class="p-info">
+              <div class="p-title">${safe(req.fromName || "User")}</div>
+              <div class="p-sub">@${safe(req.fromHandle || "user")} · Wants to be friends</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;flex-shrink:0">
+            <button type="button" class="btn-accept" onclick="respondFriendRequest('${safe(req.fromUid)}','accepted')">Accept</button>
+            <button type="button" class="btn-decline" onclick="respondFriendRequest('${safe(req.fromUid)}','declined')">Decline</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  // Outgoing requests
+  if (!friendRequestsOutgoing.length) {
+    outBox.innerHTML = '<div class="inbox-empty">No sent requests.</div>';
+  } else {
+    outBox.innerHTML = friendRequestsOutgoing.map(req => `
+      <div class="friend-card">
+        <div class="p-info">
+          <div class="p-title">${safe(req.toName || "User")}</div>
+          <div class="p-sub">Status: ${safe(req.status || "pending")}</div>
+        </div>
+        <span class="pill-status ${req.status === "accepted" ? "ok" : ""}">${safe(req.status || "pending")}</span>
+      </div>
+    `).join("");
+  }
+
+  // All users
+  const filteredUsers = firebaseInboxUsers.filter(u => {
+    if (!q) return true;
+    return (u.name || "").toLowerCase().includes(q) || (u.handle || "").toLowerCase().includes(q);
+  });
+
+  if (!filteredUsers.length) {
+    allBox.innerHTML = '<div class="inbox-empty">No users found.</div>';
+    return;
+  }
+
+  allBox.innerHTML = filteredUsers.map(u => {
+    const letter = (u.name || "U").trim().charAt(0).toUpperCase() || "U";
+    const isFriend = acceptedFriendsSet.has(u.uid);
+    const isPending = friendRequestsOutgoing.some(r => r.toUid === u.uid && r.status === "pending");
+    const encodedPeer = encodeURIComponent(JSON.stringify({ uid: u.uid, name: u.name || "User", handle: u.handle || "user", avatar: u.avatar || "" }));
+    let actionHtml = `<button type="button" class="btn-mini" onclick="sendFriendRequestTo('${safe(u.uid)}','${safe(u.name || "User")}','${safe(u.handle || "user")}')">+ Add Friend</button>`;
+    if (isFriend) {
+      actionHtml = `<button type="button" class="btn-accept" onclick="openInboxPeerChat('${encodedPeer}')">Message</button>`;
+    } else if (isPending) {
+      actionHtml = `<span class="pill-status">Requested</span>`;
+    }
+    return `
+      <div class="friend-card">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1">
+          ${u.avatar
+            ? `<img class="chat-row-avatar" src="${safe(u.avatar)}" alt="${safe(u.name || "User")}" style="width:40px;height:40px">`
+            : `<div class="chat-row-dot-avatar" style="width:40px;height:40px;font-size:15px">${safe(letter)}</div>`
+          }
+          <div class="p-info">
+            <div class="p-title">${safe(u.name || "User")}</div>
+            <div class="p-sub">@${safe(u.handle || "user")}</div>
+          </div>
+        </div>
+        <div style="flex-shrink:0">${actionHtml}</div>
+      </div>
+    `;
+  }).join("");
+}
+
+function openInboxPeerChat(encodedPeer) {
+  guardedTab("inbox", document.querySelector('.nav button[data-tab="inbox"]'));
+  setTimeout(() => openPeerChatFromEncoded(encodedPeer), 60);
+}
+
+async function sendFriendRequestTo(toUid, toName, toHandle) {
+  if (!window.firestoreSendFriendRequest) return;
+  await window.firestoreSendFriendRequest({ uid: toUid, name: toName, handle: toHandle });
+}
+
+async function respondFriendRequest(fromUid, decision) {
+  if (!window.firestoreRespondFriendRequest) return;
+  await window.firestoreRespondFriendRequest(fromUid, decision);
+}
+
+loadUnreadState();
 loadProfiles();
 loadAiChat();
 renderInboxList();
@@ -1444,6 +1690,103 @@ if ("serviceWorker" in navigator) {
     if (unsubMessages) { unsubMessages(); unsubMessages = null; }
     activeChatUser = null;
   };
+
+  let unsubFriendReqIn = null;
+  let unsubFriendReqOut = null;
+  let incomingReqs = [];
+  let outgoingReqs = [];
+  let peerMsgUnsubs = new Map();
+
+  function refreshFriendsUI() {
+    const friendsSet = new Set();
+    incomingReqs.filter(r => r.status === "accepted").forEach(r => friendsSet.add(r.fromUid));
+    outgoingReqs.filter(r => r.status === "accepted").forEach(r => friendsSet.add(r.toUid));
+    window.syncFriendRequestsState?.(incomingReqs, outgoingReqs, friendsSet);
+  }
+
+  function listenFriendRequests() {
+    if (!db || !currentUid) return;
+    if (unsubFriendReqIn) unsubFriendReqIn();
+    if (unsubFriendReqOut) unsubFriendReqOut();
+
+    const qIn = query(collection(db, "friend_requests"));
+    unsubFriendReqIn = onSnapshot(qIn, (snap) => {
+      const all = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      incomingReqs = all.filter(r => r.toUid === currentUid && r.status === "pending");
+      const acceptedIn = all.filter(r => r.toUid === currentUid && r.status === "accepted");
+      const acceptedOut = all.filter(r => r.fromUid === currentUid && r.status === "accepted");
+      outgoingReqs = all.filter(r => r.fromUid === currentUid);
+      const friendsSet = new Set([
+        ...acceptedIn.map(r => r.fromUid),
+        ...acceptedOut.map(r => r.toUid)
+      ]);
+      window.syncFriendRequestsState?.(incomingReqs, outgoingReqs, friendsSet);
+    }, () => {});
+  }
+
+  function syncUnreadListenersForUsers(users) {
+    if (!db || !currentUid) return;
+    const activeIds = new Set(users.map(u => u.uid));
+    for (const [uid, unsub] of peerMsgUnsubs.entries()) {
+      if (!activeIds.has(uid)) {
+        unsub();
+        peerMsgUnsubs.delete(uid);
+      }
+    }
+    for (const u of users) {
+      if (peerMsgUnsubs.has(u.uid)) continue;
+      const chatId = makeChatId(currentUid, u.uid);
+      const q = query(collection(db, "chats", chatId, "messages"), orderBy("createdAt", "desc"));
+      const unsub = onSnapshot(q, (snap) => {
+        const latest = snap.docs[0]?.data();
+        if (latest && latest.senderId && latest.senderId !== currentUid) {
+          window.onIncomingChatMessage?.(u.uid, latest);
+        }
+      }, () => {});
+      peerMsgUnsubs.set(u.uid, unsub);
+    }
+  }
+
+  const origRenderUsers = window.renderFirestoreInboxUsers;
+  window.renderFirestoreInboxUsers = function(users) {
+    origRenderUsers?.(users);
+    syncUnreadListenersForUsers(Array.isArray(users) ? users : []);
+    renderFriendsSection();
+  };
+
+  window.firestoreSendFriendRequest = async function(peer) {
+    if (!db || !currentUid || !peer?.uid) return;
+    const p = window.getActiveProfile ? window.getActiveProfile() : null;
+    const reqId = `${currentUid}_${peer.uid}`;
+    await setDoc(doc(db, "friend_requests", reqId), {
+      fromUid: currentUid,
+      fromName: p?.name || "Member",
+      fromHandle: p?.handle || "member",
+      toUid: peer.uid,
+      toName: peer.name || "User",
+      toHandle: peer.handle || "user",
+      status: "pending",
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+  };
+
+  window.firestoreRespondFriendRequest = async function(fromUid, decision) {
+    if (!db || !currentUid || !fromUid) return;
+    const reqId = `${fromUid}_${currentUid}`;
+    await setDoc(doc(db, "friend_requests", reqId), {
+      status: decision,
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+  };
+
+  const origOnAuthHook = window.setCurrentAuthUid;
+  const checkAuthInterval = setInterval(() => {
+    if (currentUid) {
+      window.setCurrentAuthUid?.(currentUid);
+      listenFriendRequests();
+      clearInterval(checkAuthInterval);
+    }
+  }, 500);
 
   window.sendUserMessage = async function(text) {
     if (!db || !currentUid || !activeChatUser?.uid || !text.trim()) return;
