@@ -47,17 +47,21 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
 .cat-btn.active{background:#fff;color:#090b12;border-color:#fff;font-weight:700}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 2px 10px;font-size:12px;color:var(--muted)}
 .btn-mini{border:1px solid var(--line);background:var(--panel);color:#fff;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
-.feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-/* Home-page moving promo ribbon (not an ad creative) */
-.feed{position:relative;container-type:inline-size}
+.feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;position:relative;container-type:inline-size}
 .home-moving-banner{position:absolute;top:8px;left:0;z-index:3;width:min(270px,86%);height:30px;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none;border:1px solid rgba(255,255,255,.3);border-radius:7px;background:linear-gradient(100deg,rgba(255,53,104,.96),rgba(112,65,190,.96),rgba(232,191,101,.96));box-shadow:0 3px 12px rgba(0,0,0,.35);animation:homeBannerTravel 8s ease-in-out infinite alternate}
 .home-moving-banner span{display:block;max-width:100%;padding:0 10px;color:#fff;font-size:11px;font-weight:800;letter-spacing:.02em;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 @keyframes homeBannerTravel{from{transform:translateX(0)}to{transform:translateX(calc(100cqw - 100%))}}
 @media(prefers-reduced-motion:reduce){.home-moving-banner{animation:none;left:auto;right:0}}
 
+.ad-banner-box{margin:8px 0 10px;padding:8px;text-align:center;overflow:hidden}
+.ad-banner-label{font-size:10px;color:#9ca7b9;margin-bottom:4px;letter-spacing:.06em;text-transform:uppercase}
+.ad-slot-320x50{width:320px;max-width:100%;min-height:50px;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0b0e16;border-radius:6px}
+.ad-slot-300x250{width:300px;max-width:100%;min-height:250px;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0b0e16;border-radius:8px}
+.ad-slot-320x50 iframe,.ad-slot-300x250 iframe{max-width:100%;border:0}
+
 .feed-bottom-ad{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;min-height:270px;margin:10px 0 18px;padding:10px 0;border-top:1px solid var(--line)}
 .feed-bottom-ad-label{font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-.feed-bottom-ad-slot{width:300px;max-width:100%;min-height:250px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.feed-bottom-ad-slot{width:300px;max-width:100%;min-height:250px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0b0e16;border-radius:8px}
 .tile{position:relative;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;padding:0;text-align:left;color:inherit}
 .thumb-wrap{position:relative;width:100%;aspect-ratio:1/1;background:linear-gradient(160deg,#1d2638 0%,#090c14 70%);overflow:hidden}
 .thumb-video{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .25s ease}
@@ -74,16 +78,18 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
 .tile-name{font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile-sub{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nav{position:fixed;bottom:0;left:0;right:0;height:72px;padding-bottom:env(safe-area-inset-bottom);display:flex;align-items:center;justify-content:space-around;background:#090b12;border-top:1px solid var(--line);z-index:5}
-.nav button{border:0;background:none;color:#aab3c2;min-width:60px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;cursor:pointer}
+.nav button{border:0;background:none;color:#aab3c2;min-width:60px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;cursor:pointer;position:relative}
 .nav button.active{color:#fff}.ico{font-size:23px;line-height:1}
 .page-title{font-size:20px;margin:12px 6px}
 .player-wrap{position:fixed;inset:0;background:#05060a;z-index:10;display:none;flex-direction:column;padding:12px}
 .player-wrap.open{display:flex}.player-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 2px}
 .player-top span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;flex:1}
 .player-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.download-btn{border:0;background:linear-gradient(135deg,var(--gold),#f7d78b);color:#090b12;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.download-btn{border:0;background:linear-gradient(135deg,var(--gold),#f7d78b);color:#090b12;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:4px;cursor:pointer}
 .close{border:1px solid #394155;background:#171d2a;color:white;border-radius:9px;padding:8px 12px;cursor:pointer;flex-shrink:0}
-.stage{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:0}.player-banner{display:none;position:relative;flex:0 0 50px;width:320px;max-width:100%;height:50px;align-items:center;justify-content:center;overflow:hidden;background:#0b0d13;border-radius:6px}.player-banner iframe{max-width:100%;max-height:50px}
+.stage{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:0}
+.player-banner{display:none;position:relative;flex:0 0 50px;width:320px;max-width:100%;height:50px;align-items:center;justify-content:center;overflow:hidden;background:#0b0d13;border-radius:6px}
+.player-banner iframe{max-width:100%;max-height:50px;border:0}
 .ad-area{margin:auto;width:min(100%,520px);text-align:center}
 .ad-label{font-size:11px;color:#9ba6b8;margin-bottom:8px}
 #adContainer{width:100%;min-height:180px;display:flex;align-items:center;justify-content:center}
@@ -93,7 +99,7 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
 .video-ad-overlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;width:min(300px,calc(100vw - 36px));height:250px;display:none;background:#10131b;border:1px solid rgba(255,255,255,.3);border-radius:8px;box-shadow:0 8px 28px rgba(0,0,0,.7);overflow:visible;align-items:center;justify-content:center}
 .video-ad-overlay.open{display:flex}
 .video-ad-content{width:100%;height:250px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:8px}
-.video-ad-content iframe{max-width:100%;max-height:250px}
+.video-ad-content iframe{max-width:100%;max-height:250px;border:0}
 .video-ad-close{position:absolute;right:-12px;top:-12px;width:36px;height:36px;border:2px solid #fff;border-radius:50%;background:#e60023;color:#fff;font-size:27px;font-weight:900;line-height:29px;cursor:pointer;padding:0;box-shadow:0 2px 9px rgba(0,0,0,.65)}
 .notice{font-size:12px;color:var(--muted);text-align:center;line-height:1.5}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
@@ -162,10 +168,9 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
 .ai-input:focus{border-color:var(--pink)}
 .ai-send{border:0;background:linear-gradient(135deg,var(--pink),var(--gold));color:#090b12;font-weight:800;border-radius:999px;padding:0 16px;font-size:13px;cursor:pointer}
 
-
 .ai-promo-card{margin:10px 12px 4px;padding:12px;border:1px solid rgba(232,191,101,.4);border-radius:14px;background:linear-gradient(135deg,rgba(255,53,104,.16),rgba(21,26,37,.95));text-align:center}
 .ai-promo-text{font-size:13px;font-weight:750;color:#fff;line-height:1.45;margin-bottom:8px}
-.ai-promo-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 16px;border-radius:999px;background:linear-gradient(135deg,var(--pink),var(--gold));color:#090b12;font-size:12.5px;font-weight:850;text-decoration:none;margin-bottom:10px}
+.ai-promo-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 16px;border-radius:999px;background:linear-gradient(135deg,var(--pink),var(--gold));color:#090b12;font-size:12.5px;font-weight:850;text-decoration:none;margin-bottom:10px;cursor:pointer}
 .ai-ad-slot{width:300px;max-width:100%;min-height:250px;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:10px;background:#0b0e16}
 
 /* User-to-User Firestore Chat */
@@ -176,7 +181,6 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
 .user-msg-bubble{padding:9px 12px;border-radius:14px;font-size:13.5px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
 .user-msg-row.peer .user-msg-bubble{background:#182032;color:#f1f5f9;border:1px solid var(--line);border-bottom-left-radius:4px}
 .user-msg-row.mine .user-msg-bubble{background:linear-gradient(135deg,var(--gold),#f7d78b);color:#090b12;font-weight:600;border-bottom-right-radius:4px}
-
 
 /* Registration Gate Modal */
 .auth-modal{position:fixed;inset:0;background:rgba(5,6,10,.88);backdrop-filter:blur(8px);z-index:30;display:none;align-items:center;justify-content:center;padding:16px}
@@ -191,7 +195,6 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
 .reg-toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(14px);background:linear-gradient(135deg,#0f291e,#163829);color:#8ef0b8;border:1px solid rgba(142,240,184,.55);border-radius:999px;padding:10px 18px;font-size:13.5px;font-weight:750;z-index:50;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;box-shadow:0 12px 30px rgba(0,0,0,.5)}
 .reg-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-.nav button{position:relative}
 .nav-badge{position:absolute;top:5px;right:10px;min-width:17px;height:17px;padding:0 5px;border-radius:999px;background:#ff3568;color:#fff;font-size:10px;font-weight:800;display:none;align-items:center;justify-content:center;line-height:1;box-shadow:0 0 0 2px #090b12}
 .nav-badge.show{display:inline-flex}
 .unread-dot{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#ff3568;color:#fff;font-size:10px;font-weight:800;margin-left:6px}
@@ -223,50 +226,30 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
     <div id="categoryBar" class="cats"></div>
     <div class="toolbar">
       <span id="statusText">Preparing...</span>
-      <button class="btn-mini" onclick="loadVideos(true)">Refresh</button>
+      <button class="btn-mini" onclick="loadVideos(true); ensureTabAds('home', true);">Refresh</button>
     </div>
     <div id="feed" class="feed">
       <div class="home-moving-banner" aria-label="ClipSpace announcement">
         <span>ClipSpace • নতুন ভিডিও দেখুন • Watch &amp; Explore</span>
       </div>
     </div>
-    <div class="card" style="margin-top:12px">
-      <script async="async" data-cfasync="false" src="https://dcengg.org/21/2b421f2d83f33659aa90871911938204"></script>
+    <!-- Home Native Banner -->
+    <div class="card" style="margin-top:12px" id="homeNativeAdBox">
       <div id="container-2b421f2d83f33659aa90871911938204"></div>
     </div>
-    <div class="card" style="margin-top:12px;text-align:center;overflow:hidden">
-      <div style="font-size:10px;color:#9ca7b9;margin-bottom:5px">Advertisement</div>
-      <div style="width:320px;max-width:100%;min-height:50px;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden">
-        <script>
-          atOptions = {
-            'key' : 'c0dc509211e6c42dfee643af7a9e8d63',
-            'format' : 'iframe',
-            'height' : 50,
-            'width' : 320,
-            'params' : {}
-          };
-        </script>
-        <script data-cfasync="false" src="https://dcengg.org/22/c0dc509211e6c42dfee643af7a9e8d63"></script>
-      </div>
+    <!-- Home 320x50 Banner -->
+    <div class="card ad-banner-box">
+      <div class="ad-banner-label">Advertisement</div>
+      <div id="homeBannerSlot" class="ad-slot-320x50"></div>
     </div>
   </section>
 
   <section id="friends" class="page">
     <h2 class="page-title">Friends</h2>
-    <div class="card" style="margin:6px 0 10px;padding:8px;text-align:center;overflow:hidden">
-      <div style="font-size:10px;color:#9ca7b9;margin-bottom:4px">Advertisement</div>
-      <div style="width:320px;max-width:100%;min-height:50px;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden">
-        <script>
-          atOptions = {
-            'key' : 'c0dc509211e6c42dfee643af7a9e8d63',
-            'format' : 'iframe',
-            'height' : 50,
-            'width' : 320,
-            'params' : {}
-          };
-        </script>
-        <script data-cfasync="false" src="https://dcengg.org/22/c0dc509211e6c42dfee643af7a9e8d63"></script>
-      </div>
+    <!-- Friends 320x50 Banner -->
+    <div class="card ad-banner-box">
+      <div class="ad-banner-label">Advertisement</div>
+      <div id="friendsTopBannerSlot" class="ad-slot-320x50"></div>
     </div>
     <div class="card" id="friendsCard">
       <div class="notice" id="friendsStatus" style="text-align:left;margin-bottom:10px">Connecting to users directory...</div>
@@ -277,41 +260,21 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
       <div id="outgoingRequestsList" class="friend-list"><div class="inbox-empty">No sent requests.</div></div>
       <div class="friend-sec-title">All Users</div>
       <div id="allUsersFriendList" class="friend-list"><div class="inbox-empty">Loading users...</div></div>
-      <div class="card" style="margin:18px 0 4px;padding:12px;text-align:center;overflow:hidden">
+      <!-- Friends 300x250 Banner -->
+      <div class="card ad-banner-box" style="margin:18px 0 4px;padding:12px">
         <div style="font-size:13px;font-weight:800;color:var(--gold);margin-bottom:8px">ফ্রী সার্ভিস লাগলে Play now তে টেপ করো</div>
-        <div style="font-size:10px;color:#9ca7b9;margin-bottom:6px">Advertisement</div>
-        <div style="width:300px;max-width:100%;min-height:250px;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden">
-          <script>
-            atOptions = {
-              'key' : 'ab1453457cdf626550577737c123b152',
-              'format' : 'iframe',
-              'height' : 250,
-              'width' : 300,
-              'params' : {}
-            };
-          </script>
-          <script data-cfasync="false" src="https://dcengg.org/22/ab1453457cdf626550577737c123b152"></script>
-        </div>
+        <div class="ad-banner-label">Advertisement</div>
+        <div id="friendsBottomBannerSlot" class="ad-slot-300x250"></div>
       </div>
     </div>
   </section>
 
   <section id="inbox" class="page">
     <h2 class="page-title">Inbox</h2>
-    <div class="card" style="margin:6px 0 10px;padding:8px;text-align:center;overflow:hidden">
-      <div style="font-size:10px;color:#9ca7b9;margin-bottom:4px">Advertisement</div>
-      <div style="width:320px;max-width:100%;min-height:50px;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden">
-        <script>
-          atOptions = {
-            'key' : 'c0dc509211e6c42dfee643af7a9e8d63',
-            'format' : 'iframe',
-            'height' : 50,
-            'width' : 320,
-            'params' : {}
-          };
-        </script>
-        <script data-cfasync="false" src="https://dcengg.org/22/c0dc509211e6c42dfee643af7a9e8d63"></script>
-      </div>
+    <!-- Inbox 320x50 Banner -->
+    <div class="card ad-banner-box">
+      <div class="ad-banner-label">Advertisement</div>
+      <div id="inboxTopBannerSlot" class="ad-slot-320x50"></div>
     </div>
 
     <!-- ১. মেসেঞ্জারের মতো চ্যাট লিস্ট ভিউ -->
@@ -335,7 +298,7 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
       </div>
       <div class="ai-promo-card">
         <div class="ai-promo-text">ফ্রিতে সারারাত মজা করতে চাইলে Play now তে ক্লিক করে আমার সাথে যোগাযোগ করো</div>
-        <a class="ai-promo-btn" href="https://auctionr.org/4/52671c766d3b8c21d44472c0c64d8d36" target="_blank" rel="noopener noreferrer">▶ Play now</a>
+        <a id="aiPromoSmartlinkBtn" class="ai-promo-btn" href="https://demper.org/4/a72ceb6de5213c8c5dfeef98ae7597b3" target="_blank" rel="noopener noreferrer" onclick="return openSmartlinkClick(event)">▶ Play now</a>
         <div class="ai-ad-slot" id="aiChatAdSlot"></div>
       </div>
       <div id="aiMessages" class="ai-messages"></div>
@@ -366,20 +329,10 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
 
   <section id="profile" class="page">
     <h2 class="page-title">Profile</h2>
-    <div class="card" style="margin:6px 0 10px;padding:8px;text-align:center;overflow:hidden">
-      <div style="font-size:10px;color:#9ca7b9;margin-bottom:4px">Advertisement</div>
-      <div style="width:320px;max-width:100%;min-height:50px;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden">
-        <script>
-          atOptions = {
-            'key' : 'c0dc509211e6c42dfee643af7a9e8d63',
-            'format' : 'iframe',
-            'height' : 50,
-            'width' : 320,
-            'params' : {}
-          };
-        </script>
-        <script data-cfasync="false" src="https://dcengg.org/22/c0dc509211e6c42dfee643af7a9e8d63"></script>
-      </div>
+    <!-- Profile 320x50 Banner -->
+    <div class="card ad-banner-box">
+      <div class="ad-banner-label">Advertisement</div>
+      <div id="profileTopBannerSlot" class="ad-slot-320x50"></div>
     </div>
     <div class="card">
       <div class="profile-head">
@@ -417,7 +370,14 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
         <div id="profileToast" class="toast"></div>
       </form>
     </div>
-
+  </section>
+  <!-- Extra 160x600 Banner & Direct Script Slot -->
+  <section class="page active" style="display:block;padding-top:0">
+    <div class="card ad-banner-box" style="margin-top:8px">
+      <div class="ad-banner-label">Advertisement · 160x600</div>
+      <div id="sidebar160x600Slot" style="width:160px;max-width:100%;min-height:600px;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0b0e16;border-radius:8px"></div>
+    </div>
+    <div id="extraAdScript14Box" style="min-height:1px"></div>
   </section>
 </main>
 <nav class="nav">
@@ -430,7 +390,7 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
   <div class="player-top">
     <span id="playerTitle"></span>
     <div class="player-actions">
-      <a id="playerDownloadLink" class="download-btn" href="https://auctionr.org/4/52671c766d3b8c21d44472c0c64d8d36" target="_blank" rel="noopener noreferrer">⬇ Download</a>
+      <a id="playerDownloadLink" class="download-btn" href="https://demper.org/4/a72ceb6de5213c8c5dfeef98ae7597b3" target="_blank" rel="noopener noreferrer" onclick="return openSmartlinkClick(event)">⬇ Download</a>
       <button class="close" onclick="closePlayer()">Close</button>
     </div>
   </div>
@@ -483,10 +443,31 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
 const GITHUB_OWNER = "mdbayzidahmed27168-ctrl";
 const GITHUB_REPO = "Hot";
 const MANIFEST_URL = "./videos.json";
-const DOWNLOAD_REDIRECT_URL = "https://auctionr.org/4/52671c766d3b8c21d44472c0c64d8d36";
-const MIDROLL_URL = "https://asiafilm.org/4/0096fb6f87441c95ac8f398a1da0af50";
-const MIDROLL_CHECKPOINTS = [24];
-const AUTO_REDIRECT_AT_24S = true;
+
+// Zone: smart-link-3599470 (সক্রিয় স্মার্টলিংক রোটেশন)
+const SMARTLINKS = [
+  "https://demper.org/4/a72ceb6de5213c8c5dfeef98ae7597b3",
+  "https://auctionr.org/4/2d18e05a9d691d3b56a50f5f60c3c23b",
+  "https://auctionr.org/4/52671c766d3b8c21d44472c0c64d8d36",
+  "https://asiafilm.org/4/4079a31c7e13a8b06f37abf9e91a6200"
+];
+let smartlinkCursor = 0;
+
+function getNextSmartlink() {
+  const url = SMARTLINKS[smartlinkCursor % SMARTLINKS.length];
+  smartlinkCursor = (smartlinkCursor + 1) % SMARTLINKS.length;
+  return url;
+}
+
+function openSmartlinkClick(e) {
+  if (e) e.preventDefault();
+  const url = getNextSmartlink();
+  const win = window.open(url, "_blank", "noopener,noreferrer");
+  if (!win) window.location.assign(url);
+  return false;
+}
+
+const DOWNLOAD_REDIRECT_URL = SMARTLINKS[0];
 const VAST_TAG_URL = "";
 const CACHE_KEY = `clipspace_${GITHUB_OWNER}_${GITHUB_REPO}_v2`;
 const CACHE_TTL = 6 * 60 * 60 * 1000;
@@ -502,16 +483,125 @@ const AI_CHAT_KEY = "clipspace_free_live_chat_v1";
 
 let videos = [], activeCategory = "All", skipTimer = null, activeVideo = null;
 let profiles = [], activeProfileId = "", draftAvatar = "", thumbObserver = null;
-let triggeredCheckpoints = new Set();
 let aiChatHistory = [];
 const sessionBlobUrls = {};
 const $ = id => document.getElementById(id);
+
+/* --- Isolated Iframe Banner Loader + Safe Remount & Smartlink Fallback --- */
+function clearBannerTimer(el) {
+  if (el && el._adTimer) {
+    clearTimeout(el._adTimer);
+    el._adTimer = null;
+  }
+}
+
+function mountAdBanner(target, key, width, height, forceRemount = false) {
+  const el = typeof target === 'string' ? $(target) : target;
+  if (!el) return;
+  const now = Date.now();
+  const lastMounted = Number(el.dataset.adMountedAt || 0);
+  const cooldownMs = 15000;
+
+  if (!forceRemount && el.dataset.adMounted === '1' && (now - lastMounted) < cooldownMs) return;
+
+  clearBannerTimer(el);
+  el.dataset.adMounted = '1';
+  el.dataset.adMountedAt = String(now);
+  el.innerHTML = '';
+
+  const iframe = document.createElement('iframe');
+  iframe.width = String(width);
+  iframe.height = String(height);
+  iframe.frameBorder = '0';
+  iframe.scrolling = 'no';
+  iframe.style.width = width + 'px';
+  iframe.style.height = height + 'px';
+  iframe.style.maxWidth = '100%';
+  iframe.style.border = '0';
+  iframe.style.overflow = 'hidden';
+  iframe.setAttribute('loading', 'eager');
+  iframe.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+
+  const html = `<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;background:transparent;overflow:hidden;display:flex;align-items:center;justify-content:center;width:100%;height:100%}</style></head><body><script type="text/javascript">atOptions={'key':'${key}','format':'iframe','height':${height},'width':${width},'params':{}};<\/script><script type="text/javascript" data-cfasync="false" src="https://dcengg.org/22/${key}" onerror="parent.postMessage({type:'AD_ERR',key:'${key}'},'*')"><\/script></body></html>`;
+  iframe.srcdoc = html;
+  el.appendChild(iframe);
+
+  el._adTimer = setTimeout(() => {
+    const frameDoc = iframe.contentDocument || iframe.contentWindow?.document;
+    const hasContent = frameDoc && frameDoc.body && frameDoc.body.innerText.trim().length > 0;
+    const hasIframe = frameDoc && frameDoc.querySelectorAll('iframe,img,a').length > 0;
+    if (!hasContent && !hasIframe) {
+      const fbUrl = getNextSmartlink();
+      el.innerHTML = `<a href="${safe(fbUrl)}" target="_blank" rel="noopener noreferrer" onclick="return openSmartlinkClick(event)" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:${Math.min(height,60)}px;padding:6px 10px;color:#e8bf65;font-size:12px;font-weight:700;text-decoration:none;background:rgba(232,191,101,.08);border:1px dashed rgba(232,191,101,.35);border-radius:6px">Sponsored · Tap to Open</a>`;
+    }
+  }, 4500);
+}
+
+function mountNativeAd(targetId, forceRemount = false) {
+  const box = $('homeNativeAdBox');
+  const el = $(targetId);
+  if (!box || !el) return;
+
+  const now = Date.now();
+  const lastMounted = Number(box.dataset.nativeMountedAt || 0);
+  if (!forceRemount && box.dataset.nativeMounted === '1' && (now - lastMounted) < 20000) return;
+
+  box.dataset.nativeMounted = '1';
+  box.dataset.nativeMountedAt = String(now);
+
+  box.querySelectorAll('script[data-clipspace-native="1"]').forEach(sc => sc.remove());
+  el.innerHTML = '';
+
+  const s = document.createElement('script');
+  s.async = true;
+  s.setAttribute('data-cfasync', 'false');
+  s.setAttribute('data-clipspace-native', '1');
+  s.src = `https://dcengg.org/21/2b421f2d83f33659aa90871911938204?t=${now}`;
+  box.appendChild(s);
+}
+
+function ensureTabAds(tabId, forceRemount = false) {
+  if (tabId === 'home') {
+    mountNativeAd('container-2b421f2d83f33659aa90871911938204', forceRemount);
+    mountAdBanner('homeBannerSlot', 'c0dc509211e6c42dfee643af7a9e8d63', 320, 50, forceRemount);
+    const feedBottomSlot = $('feedBottomAdSlot');
+    if (feedBottomSlot) {
+      mountAdBanner(feedBottomSlot, 'ab1453457cdf626550577737c123b152', 300, 250, forceRemount);
+    }
+  } else if (tabId === 'friends') {
+    mountAdBanner('friendsTopBannerSlot', 'c0dc509211e6c42dfee643af7a9e8d63', 320, 50, forceRemount);
+    mountAdBanner('friendsBottomBannerSlot', 'ab1453457cdf626550577737c123b152', 300, 250, forceRemount);
+  } else if (tabId === 'inbox') {
+    mountAdBanner('inboxTopBannerSlot', 'c0dc509211e6c42dfee643af7a9e8d63', 320, 50, forceRemount);
+  } else if (tabId === 'profile') {
+    mountAdBanner('profileTopBannerSlot', 'c0dc509211e6c42dfee643af7a9e8d63', 320, 50, forceRemount);
+  }
+  mountAdBanner('sidebar160x600Slot', 'afa59fb336198986777edf6d69fdae7c', 160, 600, forceRemount);
+  mountExtraScript14(forceRemount);
+}
+
+function mountExtraScript14(forceRemount = false) {
+  const box = $('extraAdScript14Box');
+  if (!box) return;
+  const now = Date.now();
+  const last = Number(box.dataset.mountedAt || 0);
+  if (!forceRemount && box.dataset.mounted === '1' && (now - last) < 20000) return;
+  box.dataset.mounted = '1';
+  box.dataset.mountedAt = String(now);
+  box.innerHTML = '';
+  const s = document.createElement('script');
+  s.async = true;
+  s.setAttribute('data-cfasync', 'false');
+  s.src = 'https://dcengg.org/14/65f5633282578c66b78995938165f775?t=' + now;
+  box.appendChild(s);
+}
 
 function tab(id, btn) {
   document.querySelectorAll('.page').forEach(x => x.classList.remove('active'));
   $(id).classList.add('active');
   document.querySelectorAll('.nav button').forEach(x => x.classList.remove('active'));
   if (btn) btn.classList.add('active');
+  ensureTabAds(id, true);
   if (id === 'inbox') {
     closeAiChatView();
     renderInboxList();
@@ -519,7 +609,6 @@ function tab(id, btn) {
     renderFriendsSection();
   }
 }
-
 
 const AUTH_ACCOUNT_KEY = "clipspace_registered_account_v1";
 let pendingGatedAction = null;
@@ -753,64 +842,9 @@ function renderProfileUI() {
   $('profileDisplayHandle').textContent = '@' + (p.handle || 'guest');
   $('profileDisplayBio').textContent = p.bio || 'কোনো Bio যুক্ত করা হয়নি।';
   setAvatarContent($('profileAvatarBox'), p, draftAvatar);
-  $('friendsStatus').textContent = `Active profile: ${p.name} (@${p.handle})।`;
+  if ($('friendsStatus')) $('friendsStatus').textContent = `Active profile: ${p.name} (@${p.handle})।`;
   if ($('inboxStatus')) $('inboxStatus').textContent = `Online · Chatting as: ${p.name}`;
-  const vList = p.videos || [];
-  if ($('myVideosList')) $('myVideosList').innerHTML = vList.length ? vList.map(v => `
-    <div class="v-item">
-      <div class="p-info">
-        <div class="p-title">${safe(v.title)}</div>
-        <div class="p-sub">${v.isLocal ? 'Local file (session)' : safe(v.url)}</div>
-      </div>
-      <div class="row-actions" style="margin:0">
-        <button class="btn-mini" onclick="playProfileVideo('${v.id}')">▶ প্লে</button>
-        <button class="btn-danger" style="padding:6px 9px;font-size:12px" onclick="removeProfileVideo('${v.id}')">Delete</button>
-      </div>
-    </div>
-  `).join('') : '<div class="notice">এই প্রোফাইলে এখনো কোনো ভিডিও যোগ করা হয়নি।</div>';
   renderInboxList();
-}
-
-function addProfileVideo(e) {
-  e.preventDefault();
-  const p = getActiveProfile();
-  if (!p) return;
-  const file = $('vFile').files && $('vFile').files[0];
-  const rawUrl = $('vUrl').value.trim();
-  const title = $('vTitle').value.trim() || (file ? file.name : 'প্রোফাইল ভিডিও');
-  const vidId = makeId();
-  let item = null;
-  if (file) {
-    sessionBlobUrls[vidId] = URL.createObjectURL(file);
-    item = { id: vidId, title, url: '', isLocal: true };
-  } else if (/^https?:\/\//i.test(rawUrl)) {
-    item = { id: vidId, title, url: rawUrl, isLocal: false };
-  } else {
-    $('profileToast').textContent = 'Enter a valid https:// video link or choose a file from your device.';
-    return;
-  }
-  p.videos = [item, ...(p.videos || [])];
-  saveProfilesStore();
-  $('vTitle').value = ''; $('vUrl').value = ''; $('vFile').value = '';
-  renderProfileUI();
-  $('profileToast').textContent = 'Video added to profile.';
-}
-
-function playProfileVideo(vidId) {
-  const p = getActiveProfile();
-  const vItem = p?.videos?.find(x => x.id === vidId);
-  if (!vItem) return;
-  const src = vItem.isLocal ? sessionBlobUrls[vidId] : vItem.url;
-  if (!src) { $('profileToast').textContent = 'Local video from a previous session; please choose the file again.'; return; }
-  openPlayerWithSource({ name: vItem.title, download_url: src });
-}
-
-function removeProfileVideo(vidId) {
-  const p = getActiveProfile();
-  if (!p) return;
-  p.videos = (p.videos || []).filter(x => x.id !== vidId);
-  if (sessionBlobUrls[vidId]) { URL.revokeObjectURL(sessionBlobUrls[vidId]); delete sessionBlobUrls[vidId]; }
-  saveProfilesStore(); renderProfileUI();
 }
 
 function handleAvatarUpload(e) {
@@ -853,7 +887,6 @@ function saveProfile(e) {
   $('profileToast').textContent = 'Profile saved & synced.';
 }
 function startNewProfile() { activeProfileId = makeId(); draftAvatar = ''; $('pName').value = ''; $('pHandle').value = ''; $('pBio').value = ''; $('pAvatarFile').value = ''; setAvatarContent($('profileAvatarBox'), { name: 'N' }, ''); $('pName').focus(); }
-function switchProfile(id) { if (!profiles.some(p => p.id === id)) return; activeProfileId = id; localStorage.setItem(ACTIVE_PROFILE_KEY, id); fillForm(getActiveProfile()); renderProfileUI(); }
 function deleteActiveProfile() { if (profiles.length <= 1) return; profiles = profiles.filter(p => p.id !== activeProfileId); activeProfileId = profiles[0].id; localStorage.setItem(ACTIVE_PROFILE_KEY, activeProfileId); saveProfilesStore(); fillForm(getActiveProfile()); renderProfileUI(); }
 
 /* --- Messenger-style Inbox List (Pinned AI + Firebase Users) --- */
@@ -885,13 +918,7 @@ function renderInboxList() {
   const q = ($('inboxSearchInput')?.value || '').trim().toLowerCase();
   const lastAiMsg = aiChatHistory.length ? aiChatHistory[aiChatHistory.length - 1].text : 'Send a message...';
 
-  const aiItem = {
-    id: 'ai',
-    name: AI_NAME,
-    sub: lastAiMsg,
-    isAi: true
-  };
-
+  const aiItem = { id: 'ai', name: AI_NAME, sub: lastAiMsg, isAi: true };
   const userItems = firebaseInboxUsers.map(u => ({
     uid: u.uid,
     name: u.name || 'User',
@@ -1011,19 +1038,8 @@ async function sendUserChatForm(e) {
   await window.sendUserMessage(text);
 }
 
-
 function loadAiChatBannerAd() {
-  const slot = $("aiChatAdSlot");
-  if (!slot) return;
-  if (slot.dataset.loaded === "1") return;
-  slot.dataset.loaded = "1";
-  const cfg = document.createElement("script");
-  cfg.text = "atOptions = { 'key' : 'ab1453457cdf626550577737c123b152', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };";
-  slot.appendChild(cfg);
-  const scr = document.createElement("script");
-  scr.setAttribute("data-cfasync", "false");
-  scr.src = "https://dcengg.org/22/ab1453457cdf626550577737c123b152";
-  slot.appendChild(scr);
+  mountAdBanner('aiChatAdSlot', 'ab1453457cdf626550577737c123b152', 300, 250);
 }
 
 function openAiChatView() {
@@ -1088,10 +1104,7 @@ function renderAiMessages() {
 }
 
 function clearAiChat() {
-  aiChatHistory = [{
-    role: 'bot',
-    text: 'Chat cleared! Send a new message.'
-  }];
+  aiChatHistory = [{ role: 'bot', text: 'Chat cleared! Send a new message.' }];
   saveAiChat();
   renderAiMessages();
   renderInboxList();
@@ -1102,60 +1115,19 @@ function generateSmartReply(input) {
   const lower = text.toLowerCase();
   const userName = getActiveProfile()?.name || 'বন্ধু';
 
-  const hasBengali = /[\u0980-\u09FF]/.test(text);
-  const hasArabic = /[\u0600-\u06FF]/.test(text);
-  const hasHindi = /[\u0900-\u097F]/.test(text);
-  const hasCyrillic = /[\u0400-\u04FF]/.test(text);
-  const hasCJK = /[\u4E00-\u9FFF\u3040-\u30FF\uAC00-\uD7AF]/.test(text);
-
-  if (hasBengali) {
-    if (/(হাই|হ্যালো|সালাম|নমস্কার|কেমন আছ|কেমন আছেন)/.test(text)) {
-      return `Hello ${userName}! I am doing great. How can I help you today?`;
-    }
-    if (/(নাম কি|তুমি কে|পরিচয়)/.test(text)) {
-      return `My name is ${AI_NAME}, your AI assistant in ClipSpace Inbox.`;
-    }
-    if (/(ধন্যবাদ|থ্যাংকস|শুকরিয়া)/.test(text)) {
-      return `You are very welcome, ${userName}! Let me know if you need anything else.`;
-    }
-    if (/(ভিডিও|ক্লিপ|প্লে)/.test(text)) {
-      return `You can watch all videos in the Home tab or use the search bar at the top.`;
-    }
-    return `Got it! You said: "${text}"". Nice talking to you, ${userName} — tell me more!`;
+  if (/[\u0980-\u09FF]/.test(text)) {
+    if (/(হাই|হ্যালো|সালাম|নমস্কার|কেমন আছ|কেমন আছেন)/.test(text)) return `Hello ${userName}! I am doing great. How can I help you today?`;
+    if (/(নাম কি|তুমি কে|পরিচয়)/.test(text)) return `My name is ${AI_NAME}, your AI assistant in ClipSpace Inbox.`;
+    if (/(ধন্যবাদ|থ্যাংকস|শুকরিয়া)/.test(text)) return `You are very welcome, ${userName}! Let me know if you need anything else.`;
+    if (/(ভিডিও|ক্লিপ|প্লে)/.test(text)) return `You can watch all videos in the Home tab or use the search bar at the top.`;
+    return `Got it! You said: "${text}". Nice talking to you, ${userName} — tell me more!`;
   }
-
-  if (hasArabic) {
-    return `مرحباً ${userName}! أنا ${AI_NAME}. لقد فهمت رسالتك: "${text}". كيف يمكنني مساعدتك اليوم؟`;
-  }
-  if (hasHindi) {
-    return `नमस्ते ${userName}! मैं ${AI_NAME} हूँ। आपने कहा: "${text}"। मैं आपकी कैसे मदद कर सकता हूँ?`;
-  }
-  if (hasCyrillic) {
-    return `Привет, ${userName}! Я ${AI_NAME}. Я получил ваше сообщение: "${text}". Чем могу помочь?`;
-  }
-  if (hasCJK) {
-    return `你好 ${userName}! 我是 ${AI_NAME}。我收到了你的消息："${text}"。有什么我可以帮你的吗？`;
-  }
-
-  if (/\b(hi|hello|hey|salam|assalam)\b/i.test(lower)) {
-    return `Hello ${userName}! I'm ${AI_NAME} 😊 How are you doing today?`;
-  }
-  if (/\b(who are you|your name)\b/i.test(lower)) {
-    return `My name is ${AI_NAME}, your AI assistant inside ClipSpace Inbox!`;
-  }
-  if (/\b(how are you|hru)\b/i.test(lower)) {
-    return `I'm doing great, thanks for asking ${userName}! What's on your mind?`;
-  }
-  if (/\b(thanks|thank you|thx)\b/i.test(lower)) {
-    return `You're very welcome, ${userName}! Let me know if you need anything else.`;
-  }
-  if (/\b(bye|goodbye|see you)\b/i.test(lower)) {
-    return `Goodbye ${userName}! Come back anytime you want to chat.`;
-  }
-  if (/\b(video|clip|watch)\b/i.test(lower)) {
-    return `You can browse and watch videos in the Home tab or use the search bar at the top!`;
-  }
-
+  if (/\b(hi|hello|hey|salam|assalam)\b/i.test(lower)) return `Hello ${userName}! I'm ${AI_NAME} 😊 How are you doing today?`;
+  if (/\b(who are you|your name)\b/i.test(lower)) return `My name is ${AI_NAME}, your AI assistant inside ClipSpace Inbox!`;
+  if (/\b(how are you|hru)\b/i.test(lower)) return `I'm doing great, thanks for asking ${userName}! What's on your mind?`;
+  if (/\b(thanks|thank you|thx)\b/i.test(lower)) return `You're very welcome, ${userName}! Let me know if you need anything else.`;
+  if (/\b(bye|goodbye|see you)\b/i.test(lower)) return `Goodbye ${userName}! Come back anytime you want to chat.`;
+  if (/\b(video|clip|watch)\b/i.test(lower)) return `You can browse and watch videos in the Home tab or use the search bar at the top!`;
   return `Got it, ${userName}! You said: "${text}". Tell me more—I'm here to chat in any language you like!`;
 }
 
@@ -1182,7 +1154,6 @@ function sendAiMessage(e) {
     renderInboxList();
   }, 550);
 }
-/* --- End Free live chat AI Logic --- */
 
 function buildRawUrl(branch, path) {
   const encodedPath = path.split('/').map(encodeURIComponent).join('/');
@@ -1204,30 +1175,25 @@ function writeCache(items) {
 
 function normalizeManifestItems(data) {
   if (!Array.isArray(data)) return [];
-  return data
-    .map(item => {
-      const path = typeof item === 'string' ? item : (item.path || item.name || '');
-      if (!path) return null;
-      return {
-        name: item.name || path.split('/').pop(),
-        path,
-        sizeText: item.sizeText || formatBytes(item.size),
-        ext: item.ext || detectExt(path),
-        category: item.category || detectCategory(path),
-        download_url: item.download_url || buildRawUrl('main', path)
-      };
-    })
-    .filter(Boolean);
+  return data.map(item => {
+    const path = typeof item === 'string' ? item : (item.path || item.name || '');
+    if (!path) return null;
+    return {
+      name: item.name || path.split('/').pop(),
+      path,
+      sizeText: item.sizeText || formatBytes(item.size),
+      ext: item.ext || detectExt(path),
+      category: item.category || detectCategory(path),
+      download_url: item.download_url || buildRawUrl('main', path)
+    };
+  }).filter(Boolean);
 }
 
 async function fetchWithTimeout(url, opts = {}, ms = 4500) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), ms);
-  try {
-    return await fetch(url, { ...opts, signal: ctrl.signal });
-  } finally {
-    clearTimeout(timer);
-  }
+  try { return await fetch(url, { ...opts, signal: ctrl.signal }); }
+  finally { clearTimeout(timer); }
 }
 
 function readSessionBackupVideos() {
@@ -1273,14 +1239,10 @@ async function loadVideos(force = false) {
   const cachedAny = readCache(true) || readSessionBackupVideos();
 
   if (!videos.length) {
-    if (cachedAny && cachedAny.length) {
-      applyVideoList(cachedAny, `${cachedAny.length} videos`);
-    } else if (FALLBACK_VIDEOS.length) {
-      applyVideoList(normalizeManifestItems(FALLBACK_VIDEOS), `${FALLBACK_VIDEOS.length} videos`);
-    }
+    if (cachedAny && cachedAny.length) applyVideoList(cachedAny, `${cachedAny.length} videos`);
+    else if (FALLBACK_VIDEOS.length) applyVideoList(normalizeManifestItems(FALLBACK_VIDEOS), `${FALLBACK_VIDEOS.length} videos`);
   }
 
-  // Parallel race: videos.json + GitHub tree so whichever answers first renders immediately
   const manifestTask = (async () => {
     const res = await fetchWithTimeout(`${MANIFEST_URL}?_=${Date.now()}`, { cache: 'no-store' }, 4500);
     if (!res.ok) throw new Error('manifest');
@@ -1317,16 +1279,14 @@ async function loadVideos(force = false) {
     applyVideoList(first, `${first.length} videos`);
     autoVideoRetryCount = 0;
     if (autoVideoRetryTimer) { clearTimeout(autoVideoRetryTimer); autoVideoRetryTimer = null; }
-    // Also try the other one in background to keep manifest/repo in sync
     Promise.allSettled([manifestTask, githubTask]).then(results => {
       const best = results
         .filter(r => r.status === 'fulfilled' && Array.isArray(r.value) && r.value.length)
         .map(r => r.value)
         .sort((a, b) => b.length - a.length)[0];
-      if (best && best.length > videos.length) {
-        applyVideoList(best, `${best.length} videos`);
-      }
+      if (best && best.length > videos.length) applyVideoList(best, `${best.length} videos`);
     });
+    if (force) ensureTabAds('home', true);
     return;
   } catch {}
 
@@ -1335,13 +1295,11 @@ async function loadVideos(force = false) {
     scheduleAutoVideoRetry();
     return;
   }
-
   if (FALLBACK_VIDEOS.length) {
     applyVideoList(normalizeManifestItems(FALLBACK_VIDEOS), `${FALLBACK_VIDEOS.length} videos · Loading more…`);
     scheduleAutoVideoRetry();
     return;
   }
-
   $('statusText').textContent = 'Connecting…';
   feed.innerHTML = `<div class="notice" style="grid-column:1/-1;padding:24px">ভিডিও লোড হচ্ছে… একটু অপেক্ষা করুন।</div>`;
   scheduleAutoVideoRetry();
@@ -1408,21 +1366,12 @@ function renderFeed() {
   `).join('');
   setupThumbObserver();
 
-  // 300x250 ad shown only after the final home-feed video tile
   const bottomAd = document.createElement('div');
   bottomAd.className = 'feed-bottom-ad';
   bottomAd.setAttribute('aria-label', 'Advertisement');
-  bottomAd.innerHTML = '<div class="feed-bottom-ad-label">Advertisement</div><div class="feed-bottom-ad-slot"></div>';
+  bottomAd.innerHTML = '<div class="feed-bottom-ad-label">Advertisement</div><div class="feed-bottom-ad-slot" id="feedBottomAdSlot"></div>';
   feed.appendChild(bottomAd);
-
-  const adOptionsScript = document.createElement('script');
-  adOptionsScript.text = "atOptions = { 'key': 'ab1453457cdf626550577737c123b152', 'format': 'iframe', 'height': 250, 'width': 300, 'params': {} };";
-  bottomAd.querySelector('.feed-bottom-ad-slot').appendChild(adOptionsScript);
-  const adLoader = document.createElement('script');
-  adLoader.async = true;
-  adLoader.setAttribute('data-cfasync', 'false');
-  adLoader.src = 'https://dcengg.org/22/ab1453457cdf626550577737c123b152';
-  bottomAd.querySelector('.feed-bottom-ad-slot').appendChild(adLoader);
+  mountAdBanner(bottomAd.querySelector('.feed-bottom-ad-slot'), 'ab1453457cdf626550577737c123b152', 300, 250, true);
 }
 
 function safe(s) {
@@ -1434,7 +1383,6 @@ let videoOverlayAdCount = 0;
 
 function openPlayerWithSource(item) {
   activeVideo = item;
-  triggeredCheckpoints = new Set();
   clearTimeout(videoOverlayAdTimer);
   videoOverlayAdTimer = null;
   videoOverlayAdCount = 0;
@@ -1455,51 +1403,32 @@ function playVideo(i) {
   openPlayerWithSource(item);
 }
 
-function handleMidrollCheckpoint() {
-  // No mid-video redirects or forced pauses.
-}
-
-function closePlayerBanner() {
-  // The reserved 320x50 banner remains visible and has no close button.
-}
-
 function loadPlayerBanner() {
   const banner = $('playerBanner');
   if (!banner) return;
   banner.style.display = 'flex';
-  if (banner.dataset.loaded === '1') return;
-  banner.dataset.loaded = '1';
-  const config = document.createElement('script');
-  config.textContent = "atOptions = {'key':'c0dc509211e6c42dfee643af7a9e8d63','format':'iframe','height':50,'width':320,'params':{}};";
-  banner.appendChild(config);
-  const adScript = document.createElement('script');
-  adScript.async = true;
-  adScript.setAttribute('data-cfasync', 'false');
-  adScript.src = 'https://dcengg.org/22/c0dc509211e6c42dfee643af7a9e8d63';
-  banner.appendChild(adScript);
+  mountAdBanner(banner, 'c0dc509211e6c42dfee643af7a9e8d63', 320, 50);
 }
 
 function showVideoOverlayAd() {
   const overlay = $('videoAdOverlay');
   const content = $('videoAdContent');
   if (!overlay || !content || !$('player')?.classList.contains('open')) return;
+  content.dataset.adMounted = '0';
   content.innerHTML = '';
   overlay.classList.add('open');
-  const config = document.createElement('script');
-  config.textContent = "atOptions = {'key':'ab1453457cdf626550577737c123b152','format':'iframe','height':250,'width':300,'params':{}};";
-  content.appendChild(config);
-  const adScript = document.createElement('script');
-  adScript.async = true;
-  adScript.setAttribute('data-cfasync', 'false');
-  adScript.src = 'https://dcengg.org/22/ab1453457cdf626550577737c123b152';
-  content.appendChild(adScript);
+  mountAdBanner(content, 'ab1453457cdf626550577737c123b152', 300, 250, true);
 }
 
 function closeVideoOverlayAd(scheduleNext = true) {
   const overlay = $('videoAdOverlay');
   if (overlay) overlay.classList.remove('open');
   const content = $('videoAdContent');
-  if (content) content.innerHTML = '';
+  if (content) {
+    clearBannerTimer(content);
+    content.dataset.adMounted = '0';
+    content.innerHTML = '';
+  }
   clearTimeout(videoOverlayAdTimer);
   videoOverlayAdTimer = null;
   if (scheduleNext && $('player')?.classList.contains('open')) {
@@ -1526,7 +1455,6 @@ function closePlayer() {
   const v = $('mainVideo'); v.pause(); v.removeAttribute('src'); v.load();
   $('player').classList.remove('open');
 }
-
 
 const UNREAD_MAP_KEY = "clipspace_unread_map_v1";
 const LAST_SEEN_MAP_KEY = "clipspace_last_seen_map_v1";
@@ -1620,7 +1548,6 @@ function renderFriendsSection() {
 
   const q = ($("friendSearchInput")?.value || "").trim().toLowerCase();
 
-  // Incoming requests
   if (!friendRequestsIncoming.length) {
     inBox.innerHTML = '<div class="inbox-empty">No incoming requests.</div>';
   } else {
@@ -1644,7 +1571,6 @@ function renderFriendsSection() {
     }).join("");
   }
 
-  // Outgoing requests
   if (!friendRequestsOutgoing.length) {
     outBox.innerHTML = '<div class="inbox-empty">No sent requests.</div>';
   } else {
@@ -1659,7 +1585,6 @@ function renderFriendsSection() {
     `).join("");
   }
 
-  // All users
   const filteredUsers = firebaseInboxUsers.filter(u => {
     if (!q) return true;
     return (u.name || "").toLowerCase().includes(q) || (u.handle || "").toLowerCase().includes(q);
@@ -1738,13 +1663,11 @@ async function respondFriendRequest(fromUid, decision) {
   }
 }
 
-// Start video discovery first so unrelated profile/inbox errors cannot block the Home feed.
+// Init home ads immediately via isolated iframes
+ensureTabAds('home');
+
 const homeStatus = $('statusText');
 if (homeStatus) homeStatus.textContent = 'Loading videos…';
-const homeFeed = $('feed');
-if (homeFeed && !homeFeed.children.length) {
-  homeFeed.innerHTML = '<div class="notice" style="grid-column:1/-1;padding:24px">Loading videos automatically…</div>';
-}
 Promise.resolve().then(() => loadVideos()).catch((err) => {
   console.error('ClipSpace startup video load failed:', err);
   if (homeStatus) homeStatus.textContent = 'Could not load videos · Retrying…';
@@ -1760,8 +1683,12 @@ window.addEventListener('pageshow', () => {
   else renderFeed();
 });
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && !videos.length) {
-    loadVideos().catch(e => console.error('Visibility video load:', e));
+  if (document.visibilityState === 'visible') {
+    const activePage = document.querySelector('.page.active')?.id || 'home';
+    ensureTabAds(activePage, true);
+    if (!videos.length) {
+      loadVideos().catch(e => console.error('Visibility video load:', e));
+    }
   }
 });
 if ("serviceWorker" in navigator) {
@@ -1889,13 +1816,6 @@ if ("serviceWorker" in navigator) {
   let outgoingReqs = [];
   let peerMsgUnsubs = new Map();
 
-  function refreshFriendsUI() {
-    const friendsSet = new Set();
-    incomingReqs.filter(r => r.status === "accepted").forEach(r => friendsSet.add(r.fromUid));
-    outgoingReqs.filter(r => r.status === "accepted").forEach(r => friendsSet.add(r.toUid));
-    window.syncFriendRequestsState?.(incomingReqs, outgoingReqs, friendsSet);
-  }
-
   function listenFriendRequests() {
     if (!db || !currentUid) return;
     if (unsubFriendReqIn) unsubFriendReqIn();
@@ -1971,7 +1891,6 @@ if ("serviceWorker" in navigator) {
     }, { merge: true });
   };
 
-  const origOnAuthHook = window.setCurrentAuthUid;
   const checkAuthInterval = setInterval(() => {
     if (currentUid) {
       window.setCurrentAuthUid?.(currentUid);
