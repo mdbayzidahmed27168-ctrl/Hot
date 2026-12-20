@@ -111,6 +111,57 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
 .p-title{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .p-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .toast{font-size:12px;color:#8ef0b8;min-height:18px;margin-top:6px}
+
+/* Messenger-style Inbox List */
+.inbox-search-wrap{padding:10px 12px 8px;background:var(--panel);border-bottom:1px solid var(--line)}
+.inbox-search{width:100%;background:#090d16;border:1px solid var(--line);color:#fff;border-radius:999px;padding:9px 14px;font-size:13px;outline:none}
+.inbox-search:focus{border-color:var(--pink)}
+.chat-list{display:flex;flex-direction:column}
+.chat-row{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;background:transparent;border:0;border-bottom:1px solid rgba(41,49,67,.55);color:#fff;text-align:left;cursor:pointer}
+.chat-row:hover,.chat-row:active{background:#121826}
+.chat-row-avatar-wrap{position:relative;flex-shrink:0}
+.chat-row-avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--pink);display:block}
+.chat-row-dot-avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#1e2638;color:var(--gold);font-weight:800;font-size:18px;border:1px solid var(--line)}
+.chat-online-badge{position:absolute;right:1px;bottom:1px;width:12px;height:12px;border-radius:50%;background:#22c55e;border:2px solid var(--panel)}
+.chat-row-body{min-width:0;flex:1}
+.chat-row-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chat-row-name{font-size:14.5px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-row-tag{font-size:10px;color:var(--gold);border:1px solid rgba(232,191,101,.4);padding:1px 6px;border-radius:999px;flex-shrink:0}
+.chat-row-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.inbox-empty{padding:24px 14px;text-align:center;font-size:12.5px;color:var(--muted)}
+.ai-back-btn{border:1px solid var(--line);background:#171d2c;color:#fff;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;flex-shrink:0}
+
+/* Free live chat AI styles */
+.ai-chat-card{padding:0;overflow:hidden;display:flex;flex-direction:column;height:calc(100vh - 230px);min-height:380px}
+.ai-head{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);background:#101522}
+.ai-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--pink);flex-shrink:0}
+.ai-head-info{min-width:0;flex:1}
+.ai-head-name{font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px}
+.ai-online-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;display:inline-block}
+.ai-head-sub{font-size:11px;color:var(--muted)}
+.ai-messages{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;background:#0c101a}
+.ai-msg-row{display:flex;align-items:flex-end;gap:7px;max-width:86%}
+.ai-msg-row.user{align-self:flex-end;flex-direction:row-reverse}
+.ai-msg-row.bot{align-self:flex-start}
+.ai-msg-avatar{width:28px;height:28px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.ai-bubble{padding:9px 12px;border-radius:14px;font-size:13.5px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.ai-msg-row.bot .ai-bubble{background:#182032;color:#f1f5f9;border:1px solid var(--line);border-bottom-left-radius:4px}
+.ai-msg-row.user .ai-bubble{background:linear-gradient(135deg,var(--pink),#ff5f87);color:#fff;border-bottom-right-radius:4px}
+.ai-typing{font-size:11px;color:var(--muted);padding:0 14px 6px;display:none}
+.ai-input-bar{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:#101522}
+.ai-input{flex:1;background:#090d16;border:1px solid var(--line);color:#fff;border-radius:999px;padding:10px 14px;font-size:13.5px;outline:none}
+.ai-input:focus{border-color:var(--pink)}
+.ai-send{border:0;background:linear-gradient(135deg,var(--pink),var(--gold));color:#090b12;font-weight:800;border-radius:999px;padding:0 16px;font-size:13px;cursor:pointer}
+
+/* User-to-User Firestore Chat */
+.user-chat-card{padding:0;overflow:hidden;display:flex;flex-direction:column;height:calc(100vh - 230px);min-height:380px}
+.user-msg-row{display:flex;align-items:flex-end;gap:7px;max-width:86%}
+.user-msg-row.mine{align-self:flex-end;flex-direction:row-reverse}
+.user-msg-row.peer{align-self:flex-start}
+.user-msg-bubble{padding:9px 12px;border-radius:14px;font-size:13.5px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.user-msg-row.peer .user-msg-bubble{background:#182032;color:#f1f5f9;border:1px solid var(--line);border-bottom-left-radius:4px}
+.user-msg-row.mine .user-msg-bubble{background:linear-gradient(135deg,var(--gold),#f7d78b);color:#090b12;font-weight:600;border-bottom-right-radius:4px}
+
 </style>
 </head>
 <body>
@@ -136,7 +187,6 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
       <script async="async" data-cfasync="false" src="https://dcengg.org/21/2b421f2d83f33659aa90871911938204"></script>
       <div id="container-2b421f2d83f33659aa90871911938204"></div>
     </div>
-    <!-- Added Mainstream 320x50 banner; existing code above is unchanged. -->
     <div class="card" style="margin-top:12px;text-align:center;overflow:hidden">
       <div style="font-size:10px;color:#9ca7b9;margin-bottom:5px">Advertisement</div>
       <div style="width:320px;max-width:100%;min-height:50px;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden">
@@ -153,14 +203,58 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
       </div>
     </div>
   </section>
+
   <section id="friends" class="page">
     <h2 class="page-title">Friends</h2>
     <div class="card notice" id="friendsStatus">বন্ধু খোঁজা ও রিকুয়েস্ট পাঠানোর জন্য নিরাপদ লগইন এবং সার্ভার সংযোগ প্রয়োজন।</div>
   </section>
+
   <section id="inbox" class="page">
     <h2 class="page-title">Inbox</h2>
-    <div class="card notice" id="inboxStatus">ব্যক্তিগত মেসেজ চালু করতে সার্ভার-ভিত্তিক অ্যাকাউন্ট ব্যবস্থা প্রয়োজন।</div>
+
+    <!-- ১. মেসেঞ্জারের মতো চ্যাট লিস্ট ভিউ -->
+    <div id="inboxListView" class="card" style="padding:0;overflow:hidden">
+      <div class="inbox-search-wrap">
+        <input id="inboxSearchInput" class="inbox-search" type="search" placeholder="Search messages or users..." oninput="renderInboxList()">
+      </div>
+      <div id="inboxChatList" class="chat-list"></div>
+    </div>
+
+    <!-- ২. চ্যাট উইন্ডো (লিস্টে ট্যাপ করলে খুলবে) -->
+    <div id="aiChatView" class="card ai-chat-card" style="display:none">
+      <div class="ai-head">
+        <button class="ai-back-btn" type="button" onclick="closeAiChatView()">← Back</button>
+        <img class="ai-avatar" src="https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/4b873a0e-fee6-499b-8f0f-cb17b856af1c.png" alt="4679">
+        <div class="ai-head-info">
+          <div class="ai-head-name">Free live chat <span class="ai-online-dot"></span></div>
+          <div class="ai-head-sub" id="inboxStatus">Online · যে কোনো ভাষায় মেসেজ করুন</div>
+        </div>
+        <button class="btn-mini" type="button" onclick="clearAiChat()">Clear</button>
+      </div>
+      <div id="aiMessages" class="ai-messages"></div>
+      <div id="aiTyping" class="ai-typing">Free live chat টাইপ করছে...</div>
+      <form class="ai-input-bar" onsubmit="sendAiMessage(event)">
+        <input id="aiInput" class="ai-input" type="text" placeholder="যে কোনো ভাষায় মেসেজ লিখুন..." autocomplete="off" required>
+        <button type="submit" class="ai-send">Send</button>
+      </form>
+    <!-- ৩. ইউজার-টু-ইউজার লাইভ চ্যাট উইন্ডো (Firebase Firestore) -->
+    <div id="userChatView" class="card user-chat-card" style="display:none">
+      <div class="ai-head">
+        <button class="ai-back-btn" type="button" onclick="closeUserChatView()">← Back</button>
+        <div id="peerAvatarWrap" class="chat-row-dot-avatar" style="width:42px;height:42px;font-size:16px">U</div>
+        <div class="ai-head-info">
+          <div class="ai-head-name" id="peerChatName">User</div>
+          <div class="ai-head-sub" id="peerChatSub">Firebase Live Chat</div>
+        </div>
+      </div>
+      <div id="userChatMessages" class="ai-messages"></div>
+      <form class="ai-input-bar" onsubmit="sendUserChatForm(event)">
+        <input id="userChatInput" class="ai-input" type="text" placeholder="মেসেজ লিখুন..." autocomplete="off" required>
+        <button type="submit" class="ai-send">Send</button>
+      </form>
+    </div>
   </section>
+
   <section id="profile" class="page">
     <h2 class="page-title">Profile</h2>
     <div class="card">
@@ -276,9 +370,14 @@ const PROFILES_KEY = "clipspace_profiles_v1";
 const ACTIVE_PROFILE_KEY = "clipspace_active_profile_v1";
 const FALLBACK_VIDEOS = ["video1.mp4"];
 
+const AI_NAME = "Free live chat";
+const AI_AVATAR = "https://i.supaimg.com/cee4bb6c-2e43-4f82-98d6-9ffab18f1fa2/4b873a0e-fee6-499b-8f0f-cb17b856af1c.png";
+const AI_CHAT_KEY = "clipspace_free_live_chat_v1";
+
 let videos = [], activeCategory = "All", skipTimer = null, activeVideo = null;
 let profiles = [], activeProfileId = "", draftAvatar = "", thumbObserver = null;
 let triggeredCheckpoints = new Set();
+let aiChatHistory = [];
 const sessionBlobUrls = {};
 const $ = id => document.getElementById(id);
 
@@ -287,6 +386,10 @@ function tab(id, btn) {
   $(id).classList.add('active');
   document.querySelectorAll('.nav button').forEach(x => x.classList.remove('active'));
   if (btn) btn.classList.add('active');
+  if (id === 'inbox') {
+    closeAiChatView();
+    renderInboxList();
+  }
 }
 
 function openProfileTab() {
@@ -393,7 +496,7 @@ function renderProfileUI() {
   $('profileDisplayBio').textContent = p.bio || 'কোনো বায়ো যুক্ত করা হয়নি।';
   setAvatarContent($('profileAvatarBox'), p, draftAvatar);
   $('friendsStatus').textContent = `বর্তমান প্রোফাইল: ${p.name} (@${p.handle})।`;
-  $('inboxStatus').textContent = `বর্তমান প্রোফাইল: ${p.name} (@${p.handle})।`;
+  if ($('inboxStatus')) $('inboxStatus').textContent = `Online · চ্যাট করছেন: ${p.name}`;
   $('deleteProfileBtn').style.display = profiles.length > 1 ? 'inline-block' : 'none';
   $('profilesList').innerHTML = profiles.map(item => `
     <div class="p-item ${item.id === activeProfileId ? 'active' : ''}">
@@ -417,6 +520,7 @@ function renderProfileUI() {
       </div>
     </div>
   `).join('') : '<div class="notice">এই প্রোফাইলে এখনো কোনো ভিডিও যোগ করা হয়নি।</div>';
+  renderInboxList();
 }
 
 function addProfileVideo(e) {
@@ -500,6 +604,297 @@ function saveProfile(e) {
 function startNewProfile() { activeProfileId = makeId(); draftAvatar = ''; $('pName').value = ''; $('pHandle').value = ''; $('pBio').value = ''; $('pAvatarFile').value = ''; setAvatarContent($('profileAvatarBox'), { name: 'N' }, ''); $('pName').focus(); }
 function switchProfile(id) { if (!profiles.some(p => p.id === id)) return; activeProfileId = id; localStorage.setItem(ACTIVE_PROFILE_KEY, id); fillForm(getActiveProfile()); renderProfileUI(); }
 function deleteActiveProfile() { if (profiles.length <= 1) return; profiles = profiles.filter(p => p.id !== activeProfileId); activeProfileId = profiles[0].id; localStorage.setItem(ACTIVE_PROFILE_KEY, activeProfileId); saveProfilesStore(); fillForm(getActiveProfile()); renderProfileUI(); }
+
+/* --- Messenger-style Inbox List (Pinned AI + Firebase Users) --- */
+let firebaseInboxUsers = [];
+let activePeerUser = null;
+
+window.getActiveProfile = getActiveProfile;
+
+window.renderFirestoreInboxUsers = function(users) {
+  firebaseInboxUsers = Array.isArray(users) ? users : [];
+  renderInboxList();
+};
+
+function renderInboxList() {
+  const listEl = $('inboxChatList');
+  if (!listEl) return;
+  const q = ($('inboxSearchInput')?.value || '').trim().toLowerCase();
+  const lastAiMsg = aiChatHistory.length ? aiChatHistory[aiChatHistory.length - 1].text : 'যেকোনো ভাষায় মেসেজ করুন...';
+
+  const aiItem = {
+    id: 'ai',
+    name: AI_NAME,
+    sub: lastAiMsg,
+    isAi: true
+  };
+
+  const userItems = firebaseInboxUsers.map(u => ({
+    uid: u.uid,
+    name: u.name || 'User',
+    handle: u.handle || 'user',
+    avatar: u.avatar || '',
+    sub: '@' + (u.handle || 'user') + ' · Live chat',
+    isAi: false
+  }));
+
+  const allItems = [aiItem, ...userItems].filter(item =>
+    !q || item.name.toLowerCase().includes(q) || item.sub.toLowerCase().includes(q)
+  );
+
+  if (!allItems.length) {
+    listEl.innerHTML = '<div class="inbox-empty">কোনো ইউজার বা মেসেজ পাওয়া যায়নি।</div>';
+    return;
+  }
+
+  listEl.innerHTML = allItems.map(item => {
+    if (item.isAi) {
+      return `
+        <button type="button" class="chat-row" onclick="openAiChatView()">
+          <div class="chat-row-avatar-wrap">
+            <img class="chat-row-avatar" src="${AI_AVATAR}" alt="4679">
+            <span class="chat-online-badge"></span>
+          </div>
+          <div class="chat-row-body">
+            <div class="chat-row-top">
+              <div class="chat-row-name">${safe(item.name)}</div>
+              <span class="chat-row-tag">AI · Pinned</span>
+            </div>
+            <div class="chat-row-sub">${safe(item.sub)}</div>
+          </div>
+        </button>
+      `;
+    }
+    const letter = item.name.trim().charAt(0).toUpperCase() || 'U';
+    const encodedPeer = encodeURIComponent(JSON.stringify({ uid: item.uid, name: item.name, handle: item.handle, avatar: item.avatar }));
+    return `
+      <button type="button" class="chat-row" onclick="openPeerChatFromEncoded('${encodedPeer}')">
+        <div class="chat-row-avatar-wrap">
+          ${item.avatar
+            ? `<img class="chat-row-avatar" src="${safe(item.avatar)}" alt="${safe(item.name)}" style="border-color:var(--line)">`
+            : `<div class="chat-row-dot-avatar">${safe(letter)}</div>`
+          }
+          <span class="chat-online-badge"></span>
+        </div>
+        <div class="chat-row-body">
+          <div class="chat-row-top">
+            <div class="chat-row-name">${safe(item.name)}</div>
+            <span class="chat-row-tag">Live</span>
+          </div>
+          <div class="chat-row-sub">${safe(item.sub)}</div>
+        </div>
+      </button>
+    `;
+  }).join('');
+}
+
+function openPeerChatFromEncoded(encoded) {
+  try {
+    const peer = JSON.parse(decodeURIComponent(encoded));
+    activePeerUser = peer;
+    if ($('inboxListView')) $('inboxListView').style.display = 'none';
+    if ($('aiChatView')) $('aiChatView').style.display = 'none';
+    if ($('userChatView')) $('userChatView').style.display = 'flex';
+    $('peerChatName').textContent = peer.name || 'User';
+    $('peerChatSub').textContent = '@' + (peer.handle || 'user') + ' · Firebase Live Chat';
+    const wrap = $('peerAvatarWrap');
+    if (peer.avatar) {
+      wrap.innerHTML = `<img src="${safe(peer.avatar)}" alt="${safe(peer.name)}" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`;
+    } else {
+      wrap.textContent = (peer.name || 'U').trim().charAt(0).toUpperCase() || 'U';
+    }
+    $('userChatMessages').innerHTML = '<div class="inbox-empty">মেসেজ লোড হচ্ছে...</div>';
+    if (window.openUserChat) {
+      window.openUserChat(peer);
+    } else {
+      $('userChatMessages').innerHTML = '<div class="inbox-empty">Firebase config যুক্ত করুন।</div>';
+    }
+  } catch {}
+}
+
+window.renderUserMessages = function(peer, msgs, currentUid) {
+  const box = $('userChatMessages');
+  if (!box) return;
+  if (!msgs.length) {
+    box.innerHTML = `<div class="inbox-empty">${safe(peer.name || 'User')}-এর সাথে এখনো কোনো মেসেজ নেই।</div>`;
+    return;
+  }
+  box.innerHTML = msgs.map(m => {
+    const isMine = m.senderId === currentUid;
+    return `
+      <div class="user-msg-row ${isMine ? 'mine' : 'peer'}">
+        <div class="user-msg-bubble">${safe(m.text || '')}</div>
+      </div>
+    `;
+  }).join('');
+  box.scrollTop = box.scrollHeight;
+};
+
+async function sendUserChatForm(e) {
+  e.preventDefault();
+  const input = $('userChatInput');
+  const text = (input.value || '').trim();
+  if (!text || !activePeerUser || !window.sendUserMessage) return;
+  input.value = '';
+  await window.sendUserMessage(text);
+}
+
+function openAiChatView() {
+  activePeerUser = null;
+  if ($('inboxListView')) $('inboxListView').style.display = 'none';
+  if ($('userChatView')) $('userChatView').style.display = 'none';
+  if ($('aiChatView')) $('aiChatView').style.display = 'flex';
+  scrollAiToBottom();
+}
+
+function closeAiChatView() {
+  activePeerUser = null;
+  if (window.closeUserChatListener) window.closeUserChatListener();
+  if ($('aiChatView')) $('aiChatView').style.display = 'none';
+  if ($('userChatView')) $('userChatView').style.display = 'none';
+  if ($('inboxListView')) $('inboxListView').style.display = 'block';
+  renderInboxList();
+}
+
+function closeUserChatView() {
+  closeAiChatView();
+}
+
+/* --- Free live chat AI Logic --- */
+function loadAiChat() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(AI_CHAT_KEY) || '[]');
+    aiChatHistory = Array.isArray(saved) ? saved : [];
+  } catch { aiChatHistory = []; }
+  if (!aiChatHistory.length) {
+    aiChatHistory = [{
+      role: 'bot',
+      text: 'হ্যালো! আমি Free live chat 🤖। আপনি পৃথিবীর যে কোনো ভাষায় আমাকে মেসেজ করতে পারেন — আমি আপনার সাথে কথা বলতে প্রস্তুত!'
+    }];
+  }
+  renderAiMessages();
+}
+
+function saveAiChat() {
+  try { localStorage.setItem(AI_CHAT_KEY, JSON.stringify(aiChatHistory.slice(-60))); } catch {}
+}
+
+function scrollAiToBottom() {
+  const box = $('aiMessages');
+  if (box) box.scrollTop = box.scrollHeight;
+}
+
+function renderAiMessages() {
+  const box = $('aiMessages');
+  if (!box) return;
+  box.innerHTML = aiChatHistory.map(m => {
+    const isBot = m.role === 'bot';
+    return `
+      <div class="ai-msg-row ${isBot ? 'bot' : 'user'}">
+        ${isBot ? `<img class="ai-msg-avatar" src="${AI_AVATAR}" alt="4679">` : ''}
+        <div class="ai-bubble">${safe(m.text)}</div>
+      </div>
+    `;
+  }).join('');
+  scrollAiToBottom();
+}
+
+function clearAiChat() {
+  aiChatHistory = [{
+    role: 'bot',
+    text: 'চ্যাট ক্লিয়ার করা হয়েছে! নতুন করে যে কোনো ভাষায় মেসেজ দিন।'
+  }];
+  saveAiChat();
+  renderAiMessages();
+  renderInboxList();
+}
+
+function generateSmartReply(input) {
+  const text = input.trim();
+  const lower = text.toLowerCase();
+  const userName = getActiveProfile()?.name || 'বন্ধু';
+
+  const hasBengali = /[\u0980-\u09FF]/.test(text);
+  const hasArabic = /[\u0600-\u06FF]/.test(text);
+  const hasHindi = /[\u0900-\u097F]/.test(text);
+  const hasCyrillic = /[\u0400-\u04FF]/.test(text);
+  const hasCJK = /[\u4E00-\u9FFF\u3040-\u30FF\uAC00-\uD7AF]/.test(text);
+
+  if (hasBengali) {
+    if (/(হাই|হ্যালো|সালাম|নমস্কার|কেমন আছ|কেমন আছেন)/.test(text)) {
+      return `হ্যালো ${userName}! আমি একদম ভালো আছি 😊। আপনি কেমন আছেন? আজ কীভাবে সাহায্য করতে পারি?`;
+    }
+    if (/(নাম কি|তুমি কে|পরিচয়)/.test(text)) {
+      return `আমার নাম ${AI_NAME}! আমি ClipSpace ইনবক্সের AI সহকারী।`;
+    }
+    if (/(ধন্যবাদ|থ্যাংকস|শুকরিয়া)/.test(text)) {
+      return `আপনাকেও অনেক ধন্যবাদ ${userName}! আর কিছু জানতে চাইলে বলুন।`;
+    }
+    if (/(ভিডিও|ক্লিপ|প্লে)/.test(text)) {
+      return `আপনি Home ট্যাবে গিয়ে সব ভিডিও দেখতে পারবেন। কোনো নির্দিষ্ট ভিডিও খুঁজতে উপরের সার্চ বক্স ব্যবহার করুন!`;
+    }
+    return `বুঝতে পেরেছি! আপনি বলেছেন: "${text}"। আপনার সাথে কথা বলে ভালো লাগছে ${userName}—আরও বিস্তারিত বলুন, আমি শুনছি।`;
+  }
+
+  if (hasArabic) {
+    return `مرحباً ${userName}! أنا ${AI_NAME}. لقد فهمت رسالتك: "${text}". كيف يمكنني مساعدتك اليوم؟`;
+  }
+  if (hasHindi) {
+    return `नमस्ते ${userName}! मैं ${AI_NAME} हूँ। आपने कहा: "${text}"। मैं आपकी कैसे मदद कर सकता हूँ?`;
+  }
+  if (hasCyrillic) {
+    return `Привет, ${userName}! Я ${AI_NAME}. Я получил ваше сообщение: "${text}". Чем могу помочь?`;
+  }
+  if (hasCJK) {
+    return `你好 ${userName}! 我是 ${AI_NAME}。我收到了你的消息："${text}"。有什么我可以帮你的吗？`;
+  }
+
+  if (/\b(hi|hello|hey|salam|assalam)\b/i.test(lower)) {
+    return `Hello ${userName}! I'm ${AI_NAME} 😊 How are you doing today?`;
+  }
+  if (/\b(who are you|your name)\b/i.test(lower)) {
+    return `My name is ${AI_NAME}, your AI assistant inside ClipSpace Inbox!`;
+  }
+  if (/\b(how are you|hru)\b/i.test(lower)) {
+    return `I'm doing great, thanks for asking ${userName}! What's on your mind?`;
+  }
+  if (/\b(thanks|thank you|thx)\b/i.test(lower)) {
+    return `You're very welcome, ${userName}! Let me know if you need anything else.`;
+  }
+  if (/\b(bye|goodbye|see you)\b/i.test(lower)) {
+    return `Goodbye ${userName}! Come back anytime you want to chat.`;
+  }
+  if (/\b(video|clip|watch)\b/i.test(lower)) {
+    return `You can browse and watch videos in the Home tab or use the search bar at the top!`;
+  }
+
+  return `Got it, ${userName}! You said: "${text}". Tell me more—I'm here to chat in any language you like!`;
+}
+
+function sendAiMessage(e) {
+  e.preventDefault();
+  const inputEl = $('aiInput');
+  const msg = (inputEl.value || '').trim();
+  if (!msg) return;
+  inputEl.value = '';
+  aiChatHistory.push({ role: 'user', text: msg });
+  renderAiMessages();
+  saveAiChat();
+
+  const typing = $('aiTyping');
+  if (typing) typing.style.display = 'block';
+  scrollAiToBottom();
+
+  setTimeout(() => {
+    const reply = generateSmartReply(msg);
+    aiChatHistory.push({ role: 'bot', text: reply });
+    if (typing) typing.style.display = 'none';
+    renderAiMessages();
+    saveAiChat();
+    renderInboxList();
+  }, 550);
+}
+/* --- End Free live chat AI Logic --- */
 
 function buildRawUrl(branch, path) {
   const encodedPath = path.split('/').map(encodeURIComponent).join('/');
@@ -741,6 +1136,8 @@ function closePlayer() {
 }
 
 loadProfiles();
+loadAiChat();
+renderInboxList();
 loadVideos();
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
@@ -748,5 +1145,95 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+  import {
+    getFirestore, collection, doc, setDoc, addDoc,
+    query, orderBy, onSnapshot, serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAG19oWB6SfzNTD0QaEkwpjTBPbp9cW1fE",
+    authDomain: "hot-video-7610a.firebaseapp.com",
+    projectId: "hot-video-7610a",
+    storageBucket: "hot-video-7610a.firebasestorage.app",
+    messagingSenderId: "6456685898",
+    appId: "1:6456685898:web:d440557479f7fb32673db3",
+    measurementId: "G-2LGNX8ZZD4"
+  };
+
+  let currentUid = null;
+  let activeChatUser = null;
+  let unsubMessages = null;
+  let db = null;
+
+  try {
+    if (firebaseConfig.apiKey && firebaseConfig.apiKey !== "YOUR_API_KEY") {
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      db = getFirestore(app);
+
+      signInAnonymously(auth).catch(() => {});
+
+      onAuthStateChanged(auth, async (user) => {
+        if (!user) return;
+        currentUid = user.uid;
+        const p = window.getActiveProfile ? window.getActiveProfile() : null;
+        await setDoc(doc(db, "users", currentUid), {
+          uid: currentUid,
+          name: p?.name || "Guest User",
+          handle: p?.handle || "guest",
+          avatar: p?.avatar || "",
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        listenUsers();
+      });
+    }
+  } catch {}
+
+  function makeChatId(uidA, uidB) {
+    return [uidA, uidB].sort().join("_");
+  }
+
+  function listenUsers() {
+    if (!db) return;
+    onSnapshot(collection(db, "users"), (snap) => {
+      const users = snap.docs
+        .map(d => d.data())
+        .filter(u => u.uid && u.uid !== currentUid);
+      window.renderFirestoreInboxUsers?.(users);
+    });
+  }
+
+  window.openUserChat = function(peer) {
+    if (!db || !currentUid || !peer?.uid) return;
+    activeChatUser = peer;
+    const chatId = makeChatId(currentUid, peer.uid);
+    if (unsubMessages) { unsubMessages(); unsubMessages = null; }
+
+    const q = query(collection(db, "chats", chatId, "messages"), orderBy("createdAt", "asc"));
+    unsubMessages = onSnapshot(q, (snap) => {
+      const msgs = snap.docs.map(d => d.data());
+      window.renderUserMessages?.(peer, msgs, currentUid);
+    });
+  };
+
+  window.closeUserChatListener = function() {
+    if (unsubMessages) { unsubMessages(); unsubMessages = null; }
+    activeChatUser = null;
+  };
+
+  window.sendUserMessage = async function(text) {
+    if (!db || !currentUid || !activeChatUser?.uid || !text.trim()) return;
+    const chatId = makeChatId(currentUid, activeChatUser.uid);
+    await addDoc(collection(db, "chats", chatId, "messages"), {
+      senderId: currentUid,
+      text: text.trim(),
+      createdAt: serverTimestamp()
+    });
+  };
+</script>
 </body>
-</html>  
+</html>
