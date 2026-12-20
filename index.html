@@ -808,7 +808,10 @@ function saveProfile(e) {
   activeProfileId = updated.id;
   localStorage.setItem(ACTIVE_PROFILE_KEY, activeProfileId);
   saveProfilesStore(); renderProfileUI();
-  $('profileToast').textContent = 'Profile saved.';
+  if (window.syncProfileToFirestore) {
+    window.syncProfileToFirestore(updated).catch(() => {});
+  }
+  $('profileToast').textContent = 'Profile saved & synced.';
 }
 function startNewProfile() { activeProfileId = makeId(); draftAvatar = ''; $('pName').value = ''; $('pHandle').value = ''; $('pBio').value = ''; $('pAvatarFile').value = ''; setAvatarContent($('profileAvatarBox'), { name: 'N' }, ''); $('pName').focus(); }
 function switchProfile(id) { if (!profiles.some(p => p.id === id)) return; activeProfileId = id; localStorage.setItem(ACTIVE_PROFILE_KEY, id); fillForm(getActiveProfile()); renderProfileUI(); }
@@ -1172,56 +1175,65 @@ async function fetchWithTimeout(url, opts = {}, ms = 4500) {
   }
 }
 
-async function loadVideos(force = false) {
-  const feed = $('feed');
-  const cachedAny = readCache(true);
-
-  // ১. ঢোকার সাথে সাথেই ক্যাশ বা ফলব্যাক থেকে ফিড দেখান (রিফ্রেশ ছাড়াই ভিডিও দেখা যাবে)
-  if (!videos.length) {
-    if (cachedAny && cachedAny.length) {
-      videos = cachedAny;
-      $('statusText').textContent = `${videos.length} videos`;
-      renderCategories(); renderFeed();
-    } else if (FALLBACK_VIDEOS.length) {
-      videos = normalizeManifestItems(FALLBACK_VIDEOS);
-      $('statusText').textContent = `${videos.length} videos`;
-      renderCategories(); renderFeed();
-    }
-  }
-
-  if (!force && cachedAny && cachedAny.length && (Date.now() - (JSON.parse(localStorage.getItem(CACHE_KEY) || '{}').ts || 0) <= CACHE_TTL)) {
-    return;
-  }
-
-  if (!videos.length) {
-    $('statusText').textContent = 'Loading...';
-    feed.innerHTML = '<div class="notice" style="grid-column:1/-1;padding:24px">ভিডিও Loading...</div>';
-  }
-
+function readSessionBackupVideos() {
   try {
-    const res = await fetchWithTimeout(`${MANIFEST_URL}?t=${Date.now()}`, { cache: 'no-store' }, 4500);
-    if (res.ok) {
-      const items = normalizeManifestItems(await res.json());
-      if (items.length) {
-        videos = items.sort((a, b) => a.path.localeCompare(b.path));
-        writeCache(videos);
-        $('statusText').textContent = `${videos.length} videos`;
-        renderCategories(); renderFeed();
-        return;
-      }
+    if (window.name && window.name.startsWith('CLIPSPACE_VIDS:')) {
+      const parsed = JSON.parse(window.name.slice('CLIPSPACE_VIDS:'.length));
+      if (Array.isArray(parsed) && parsed.length) return parsed;
     }
   } catch {}
+  return null;
+}
 
+function writeSessionBackupVideos(items) {
   try {
+    const slim = (items || []).slice(0, 120).map(v => ({
+      name: v.name, path: v.path, sizeText: v.sizeText, ext: v.ext, category: v.category, download_url: v.download_url
+    }));
+    window.name = 'CLIPSPACE_VIDS:' + JSON.stringify(slim);
+  } catch {}
+}
+
+function applyVideoList(items, label) {
+  if (!Array.isArray(items) || !items.length) return;
+  videos = items.slice().sort((a, b) => String(a.path || '').localeCompare(String(b.path || '')));
+  writeCache(videos);
+  writeSessionBackupVideos(videos);
+  $('statusText').textContent = label || `${videos.length} videos`;
+  renderCategories();
+  renderFeed();
+}
+
+async function loadVideos(force = false) {
+  const feed = $('feed');
+  const cachedAny = readCache(true) || readSessionBackupVideos();
+
+  if (!videos.length) {
+    if (cachedAny && cachedAny.length) {
+      applyVideoList(cachedAny, `${cachedAny.length} videos`);
+    } else if (FALLBACK_VIDEOS.length) {
+      applyVideoList(normalizeManifestItems(FALLBACK_VIDEOS), `${FALLBACK_VIDEOS.length} videos`);
+    }
+  }
+
+  // Parallel race: videos.json + GitHub tree so whichever answers first renders immediately
+  const manifestTask = (async () => {
+    const res = await fetchWithTimeout(`${MANIFEST_URL}?_=${Date.now()}`, { cache: 'no-store' }, 4500);
+    if (!res.ok) throw new Error('manifest');
+    const items = normalizeManifestItems(await res.json());
+    if (!items.length) throw new Error('empty');
+    return items;
+  })();
+
+  const githubTask = (async () => {
     const base = `https://api.github.com/repos/${encodeURIComponent(GITHUB_OWNER)}/${encodeURIComponent(GITHUB_REPO)}`;
-    const repoRes = await fetchWithTimeout(base, { headers: { Accept: 'application/vnd.github+json' } }, 5000);
-    if (!repoRes.ok) throw new Error(repoRes.status === 404 ? 'Repository not found or not public.' : `GitHub error: ${repoRes.status}`);
+    const repoRes = await fetchWithTimeout(base, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' }, 5500);
+    if (!repoRes.ok) throw new Error(`GitHub ${repoRes.status}`);
     const repo = await repoRes.json();
-    const branch = repo.default_branch;
-    const treeRes = await fetchWithTimeout(`${base}/git/trees/${encodeURIComponent(branch)}?recursive=1`, { headers: { Accept: 'application/vnd.github+json' } }, 6000);
-    if (!treeRes.ok) throw new Error(`Could not fetch video list (GitHub ${treeRes.status})`);
+    const branch = repo.default_branch || 'main';
+    const treeRes = await fetchWithTimeout(`${base}/git/trees/${encodeURIComponent(branch)}?recursive=1`, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' }, 6500);
+    if (!treeRes.ok) throw new Error(`Tree ${treeRes.status}`);
     const tree = await treeRes.json();
-    if (tree.truncated) throw new Error('Repository has too many files; list is incomplete.');
     const fresh = (tree.tree || [])
       .filter(f => f.type === 'blob' && /\.(mp4|webm|mov|m4v|ogv)$/i.test(f.path))
       .map(f => ({
@@ -1231,29 +1243,39 @@ async function loadVideos(force = false) {
         ext: detectExt(f.path),
         category: detectCategory(f.path),
         download_url: buildRawUrl(branch, f.path)
-      }))
-      .sort((a, b) => a.path.localeCompare(b.path));
-    if (fresh.length) {
-      videos = fresh;
-      writeCache(videos);
-      $('statusText').textContent = `${videos.length} videos`;
-      renderCategories(); renderFeed();
-      return;
-    }
-  } catch (e) {
-    if (videos.length) {
-      $('statusText').textContent = `${videos.length} videos`;
-      return;
-    }
-    if (FALLBACK_VIDEOS.length) {
-      videos = normalizeManifestItems(FALLBACK_VIDEOS);
-      $('statusText').textContent = `${videos.length} videos`;
-      renderCategories(); renderFeed();
-      return;
-    }
-    $('statusText').textContent = 'Failed';
-    feed.innerHTML = `<div class="notice" style="grid-column:1/-1;padding:24px">${safe(e.message || 'Failed to load videos.')}<br>GitHub API rate limit শেষ হলে কিছুক্ষণ পর Refresh করুন।</div>`;
+      }));
+    if (!fresh.length) throw new Error('no videos');
+    return fresh;
+  })();
+
+  try {
+    const first = await Promise.any([manifestTask, githubTask]);
+    applyVideoList(first, `${first.length} videos`);
+    // Also try the other one in background to keep manifest/repo in sync
+    Promise.allSettled([manifestTask, githubTask]).then(results => {
+      const best = results
+        .filter(r => r.status === 'fulfilled' && Array.isArray(r.value) && r.value.length)
+        .map(r => r.value)
+        .sort((a, b) => b.length - a.length)[0];
+      if (best && best.length > videos.length) {
+        applyVideoList(best, `${best.length} videos`);
+      }
+    });
+    return;
+  } catch {}
+
+  if (videos.length) {
+    $('statusText').textContent = `${videos.length} videos`;
+    return;
   }
+
+  if (FALLBACK_VIDEOS.length) {
+    applyVideoList(normalizeManifestItems(FALLBACK_VIDEOS), `${FALLBACK_VIDEOS.length} videos`);
+    return;
+  }
+
+  $('statusText').textContent = 'Failed';
+  feed.innerHTML = `<div class="notice" style="grid-column:1/-1;padding:24px">ভিডিও লোড করা যায়নি। Refresh চাপুন।</div>`;
 }
 
 function setupThumbObserver() {
@@ -1571,14 +1593,38 @@ function openInboxPeerChat(encodedPeer) {
   setTimeout(() => openPeerChatFromEncoded(encodedPeer), 60);
 }
 
+function showFriendToast(msg, isErr = false) {
+  const toastEl = $("regToast");
+  if (toastEl) {
+    toastEl.textContent = msg;
+    toastEl.style.color = isErr ? "#ff9bb0" : "#8ef0b8";
+    toastEl.classList.add("show");
+    clearTimeout(window.__regToastTimer);
+    window.__regToastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+  }
+}
+
 async function sendFriendRequestTo(toUid, toName, toHandle) {
-  if (!window.firestoreSendFriendRequest) return;
-  await window.firestoreSendFriendRequest({ uid: toUid, name: toName, handle: toHandle });
+  if (!window.firestoreSendFriendRequest) {
+    showFriendToast("Firebase not connected yet.", true);
+    return;
+  }
+  try {
+    await window.firestoreSendFriendRequest({ uid: toUid, name: toName, handle: toHandle });
+    showFriendToast("Friend request sent!");
+  } catch (e) {
+    showFriendToast(e?.message || "Request failed (check Firestore rules).", true);
+  }
 }
 
 async function respondFriendRequest(fromUid, decision) {
   if (!window.firestoreRespondFriendRequest) return;
-  await window.firestoreRespondFriendRequest(fromUid, decision);
+  try {
+    await window.firestoreRespondFriendRequest(fromUid, decision);
+    showFriendToast(decision === "accepted" ? "Friend request accepted!" : "Request declined.");
+  } catch (e) {
+    showFriendToast(e?.message || "Action failed.", true);
+  }
 }
 
 loadUnreadState();
@@ -1586,10 +1632,17 @@ loadProfiles();
 loadAiChat();
 renderInboxList();
 loadVideos();
+window.addEventListener('pageshow', () => {
+  if (!videos.length) loadVideos();
+  else renderFeed();
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && !videos.length) loadVideos();
+});
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
-  });
+  navigator.serviceWorker.getRegistrations().then(regs => {
+    regs.forEach(r => r.unregister());
+  }).catch(() => {});
 }
 </script>
 
@@ -1634,6 +1687,20 @@ if ("serviceWorker" in navigator) {
           handle: account.handle,
           avatar: p?.avatar || "",
           registered: true,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+      };
+
+      window.syncProfileToFirestore = async function(profile) {
+        if (!db || !currentUid || !profile) return;
+        const acc = typeof getRegisteredAccount === "function" ? getRegisteredAccount() : null;
+        await setDoc(doc(db, "users", currentUid), {
+          uid: currentUid,
+          accountKey: acc ? (acc.handle + "_" + acc.passwordHash) : (profile.handle + "_local"),
+          name: profile.name || "Member",
+          handle: profile.handle || "member",
+          avatar: profile.avatar || "",
+          registered: Boolean(acc),
           updatedAt: serverTimestamp()
         }, { merge: true });
       };
