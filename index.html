@@ -1643,17 +1643,31 @@ async function respondFriendRequest(fromUid, decision) {
   }
 }
 
-loadUnreadState();
-loadProfiles();
-loadAiChat();
-renderInboxList();
-loadVideos();
+// Start video discovery first so unrelated profile/inbox errors cannot block the Home feed.
+const homeStatus = $('statusText');
+if (homeStatus) homeStatus.textContent = 'Loading videos…';
+const homeFeed = $('feed');
+if (homeFeed && !homeFeed.children.length) {
+  homeFeed.innerHTML = '<div class="notice" style="grid-column:1/-1;padding:24px">Loading videos automatically…</div>';
+}
+Promise.resolve().then(() => loadVideos()).catch((err) => {
+  console.error('ClipSpace startup video load failed:', err);
+  if (homeStatus) homeStatus.textContent = 'Could not load videos · Retrying…';
+  scheduleAutoVideoRetry();
+});
+
+try { loadUnreadState(); } catch (e) { console.error('Unread state:', e); }
+try { loadProfiles(); } catch (e) { console.error('Profiles:', e); }
+try { loadAiChat(); } catch (e) { console.error('AI chat:', e); }
+try { renderInboxList(); } catch (e) { console.error('Inbox:', e); }
 window.addEventListener('pageshow', () => {
-  if (!videos.length) loadVideos();
+  if (!videos.length) loadVideos().catch(e => console.error('Pageshow video load:', e));
   else renderFeed();
 });
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && !videos.length) loadVideos();
+  if (document.visibilityState === 'visible' && !videos.length) {
+    loadVideos().catch(e => console.error('Visibility video load:', e));
+  }
 });
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.getRegistrations().then(regs => {
