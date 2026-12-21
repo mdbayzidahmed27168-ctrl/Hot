@@ -364,11 +364,10 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
     </div>
   </div>
   <div class="stage">
-<div id="adContainer"></div>
+    <div id="adArea" class="ad-area" style="display:none">
+      <div id="adContainer"></div>
       <button id="skipAd" onclick="skipAd()">Skip Ad</button>
       <div class="notice" id="adMessage"></div>
-    </div>
-<button class="video-ad-close" type="button" aria-label="Close advertisement" onclick="closeVideoOverlayAd()">×</button>
     </div>
     <video id="mainVideo" controls controlsList="nodownload" playsinline preload="metadata"></video>
   </div>
@@ -1231,13 +1230,16 @@ function openPlayerWithSource(item) {
   videoOverlayAdTimer = null;
   videoOverlayAdCount = 0;
   closeVideoOverlayAd(false);
-  $('playerTitle').textContent = `${item.name}${item.sizeText ? ' · ' + item.sizeText : ''}`;
-  $('playerDownloadLink').href = DOWNLOAD_REDIRECT_URL;
-  $('player').classList.add('open');
-  $('mainVideo').style.display = 'none'; $('mainVideo').pause();
-  $('adArea').style.display = 'block'; $('skipAd').style.display = 'none';
-  $('adContainer').innerHTML = ''; $('adMessage').textContent = '';
-  if (VAST_TAG_URL) $('adMessage').textContent = 'Add a VAST ad SDK to connect VAST ads.';
+  if ($('playerTitle')) $('playerTitle').textContent = `${item.name}${item.sizeText ? ' · ' + item.sizeText : ''}`;
+  if ($('playerDownloadLink')) $('playerDownloadLink').href = DOWNLOAD_REDIRECT_URL;
+  if ($('player')) $('player').classList.add('open');
+  const mainVid = $('mainVideo');
+  if (mainVid) { mainVid.style.display = 'none'; mainVid.pause(); }
+  if ($('adArea')) $('adArea').style.display = 'block';
+  if ($('skipAd')) $('skipAd').style.display = 'none';
+  if ($('adContainer')) $('adContainer').innerHTML = '';
+  if ($('adMessage')) $('adMessage').textContent = '';
+  if (VAST_TAG_URL && $('adMessage')) $('adMessage').textContent = 'Add a VAST ad SDK to connect VAST ads.';
   else startContent();
 }
 
@@ -1254,9 +1256,11 @@ function showVideoOverlayAd() {}
 function closeVideoOverlayAd() {}
 
 function startContent() {
-  clearTimeout(skipTimer); $('adArea').style.display = 'none';
+  clearTimeout(skipTimer);
+  if ($('adArea')) $('adArea').style.display = 'none';
   loadPlayerBanner();
   const v = $('mainVideo');
+  if (!v || !activeVideo) return;
   v.src = activeVideo.download_url;
   v.style.display = 'block';
   v.play().then(() => showVideoOverlayAd()).catch(() => {});
