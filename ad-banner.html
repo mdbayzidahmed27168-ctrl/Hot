@@ -1,23 +1,40 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Advertisement</title>
+  <title>ClipSpace Advertisement</title>
   <style>
-    html, body { margin: 0; padding: 0; width: 320px; height: 50px; overflow: hidden; background: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 320px;
+      height: 50px;
+      overflow: hidden;
+      background: transparent;
+    }
+    .ad-slot {
+      width: 320px;
+      height: 50px;
+      overflow: hidden;
+    }
   </style>
 </head>
 <body>
-  <script>
-    atOptions = {
-      'key' : 'c0dc509211e6c42d2fee643af7a9e8d63',
-      'format' : 'iframe',
-      'height' : 50,
-      'width' : 320,
-      'params' : {}
-    };
-  </script>
-  <script data-cfasync="false" src="https://dcengg.org/22/c0dc509211e6c42d2fee643af7a9e8d63"></script>
+  <div class="ad-slot">
+    <script>
+      var atOptions = {
+        'key': 'c0dc509211e6c42dfee643af7a9e8d63',
+        'format': 'iframe',
+        'height': 50,
+        'width': 320,
+        'params': {}
+      };
+    </script>
+    <script
+      data-cfasync="false"
+      src="https://dcengg.org/22/c0dc509211e6c42dfee643af7a9e8d63">
+    </script>
+  </div>
 </body>
 </html>
