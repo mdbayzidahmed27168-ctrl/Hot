@@ -57,11 +57,11 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
 .ad-banner-label{font-size:10px;color:#9ca7b9;margin-bottom:4px;letter-spacing:.06em;text-transform:uppercase}
 .ad-slot-320x50{width:320px;max-width:100%;min-height:50px;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0b0e16;border-radius:6px}
 .ad-slot-300x250{width:300px;max-width:100%;min-height:250px;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0b0e16;border-radius:8px}
-.ad-slot-320x50 iframe,.ad-slot-300x250 iframe{max-width:100%;border:0}
+.ad-slot-320x50 iframe,.ad-slot-300x250 iframe{max-width:100%;border:0;width:320px;height:50px}
 
-.feed-bottom-ad{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;min-height:270px;margin:10px 0 18px;padding:10px 0;border-top:1px solid var(--line)}
+.feed-bottom-ad{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;min-height:76px;margin:10px 0 18px;padding:10px 0;border-top:1px solid var(--line)}
 .feed-bottom-ad-label{font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-.feed-bottom-ad-slot{width:300px;max-width:100%;min-height:250px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0b0e16;border-radius:8px}
+.feed-bottom-ad-slot{width:320px;max-width:100%;min-height:50px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0b0e16;border-radius:6px}
 .tile{position:relative;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;padding:0;text-align:left;color:inherit}
 .thumb-wrap{position:relative;width:100%;aspect-ratio:1/1;background:linear-gradient(160deg,#1d2638 0%,#090c14 70%);overflow:hidden}
 .thumb-video{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .25s ease}
@@ -88,8 +88,8 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
 .download-btn{border:0;background:linear-gradient(135deg,var(--gold),#f7d78b);color:#090b12;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:4px;cursor:pointer}
 .close{border:1px solid #394155;background:#171d2a;color:white;border-radius:9px;padding:8px 12px;cursor:pointer;flex-shrink:0}
 .stage{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:0}
-.player-banner{display:none;position:relative;flex:0 0 50px;width:320px;max-width:100%;height:50px;align-items:center;justify-content:center;overflow:hidden;background:#0b0d13;border-radius:6px}
-.player-banner iframe{max-width:100%;max-height:50px;border:0}
+.player-banner{display:flex;position:relative;flex:0 0 50px;width:320px;max-width:100%;height:50px;align-items:center;justify-content:center;overflow:hidden;background:#0b0d13;border-radius:6px;margin:4px auto 8px}
+.player-banner iframe{width:320px;max-width:100%;height:50px;border:0}
 .ad-area{margin:auto;width:min(100%,520px);text-align:center}
 .ad-label{font-size:11px;color:#9ba6b8;margin-bottom:8px}
 #adContainer{width:100%;min-height:180px;display:flex;align-items:center;justify-content:center}
@@ -363,13 +363,14 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
     </div>
   </div>
   <div class="stage">
-<div id="adContainer"></div>
+    <div id="playerTopBannerSlot" class="player-banner" aria-label="Advertisement"></div>
+    <div class="ad-area" id="adArea">
+      <div id="adContainer"></div>
       <button id="skipAd" onclick="skipAd()">Skip Ad</button>
       <div class="notice" id="adMessage"></div>
     </div>
-<button class="video-ad-close" type="button" aria-label="Close advertisement" onclick="closeVideoOverlayAd()">×</button>
-    </div>
     <video id="mainVideo" controls controlsList="nodownload" playsinline preload="metadata"></video>
+    <div class="notice" id="playerError" role="status" aria-live="polite"></div>
   </div>
 </div>
 
@@ -430,16 +431,45 @@ let aiChatHistory = [];
 const sessionBlobUrls = {};
 const $ = id => document.getElementById(id);
 
-/* --- Isolated Iframe Banner Loader + Safe Remount & Smartlink Fallback --- */
+/* --- Adsterra 320x50 banner: load the official code on a same-site page --- */
+const ADSTERRA_BANNER_KEY = 'c0dc509211e6c42d2fee643af7a9e8d63';
+
 function clearBannerTimer() {}
 
-function mountAdBanner() {}
+function mountAdBanner(container) {
+  if (!container || container.dataset.adMounted === '1') return;
 
-function mountNativeAd() {}
+  container.dataset.adMounted = '1';
+  container.innerHTML = '';
 
-function ensureTabAds() {}
+  const frame = document.createElement('iframe');
+  frame.title = 'Advertisement';
+  frame.width = '320';
+  frame.height = '50';
+  frame.loading = 'eager';
+  frame.setAttribute('scrolling', 'no');
+  frame.setAttribute('frameborder', '0');
+  frame.style.cssText = 'display:block;width:320px;max-width:100%;height:50px;border:0;overflow:hidden;background:transparent';
 
-function mountExtraScript14() {}
+  // A real same-site HTML page gives the ad provider the actual GitHub Pages
+  // hostname/referrer, unlike an about:srcdoc document.
+  frame.src = './ad-banner.html';
+  container.appendChild(frame);
+}
+
+function mountNativeAd(container) { mountAdBanner(container); }
+
+function ensureTabAds(id) {
+  const slots = {
+    home: ['homeBannerSlot'],
+    friends: ['friendsTopBannerSlot'],
+    inbox: ['inboxTopBannerSlot'],
+    profile: ['profileTopBannerSlot']
+  };
+  (slots[id] || []).forEach(slotId => mountAdBanner($(slotId)));
+}
+
+function mountExtraScript14(container) { mountAdBanner(container); }
 
 function tab(id, btn) {
   document.querySelectorAll('.page').forEach(x => x.classList.remove('active'));
@@ -1214,7 +1244,7 @@ function renderFeed() {
   bottomAd.setAttribute('aria-label', 'Advertisement');
   bottomAd.innerHTML = '<div class="feed-bottom-ad-label">Advertisement</div><div class="feed-bottom-ad-slot" id="feedBottomAdSlot"></div>';
   feed.appendChild(bottomAd);
-  mountAdBanner(bottomAd.querySelector('.feed-bottom-ad-slot'), 'ab1453457cdf626550577737c123b152', 300, 250, true);
+  mountAdBanner(bottomAd.querySelector('.feed-bottom-ad-slot'));
 }
 
 function safe(s) {
@@ -1231,11 +1261,16 @@ function openPlayerWithSource(item) {
   videoOverlayAdCount = 0;
   closeVideoOverlayAd(false);
   $('playerTitle').textContent = `${item.name}${item.sizeText ? ' · ' + item.sizeText : ''}`;
-  $('playerDownloadLink').href = DOWNLOAD_REDIRECT_URL;
+  const playerDownloadLink = $('playerDownloadLink');
+  if (playerDownloadLink) playerDownloadLink.href = DOWNLOAD_REDIRECT_URL;
   $('player').classList.add('open');
   $('mainVideo').style.display = 'none'; $('mainVideo').pause();
-  $('adArea').style.display = 'block'; $('skipAd').style.display = 'none';
+  if ($('playerError')) $('playerError').textContent = '';
+  const adArea = $('adArea');
+  if (adArea) adArea.style.display = 'block';
+  $('skipAd').style.display = 'none';
   $('adContainer').innerHTML = ''; $('adMessage').textContent = '';
+  loadPlayerBanner();
   if (VAST_TAG_URL) $('adMessage').textContent = 'Add a VAST ad SDK to connect VAST ads.';
   else startContent();
 }
@@ -1246,19 +1281,30 @@ function playVideo(i) {
   openPlayerWithSource(item);
 }
 
-function loadPlayerBanner() {}
+function loadPlayerBanner() { mountAdBanner($('playerTopBannerSlot')); }
 
-function showVideoOverlayAd() {}
+function showVideoOverlayAd() { /* No overlay is forced; keep the player controls unobstructed. */ }
 
-function closeVideoOverlayAd() {}
+function closeVideoOverlayAd() { const overlay = document.querySelector('.video-ad-overlay'); if (overlay) overlay.classList.remove('open'); }
 
 function startContent() {
-  clearTimeout(skipTimer); $('adArea').style.display = 'none';
+  clearTimeout(skipTimer);
+  const adArea = $('adArea'); if (adArea) adArea.style.display = 'none';
   loadPlayerBanner();
   const v = $('mainVideo');
+  const errorBox = $('playerError');
+  if (errorBox) errorBox.textContent = '';
+  v.onerror = () => {
+    if (errorBox) errorBox.textContent = 'ভিডিও লোড হচ্ছে না। GitHub-এ ভিডিও ফাইলের path ও file name ঠিক আছে কি না দেখুন।';
+  };
   v.src = activeVideo.download_url;
   v.style.display = 'block';
-  v.play().then(() => showVideoOverlayAd()).catch(() => {});
+  v.load();
+  v.play().then(() => showVideoOverlayAd()).catch((err) => {
+    if (err && err.name === 'NotAllowedError' && errorBox) {
+      errorBox.textContent = 'ভিডিও চালাতে Play বাটনে চাপ দিন।';
+    }
+  });
 }
 function skipAd() { startContent(); }
 function closePlayer() {
@@ -1268,6 +1314,7 @@ function closePlayer() {
   closeVideoOverlayAd(false);
   const v = $('mainVideo'); v.pause(); v.removeAttribute('src'); v.load();
   $('player').classList.remove('open');
+  if ($('playerError')) $('playerError').textContent = '';
 }
 
 const UNREAD_MAP_KEY = "clipspace_unread_map_v1";
