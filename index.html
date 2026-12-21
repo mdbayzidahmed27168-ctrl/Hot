@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090b12">
 <meta name="pureadz-verification" content="PlNa12oFhzdmGlUmaJFxwWY">
+<meta name="monetag" content="b26474fd23f2f472313c7ebb5a41cc07">
 <title>ClipSpace</title>
 
 <!-- Link Preview (শুধু অ্যাপের নাম ও Profile Photo) -->
@@ -1457,6 +1458,8 @@ function renderFeed() {
     const adLoader = document.createElement('script');
     adLoader.async = true;
     adLoader.src = 'https://cdn.pureadz.com/ad.js';
+    adLoader.setAttribute('data-hz-auto', 'on');
+    adLoader.setAttribute('data-hz-auto-key', 'ps_live_415_267a35c935fd9400');
     document.head.appendChild(adLoader);
   }
 
