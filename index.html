@@ -49,12 +49,11 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 2px 10px;font-size:12px;color:var(--muted)}
 .btn-mini{border:1px solid var(--line);background:var(--panel);color:#fff;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
 .feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;position:relative;container-type:inline-size}
-.home-moving-banner{position:absolute;top:8px;left:0;z-index:3;width:min(270px,86%);height:30px;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none;border:1px solid rgba(255,255,255,.3);border-radius:7px;background:linear-gradient(100deg,rgba(255,53,104,.96),rgba(112,65,190,.96),rgba(232,191,101,.96));box-shadow:0 3px 12px rgba(0,0,0,.35);animation:homeBannerTravel 8s ease-in-out infinite alternate}
-.home-moving-banner span{display:block;max-width:100%;padding:0 10px;color:#fff;font-size:11px;font-weight:800;letter-spacing:.02em;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.35)}
-@keyframes homeBannerTravel{from{transform:translateX(0)}to{transform:translateX(calc(100cqw - 100%))}}
-@media(prefers-reduced-motion:reduce){.home-moving-banner{animation:none;left:auto;right:0}}
-
 .ad-banner-box{margin:8px 0 10px;padding:8px;text-align:center;overflow:hidden}
+.pureadz-slot-wrap{width:100%;max-width:100%;min-height:50px;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pureadz-sticky-top{position:sticky;top:58px;z-index:1001;width:100%;min-height:50px;margin:0 auto;background:#090b12;display:flex;align-items:center;justify-content:center;overflow:visible}
+.pureadz-sticky-top ins{display:block;max-width:100%;min-width:0}
+.pureadz-slot-wrap ins{display:block;max-width:100%}
 .ad-banner-label{font-size:10px;color:#9ca7b9;margin-bottom:4px;letter-spacing:.06em;text-transform:uppercase}
 .ad-slot-320x50{width:320px;max-width:100%;min-height:50px;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0b0e16;border-radius:6px}
 .ad-slot-300x250{width:300px;max-width:100%;min-height:250px;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0b0e16;border-radius:8px}
@@ -238,6 +237,153 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
 .app-dl-status{font-size:11px;color:#8ef0b8;margin:-4px 2px 10px;display:none}
 .app-dl-status.show{display:block}
 
+
+/* PureAdz 300x250 in-feed banner */
+.pureadz-inline-300{
+  grid-column:1 / -1;
+  width:min(300px,100%);
+  min-height:250px;
+  margin:12px auto;
+  padding:8px;
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  overflow:hidden;
+  background:#090b12;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:12px;
+}
+.pureadz-inline-300 ins{
+  display:block;
+  width:300px;
+  max-width:100%;
+  min-height:250px;
+}
+
+
+/* Premium home layout refinement */
+#home{padding:12px 12px 22px}
+.cats{gap:9px;padding:3px 2px 13px}
+.cat-btn{padding:8px 14px;border-radius:999px;background:linear-gradient(180deg,#171e2b,#101520);border-color:rgba(255,255,255,.09);font-weight:650}
+.cat-btn.active{background:linear-gradient(135deg,#fff,#e8edf7);color:#10131b;border-color:#fff;box-shadow:0 3px 12px rgba(255,255,255,.12)}
+.app-dl-card{margin:2px 0 14px;padding:13px 14px;border:1px solid rgba(232,191,101,.32);border-radius:16px;background:linear-gradient(120deg,#171b2a 0%,#111827 58%,#171323 100%);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.app-dl-icon{width:46px;height:46px;border-radius:13px;border-color:rgba(232,191,101,.75)}
+.app-dl-title{font-size:14px;letter-spacing:.01em}
+.app-dl-sub{color:#aeb8c9;line-height:1.35}
+.app-dl-btn{border-radius:10px;padding:9px 13px;box-shadow:0 3px 10px rgba(232,191,101,.14)}
+.toolbar{margin:3px 2px 11px;padding:0 1px;color:#aab4c5}
+.btn-mini{border-radius:10px;padding:7px 11px;background:#151c29;border-color:rgba(255,255,255,.11)}
+.feed{gap:8px}
+.tile{border-radius:12px;border-color:rgba(255,255,255,.10);background:linear-gradient(180deg,#151b27,#0e131d);box-shadow:0 3px 10px rgba(0,0,0,.18);transition:transform .16s ease,border-color .16s ease}
+.tile:active{transform:scale(.985);border-color:rgba(232,191,101,.5)}
+.thumb-wrap{background:linear-gradient(145deg,#1c2638,#0a0e17)}
+.tile-foot{padding:7px 8px 8px}
+.tile-name{font-weight:700;line-height:1.3}
+.tile-sub{color:#9aa6b8}
+@media(min-width:700px){#home{max-width:1100px;margin:0 auto;padding:18px 20px 28px}.feed{gap:12px}}
+
+
+/* YouTube-style single-column video feed */
+#feed.feed{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  width:100%;
+  max-width:760px;
+  margin:0 auto;
+}
+#feed .tile{
+  display:block;
+  width:100%;
+  border-radius:14px;
+  text-align:left;
+  overflow:hidden;
+}
+#feed .thumb-wrap{
+  width:100%;
+  aspect-ratio:16 / 9;
+  background:#080b12;
+}
+#feed .thumb-video{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  background:#05070b;
+}
+#feed .tile-foot{padding:11px 12px 13px}
+#feed .tile-name{font-size:14px;font-weight:750}
+#feed .tile-sub{font-size:12px;margin-top:4px}
+#feed .pureadz-inline-300{align-self:center;width:min(300px,100%);margin:2px auto 4px}
+#feed .pureadz-inline-300 ins{width:300px;max-width:100%}
+
+/* Inline player: keep the rest of the video list scrollable below playback */
+#player.player-wrap{
+  position:relative;
+  inset:auto;
+  width:100%;
+  height:auto;
+  min-height:0;
+  padding:10px;
+  margin:10px auto 16px;
+  border:1px solid rgba(232,191,101,.22);
+  border-radius:16px;
+  background:linear-gradient(180deg,#101725,#080b12);
+  z-index:1;
+}
+#player.player-wrap.open{display:flex}
+#player .player-top{position:relative;flex:0 0 auto}
+#player .stage{flex:0 0 auto;min-height:0;gap:8px}
+#player .video-top-promo{display:none!important}
+#player #mainVideo{
+  display:block;
+  width:100%;
+  max-height: min(62vh, 560px);
+  aspect-ratio:16 / 9;
+  object-fit:contain;
+  background:#000;
+  border-radius:12px;
+}
+@media(min-width:760px){
+  #player.player-wrap{max-width:760px}
+}
+
+
+/* Full-screen vertical swipe video viewer */
+#player.player-wrap{
+  position:fixed!important;
+  inset:0!important;
+  width:100vw;
+  height:100dvh;
+  min-height:100vh;
+  margin:0!important;
+  padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom);
+  border:0!important;
+  border-radius:0!important;
+  background:#000!important;
+  z-index:10000!important;
+  display:none;
+  flex-direction:column;
+  overflow:hidden;
+  touch-action:pan-y;
+}
+#player.player-wrap.open{display:flex!important}
+#player .player-top{flex:0 0 auto;padding:10px 2px}
+#player .stage{flex:1 1 auto;min-height:0;justify-content:center}
+#player #mainVideo{
+  width:100%;
+  height:100%;
+  max-height:100%;
+  aspect-ratio:auto;
+  object-fit:contain;
+  border-radius:0;
+  background:#000;
+}
+#player .video-top-promo{display:none!important}
+#player .player-banner{display:none!important}
+
 </style>
 </head>
 <body>
@@ -254,25 +400,7 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
 <main>
   <section id="home" class="page active">
     <div id="categoryBar" class="cats"></div>
-    <!-- PureAdz display ad: placed near the top of Home, separate from video playback -->
-    <div class="ad-banner-box" id="pureAdzHomeBox" aria-label="Advertisement">
-      <div class="ad-banner-label">Advertisement</div>
-      <div style="width:100%;max-width:100%;min-height:50px;display:flex;align-items:center;justify-content:center;overflow:hidden">
-        <ins data-hz-slot="pk_live_6032576255504e33320a3f4d"></ins>
-      </div>
-    </div>
-    <script async src="https://cdn.pureadz.com/ad.js"></script>
-    <div class="eye-banner" onclick="loadVideos(true)">
-      <div class="eye-banner-left">
-        <div class="eye-banner-icon">▶</div>
-        <div style="min-width:0">
-          <div class="eye-banner-title">ClipSpace Spotlight · নতুন ভিডিও</div>
-          <div class="eye-banner-sub">অ্যাপে ঢুকলেই আপডেটেড ক্লিপ ও ক্যাটাগরি দেখুন</div>
-        </div>
-      </div>
-      <button type="button" class="eye-banner-cta" onclick="event.stopPropagation();loadVideos(true)">Explore</button>
-    </div>
-
+    
     <div id="appDownloadCard" class="app-dl-card" role="button" tabindex="0" onclick="triggerAppDownload()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();triggerAppDownload();}">
       <div class="app-dl-left">
         <div class="app-dl-icon">
@@ -292,9 +420,10 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
       <button class="btn-mini" onclick="loadVideos(true); ensureTabAds('home', true);">Refresh</button>
     </div>
     <div id="feed" class="feed">
-      <div class="home-moving-banner" aria-label="ClipSpace announcement">
-        <span>ClipSpace • নতুন ভিডিও দেখুন • Watch &amp; Explore</span>
-      </div>
+</div>
+    <!-- PureAdz sticky-top banner placement -->
+    <div class="pureadz-sticky-top" id="pureAdzStickyTop" aria-label="Advertisement">
+      <ins data-hz-slot="pk_live_44d65a0d2f183b8d565fa453" data-hz-sticky="top"></ins>
     </div>
 <div id="homeBannerSlot" class="ad-slot-320x50"></div>
     </div>
@@ -467,7 +596,7 @@ main{max-width:860px;margin:auto;padding:10px 10px 90px;min-height:calc(100vh - 
       <button id="skipAd" onclick="skipAd()">Skip Ad</button>
       <div class="notice" id="adMessage"></div>
     </div>
-    <video id="mainVideo" controls controlsList="nodownload" playsinline preload="metadata"></video>
+    <video id="mainVideo" controls controlsList="nodownload" playsinline preload="metadata" style="object-fit:contain;background:#000"></video>
   </div>
 </div>
 
@@ -1285,10 +1414,10 @@ function renderFeed() {
       return catOk && qOk;
     });
   if (!list.length) {
-    feed.innerHTML = `<div class="home-moving-banner" aria-label="ClipSpace announcement"><span>ClipSpace • নতুন ভিডিও দেখুন • Watch &amp; Explore</span></div><div class="notice" style="grid-column:1/-1;padding:24px">No videos found.</div>`;
+    feed.innerHTML = `<div class="notice" style="grid-column:1/-1;padding:24px">No videos found.</div>`;
     return;
   }
-  feed.innerHTML = `<div class="home-moving-banner" aria-label="ClipSpace announcement"><span>ClipSpace • নতুন ভিডিও দেখুন • Watch &amp; Explore</span></div>` + list.map(({ item, idx }) => `
+  const videoCards = list.map(({ item, idx }) => `
     <button class="tile" onclick="playVideo(${idx})">
       <div class="thumb-wrap">
         <div class="meta-top">
@@ -1304,15 +1433,33 @@ function renderFeed() {
         <div class="tile-sub">${safe(item.category)}</div>
       </div>
     </button>
-  `).join('');
+  `);
+  feed.innerHTML = `` + videoCards.join('');
   setupThumbObserver();
 
-  const bottomAd = document.createElement('div');
-  bottomAd.className = 'feed-bottom-ad';
-  bottomAd.setAttribute('aria-label', 'Advertisement');
-  bottomAd.innerHTML = '<div class="feed-bottom-ad-label">Advertisement</div><div class="feed-bottom-ad-slot" id="feedBottomAdSlot"></div>';
-  feed.appendChild(bottomAd);
-  mountAdBanner(bottomAd.querySelector('.feed-bottom-ad-slot'), 'ab1453457cdf626550577737c123b152', 300, 250, true);
+  // Keep one persistent 300x250 ad element and place it after the fourth video.
+  if (videoCards.length > 4) {
+    if (!window.pureAdzInlineElement) {
+      const adBox = document.createElement('div');
+      adBox.className = 'pureadz-inline-300';
+      adBox.id = 'pureAdzInline300';
+      adBox.setAttribute('aria-label', 'Advertisement');
+      adBox.innerHTML = '<div class="ad-banner-label">Advertisement</div><ins data-hz-slot="pk_live_ea49f630818ed5480241fc05"></ins>';
+      window.pureAdzInlineElement = adBox;
+    }
+    const cards = feed.querySelectorAll('.tile');
+    if (cards.length > 4) cards[3].after(window.pureAdzInlineElement);
+  }
+
+  // Load the provider script once, only after the sticky and in-feed slots exist.
+  if (!window.pureAdzLoaderStarted) {
+    window.pureAdzLoaderStarted = true;
+    const adLoader = document.createElement('script');
+    adLoader.async = true;
+    adLoader.src = 'https://cdn.pureadz.com/ad.js';
+    document.head.appendChild(adLoader);
+  }
+
 }
 
 
@@ -1394,7 +1541,9 @@ function openPlayerWithSource(item) {
   closeVideoOverlayAd(false);
   if ($('playerTitle')) $('playerTitle').textContent = `${item.name}${item.sizeText ? ' · ' + item.sizeText : ''}`;
   if ($('playerDownloadLink')) $('playerDownloadLink').href = DOWNLOAD_REDIRECT_URL;
-  if ($('player')) $('player').classList.add('open');
+  if ($('player')) {
+    $('player').classList.add('open');
+  }
   const mainVid = $('mainVideo');
   if (mainVid) { mainVid.style.display = 'none'; mainVid.pause(); }
   if ($('adArea')) $('adArea').style.display = 'block';
@@ -1436,6 +1585,32 @@ function closePlayer() {
   const v = $('mainVideo'); v.pause(); v.removeAttribute('src'); v.load();
   $('player').classList.remove('open');
 }
+
+// Swipe upward in the full-screen player to move to the next video.
+(function enableFullScreenVideoSwipe(){
+  const player = document.getElementById('player');
+  if (!player || player.dataset.swipeReady === '1') return;
+  player.dataset.swipeReady = '1';
+  let startX = 0, startY = 0, tracking = false;
+  player.addEventListener('touchstart', e => {
+    if (!player.classList.contains('open') || !e.touches || e.touches.length !== 1) return;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    tracking = true;
+  }, {passive:true});
+  player.addEventListener('touchend', e => {
+    if (!tracking || !player.classList.contains('open') || !e.changedTouches?.length) return;
+    tracking = false;
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    if (dy < -65 && Math.abs(dy) > Math.abs(dx) * 1.25) {
+      const currentIndex = videos.indexOf(activeVideo);
+      if (currentIndex >= 0 && currentIndex < videos.length - 1) {
+        playVideo(currentIndex + 1);
+      }
+    }
+  }, {passive:true});
+})();
 
 const UNREAD_MAP_KEY = "clipspace_unread_map_v1";
 const LAST_SEEN_MAP_KEY = "clipspace_last_seen_map_v1";
